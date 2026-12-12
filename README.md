@@ -54,7 +54,7 @@ reports/           # v1/report.md, v1/report.docx, ...
 runs/<runId>/      # plan.json, trace.jsonl
 ```
 
-See [ARCHITECTURE.md](./ARCHITECTURE.md) for details.
+See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for details.
 
 ## Quick start (target)
 
@@ -132,7 +132,7 @@ You bring your own keys. The main cost is LLM inference.
 
 ## Status / roadmap
 
-- [x] Product, architecture, and planning docs ([PRD](./PRD.md), [Architecture](./ARCHITECTURE.md), [Planning](./PLANNING.md))
+- [x] Product, architecture, and planning docs ([PRD](./docs/PRD.md), [Architecture](./docs/ARCHITECTURE.md), [Planning](./docs/PLANNING.md))
 - [ ] Day-0 spike: Python on an Archil disk, file upload, `createDiskTools`
 - [ ] Core engine + `fuenzer-lab run`
 - [ ] Onboarding wizard + `doctor`

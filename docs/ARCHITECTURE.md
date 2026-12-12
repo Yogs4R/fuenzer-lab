@@ -106,9 +106,9 @@ fuenzer-lab/
 │  ├─ render_docx.py
 │  └─ profile_data.py
 ├─ examples/survey.csv     # demo dataset
-├─ docs/architecture.png
+├─ docs/                   # PRD.md, ARCHITECTURE.md, PLANNING.md, architecture.png
 ├─ install.sh              # curl | bash installer (§13.2)
-├─ PRD.md  ARCHITECTURE.md  PLANNING.md  README.md
+├─ README.md  AGENTS.md  CLAUDE.md  LICENSE
 └─ package.json
 ```
 

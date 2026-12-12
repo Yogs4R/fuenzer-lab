@@ -8,9 +8,9 @@ Fuenzer Lab is a multi-agent research team for student groups. It runs as one No
 
 Read these before making design decisions. They are the source of truth:
 
-- [PRD.md](./PRD.md): what to build and priorities (P0/P1/P2)
-- [ARCHITECTURE.md](./ARCHITECTURE.md): how to build it; §8.1 lists verified Archil API facts
-- [PLANNING.md](./PLANNING.md): day-by-day tasks and the **cut list** (§4)
+- [docs/PRD.md](./docs/PRD.md): what to build and priorities (P0/P1/P2)
+- [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md): how to build it; §8.1 lists verified Archil API facts
+- [docs/PLANNING.md](./docs/PLANNING.md): day-by-day tasks and the **cut list** (§4)
 
 If code and docs disagree, update the docs in the same change, or ask.
 

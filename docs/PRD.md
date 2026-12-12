@@ -156,7 +156,7 @@ OpenRouter · Google AI Studio (Gemini) · Anthropic (Claude) · OpenAI · Firew
 
 | Risk | Impact | Mitigation |
 |---|---|---|
-| Solo developer + 4 channels in ~3 days | High | One shared channel interface; Telegram first, then Discord, then Slack. Cut list in PLANNING.md |
+| Solo developer + 4 channels in ~3 days | High | One shared channel interface; Telegram first, then Discord, then Slack. Cut list in [PLANNING.md](./PLANNING.md) §4 |
 | Archil exec image lacks pandas/matplotlib | Medium | Run exec with `baseImage: "python:3.13"`; Day-0 spike checks whether `pip install --target /mnt/archil/.pylib` works on the Free plan (exec `network` is Developer-only), else use a public image with the packages preinstalled |
 | Free-tier caps (5 disks, 1,000 serverless tool calls/month, 1 h sandbox; hard caps, no overage) | Medium | Confirm the $100 credits lift the caps; reuse disks; clean up test disks in `doctor` |
 | Sandbox egress restricted | Medium | All external API calls (LLM, OpenAlex, Crossref) are made by the gateway, not inside Archil |
