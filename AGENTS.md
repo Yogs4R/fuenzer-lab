@@ -44,6 +44,7 @@ The project is not scaffolded yet. Once `package.json` exists, use its scripts (
 - Exec: 5 min per command, 4 MiB per output stream, command ≤ 100 KiB. Write scripts to files and run them; never inline large code or data in the command.
 - Exec works only in `aws-us-east-1`, `aws-us-west-2`, `aws-eu-west-1`.
 - Free plan: 5 disks, 1,000 serverless tool calls per month (hard caps). Tests and `doctor` must delete disks they create and avoid needless exec calls.
+- Tell the maintainer before running anything that creates Archil disks or calls `disk.exec`.
 - Mark unconfirmed Archil API details as **(verify)** in docs and check https://docs.archil.com rather than guessing.
 
 **Honesty of output**

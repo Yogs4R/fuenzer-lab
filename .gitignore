@@ -55,7 +55,6 @@ tmp/
 .DS_Store
 Thumbs.db
 
-# AI coding assistants (local only)
-CLAUDE.md
+# AI coding assistants (local only; CLAUDE.md is committed)
 CLAUDE.local.md
 .claude/
