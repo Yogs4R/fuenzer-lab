@@ -20,7 +20,7 @@ If code and docs disagree, update the docs in the same change, or ask.
 - `disk@1.20.0` (exact) + `@archildata/ai-sdk@0.0.37` + `ai@^7`. Upgrade `disk` and `@archildata/ai-sdk` together.
 - CLI: `commander`, `@clack/prompts`, `picocolors`. Channels: `grammY`, `discord.js` v14, `@slack/bolt` (Socket Mode).
 - `better-sqlite3` for local state, `zod` for config and tool schemas, `tsup` for the bundle.
-- Python inside Archil only: exec with `baseImage: "python:3.13"`; pandas, matplotlib, scipy, python-docx.
+- Python inside Archil only: exec with `baseImage: "python:3.13"` and `PYTHONPATH=.pylib`; pandas, matplotlib, scipy, python-docx, openpyxl are pip-installed into `.pylib/` on the Lab disk once (`bootstrap.sh`).
 
 ## Layout
 
@@ -28,7 +28,20 @@ Follow ARCHITECTURE §3: `src/{cli,service,channels,core,agents,tools,llm,config
 
 ## Commands
 
-The project is not scaffolded yet. Once `package.json` exists, use its scripts (`npm run build`, `npm run dev`, `npm run lint`, `npm test`) and keep this section updated.
+```bash
+npm install
+npm run typecheck      # tsc --noEmit
+npm run lint           # eslint
+npm run format         # prettier --write (format:check in CI)
+npm run build          # tsup → dist/cli.js
+npm run dev -- --help  # run the CLI from source with tsx
+npm run spike          # Day-0 Archil spike (needs ARCHIL_API_KEY; creates and deletes one disk)
+npm run spike:cloud    # same, routed through HTTPS_PROXY (Claude Code cloud sessions)
+```
+
+No test runner yet. Keep this section updated when scripts change.
+
+In Claude Code cloud sessions, keys are injected by the network proxy, so set placeholders for the run: `ARCHIL_API_KEY=key-proxy-injected FZ_LLM_API_KEY=proxy-injected`. The `disk` SDK ignores `HTTPS_PROXY`; `scripts/dev/proxy.mjs` (used by `spike:cloud`) fixes that and is never part of the published CLI.
 
 ## Rules
 

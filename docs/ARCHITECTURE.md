@@ -169,7 +169,7 @@ runs/<runId>/
 Plain files make the memory **human-readable, inspectable in the demo, and portable** (any S3 tool can read them, see Archil's data-ownership docs).
 
 ### 5.3 Writing uploaded files to the disk
-Preferred: `putObject` (the S3-compatible object API that Archil's docs point to for writing exec inputs); read back with `disk.getObject(path)`. The exact TypeScript signatures and return types (string vs. Buffer) are **(verify)**. Fallback: stream the file with `disk.exec` in base64 chunks into `inputs/`; each chunk must keep the whole command under the **100 KiB** command-length limit. Files are capped at 20 MB.
+`await disk.putObject(key, body)` with `body: string | Uint8Array | ArrayBuffer` (returns `{ etag }`); read back with `await disk.getObject(key)`, which returns a `Uint8Array`. Both go to the region's S3 endpoint. Verified in the Day-0 spike; no exec fallback is needed. Files are capped at 20 MB.
 
 ## 6. Agent pipeline
 
@@ -201,7 +201,7 @@ Each agent is an AI SDK `generateText` loop with its own system prompt (`agents/
 ### 6.1 Tools
 - **`openalex_search({ query, from_year?, lang?, limit })`** → `GET https://api.openalex.org/works?search=…&filter=from_publication_date:…&select=id,doi,title,publication_year,authorships,primary_location,cited_by_count,abstract_inverted_index&api_key=…`. The abstract is rebuilt from the inverted index. Queries are run in both Indonesian and English.
 - **`crossref_verify({ doi })`** → `GET https://api.crossref.org/works/{doi}` with a `mailto` param (polite pool). It returns the canonical metadata used for the APA/BibTeX output. References whose DOI fails verification are dropped (or kept as "unverified" only when the user explicitly asks).
-- **`run_python({ script_name, code, timeout_s })`** → writes `analysis/scripts/<name>.py` (as a file, not inline in the command, because of the 100 KiB command limit), then `disk.exec("PYTHONPATH=.pylib python3 analysis/scripts/<name>.py", { baseImage: "python:3.13" })`. The exec working directory is already `/mnt/archil`. `timeout_s` must stay below Archil's **5-minute** per-command limit (a longer run returns `504 Exec timed out`). It returns `{ exitCode, stdout (truncated 8 KB), stderr (truncated 4 KB) }`; Archil itself caps each stream at 4 MiB. The Analyst retries with the stderr up to 3×.
+- **`run_python({ script_name, code, timeout_s })`** → writes `analysis/scripts/<name>.py` with `putObject` (as a file, not inline in the command, because of the 100 KiB command limit), then `disk.exec("PYTHONPATH=.pylib python3 analysis/scripts/<name>.py", { baseImage: "python:3.13" })`. The exec working directory is already `/mnt/archil`. `timeout_s` must stay below Archil's **5-minute** per-command limit (a longer run returns `504 Exec timed out`). It returns `{ exitCode, stdout (truncated 8 KB), stderr (truncated 4 KB) }`; Archil itself caps each stream at 4 MiB. The Analyst retries with the stderr up to 3×.
 - **File tools** → `createDiskTools(disk)` (`read_file`, `write_file`, `list_files`, `glob`, `grep` on the Lab disk).
 
 ### 6.2 Anti-hallucination rules
@@ -223,8 +223,8 @@ state.db       # channel ↔ lab bindings, join codes
 {
   "llm": {
     "provider": "openrouter",
-    "fastModel": "google/gemini-2.5-flash",
-    "smartModel": "anthropic/claude-sonnet-4.5",
+    "fastModel": "google/gemini-3.5-flash-lite",
+    "smartModel": "anthropic/claude-sonnet-5.5",
     "baseUrl": null
   },
   "archil": { "region": "aws-us-east-1" },
@@ -233,7 +233,7 @@ state.db       # channel ↔ lab bindings, join codes
   "report": { "language": "id", "citationStyle": "apa7", "formats": ["md", "docx"] }
 }
 ```
-Model IDs are examples; onboarding fetches or suggests current IDs per provider. `archil.region` must be one of the exec-capable regions: `aws-us-east-1`, `aws-us-west-2`, `aws-eu-west-1`.
+Model IDs are examples (both were listed on OpenRouter with tool support on Dec 12, 2026; IDs get retired, e.g. `google/gemini-2.5-flash` already was); onboarding fetches or suggests current IDs per provider. `archil.region` must be one of the exec-capable regions: `aws-us-east-1`, `aws-us-west-2`, `aws-eu-west-1`.
 
 ### 7.3 Onboarding wizard (`npx fuenzer-lab` / `fuenzer-lab onboard`)
 ```
@@ -304,9 +304,14 @@ Free-plan caps are hard caps with no overage: 5 disks (10 GB each), 1,000 server
 | Exec | `await disk.exec(command, options?)`; options include `stream`, `baseImage` (e.g. `"python:3.13"`), `imageId`, `vcpuCount`, `memSizeMib`, `network` (Developer+), and for streamed execs `cwd`, `env`, `timeoutSeconds`. Streamed: `const proc = await disk.exec(cmd, { stream: true }); const { stdout } = await proc.wait();` |
 | Exec limits | 5 min per command (then `504 Exec timed out`); stdout/stderr capped at 4 MiB each; command ≤ 100 KiB; default 2 vCPU / 4096 MiB; working dir `/mnt/archil` |
 | Exec regions | AWS only: `aws-us-east-1`, `aws-us-west-2`, `aws-eu-west-1`. On `gcp-us-central1`, exec returns "Exec is not enabled" |
-| Files | Write via `putObject` (S3 API); read via `disk.getObject(path)`; signatures **(verify)** |
+| Files | `disk.putObject(key, string \| Uint8Array \| ArrayBuffer)` → `{ etag }`; `disk.getObject(key)` → `Uint8Array` (S3 endpoint) |
+| Exec result | `{ exitCode, stdout, stderr, timing: { totalMs, queueMs, executeMs } }`. A blocking exec waits up to 4.5 min, then answers 202 with the exec ID; `timeoutSeconds` defaults to 300 |
+| Exec egress | Unrestricted when `network` is omitted (Free plan included); `network` itself is Developer+ |
+| Endpoints + auth | `https://control.green.<region>.aws.prod.archil.com` and `https://s3.green.<region>.aws.prod.archil.com`, `Authorization: Bearer <key>`. The SDK uses its own undici agent and ignores `HTTPS_PROXY` (see `scripts/dev/proxy.mjs` for proxied sandboxes) |
+| AI SDK file tools | Paths are relative to the disk root; `list_files` returns entries like `/inputs/test.csv` |
 | AI SDK tools | `createDiskTools(disk)` → `read_file`, `write_file`, `delete_file`, `list_files`, `glob`, `grep`, `run_bash` |
-| Default exec image | Contains "most common Unix tools"; Python/pandas are **not documented**, so use `baseImage: "python:3.13"` |
+| Default exec image | Ubuntu 22.04 with Python 3.10.12, no pandas. Use `baseImage: "python:3.13"` (first use converts the image, ≈ 3–5 s) |
+| Measured (Dec 12, `aws-us-east-1`) | `echo` ≈ 150–250 ms client round trip (server ≈ 45–120 ms); `pip install --target .pylib pandas matplotlib scipy python-docx openpyxl` ≈ 17 s, 51 MB; pandas + scipy + chart + DOCX script ≈ 9–12 s |
 
 Other costs: **LLM** (the main cost; BYOK). **OpenAlex**: free key, $1/day budget at ≈ $0.001 per search. **Crossref**: free.
 
@@ -328,9 +333,9 @@ Other costs: **LLM** (the main cost; BYOK). **OpenAlex**: free key, $1/day budge
 - `fuenzer-lab labs open <name>` prints the latest run summary and estimated cost.
 
 ## 12. Open questions (resolve in the Day-0 spike)
-1. **Open.** With `baseImage: "python:3.13"`, Python exists but pandas/matplotlib/scipy/python-docx do not. Does a one-time `pip install --target /mnt/archil/.pylib …` reach PyPI from a Free-plan exec (the exec `network` option is Developer-only, and the default exec egress is not documented)? If not: find a public image that already has these packages, or get the Developer plan.
-2. **Partly resolved.** Use `putObject` to write and `disk.getObject` to read; confirm the TypeScript signatures and Buffer support.
-3. **Resolved.** 5 minutes per command; output capped at 4 MiB per stream; command ≤ 100 KiB.
+1. **Resolved.** The default image has Python 3.10 but no pandas. Use `baseImage: "python:3.13"` and run `pip install --target .pylib …` once per disk in `bootstrap.sh` (≈ 17 s, works on the Free plan because exec egress is unrestricted by default). Later optimization: a public image with the packages preinstalled.
+2. **Resolved.** `disk.putObject(key, Uint8Array | string)` and `disk.getObject(key) → Uint8Array`.
+3. **Resolved.** 5 minutes per command; a blocking call answers 202 after 4.5 min; output capped at 4 MiB per stream; command ≤ 100 KiB.
 4. **Open.** Do the $100 hackathon credits switch the account to Developer-level limits?
 5. **Resolved.** `ai@^7`, with `disk` pinned to `1.20.0`.
 

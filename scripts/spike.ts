@@ -160,7 +160,7 @@ async function main() {
     await step(`${PY_IMAGE}: pip install --target .pylib`, () =>
       run(
         disk,
-        `pip install --quiet --disable-pip-version-check --target .pylib ${PY_PKGS} && du -sh .pylib`,
+        `pip install --quiet --disable-pip-version-check --root-user-action=ignore --target .pylib ${PY_PKGS} && du -sh .pylib`,
         PY_IMAGE,
       ),
     );
