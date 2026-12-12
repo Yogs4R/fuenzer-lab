@@ -1,0 +1,153 @@
+# Fuenzer Lab — Planning
+
+> Solo build. All times in **WIB (UTC+7)**.
+> Hard deadline: X post live by **Tue Dec 15, 14:59 WIB** (Dec 14, 11:59 PM PT).
+> **Internal deadline: Tue Dec 15, 12:00 WIB** (a 3-hour buffer).
+
+---
+
+## 1. Timeline at a glance
+
+| Block | When (WIB) | Goal | Exit criterion |
+|---|---|---|---|
+| **D0** | Fri 11 Dec, 20:30 → 00:30 | Spike + skeleton | Python runs on an Archil disk; repo scaffolded |
+| **D1** | Sat 12 Dec, 09:00 → 23:00 | Core engine + CLI `run` | `fuenzer-lab run "…" --data survey.csv` produces report.docx with real refs |
+| **D2** | Sun 13 Dec, 09:00 → 23:00 | Onboarding + Telegram + Discord | Cross-platform continuation works (Telegram → Discord) |
+| **D3** | Mon 14 Dec, 09:00 → 23:59 | Slack + polish + README + video | All 4 channels work; video recorded |
+| **D4** | Tue 15 Dec, 07:00 → 12:00 | Ship | npm published, repo public, YouTube up, X post live |
+
+Rule: **if a block runs > 2 h late, apply the cut list (§4) immediately.**
+
+## 2. Detailed tasks
+
+### D0 — Fri night: spike and skeleton (≈ 4 h)
+- [ ] Join via the hackathon link (adds the $100 credits); create an Archil API key; note the region.
+- [ ] Get a free OpenAlex API key; pick a Crossref `mailto`.
+- [ ] Check npm name availability: `npm view fuenzer-lab` (fallback `@fuenzer/lab`).
+- [ ] **Spike script** (`scripts/spike.ts`), answering ARCHITECTURE §12:
+  - [ ] `createDisk` → `exec("python3 -c 'import pandas, matplotlib, docx'")`
+  - [ ] If the import fails: `pip install --target /mnt/archil/.pylib pandas matplotlib scipy python-docx` → re-test
+  - [ ] Upload a Buffer to `inputs/test.csv` (find the SDK call)
+  - [ ] Measure exec latency and confirm the max duration
+  - [ ] `createDiskTools` + one `generateText` call with your chosen provider
+- [ ] Scaffold: `package.json` (bin, type module), `tsup`, `tsconfig`, eslint/prettier, folder layout from ARCHITECTURE §3.
+- [ ] Commit `examples/survey.csv` (≈ 120 rows: screen_time, social_media_hours, sleep_hours, gpa, faculty, gender).
+- [ ] Public GitHub repo created now (empty README), so history shows the work was done during the hackathon.
+
+### D1 — Sat: core engine (≈ 12 h)
+- [ ] `config/schema.ts` + `store.ts` (read env first, then `~/.fuenzer-lab`)
+- [ ] `llm/providers.ts`: registry with the 13 providers; lazy imports; `fast`/`smart` model getters
+- [ ] `core/archil.ts`: wrapper (`createLabDisk`, `getLabDisk`, `exec` with timeout/retry, `putFile`, `getFile`)
+- [ ] `python/bootstrap.sh`, `render_docx.py`, `profile_data.py`
+- [ ] `tools/openalex.ts` (abstract reconstruction, ID+EN queries, year filter)
+- [ ] `tools/crossref.ts` (verify DOI → APA string + BibTeX entry)
+- [ ] `tools/exec.ts` (`run_python` with stdout/stderr truncation)
+- [ ] Agents + prompts: **Orchestrator**, **Researcher**, **Analyst**, **Writer**
+- [ ] Citation post-check (only `refs.json` keys allowed)
+- [ ] `core/progress.ts`: event emitter → spinner (CLI) / message edit (chat)
+- [ ] `channels/cli.ts` + `cli/run.ts`
+- [ ] ✅ **Milestone:** a full run on `examples/survey.csv` → `reports/v1/report.docx`, 8–10 verified refs, 3+ charts. Commit + push.
+
+### D2 — Sun: onboarding and first two chat channels (≈ 12 h)
+- [ ] `cli/onboard.ts`: full wizard from ARCHITECTURE §7.3 (select, multiselect, password, live validation spinners)
+- [ ] `cli/doctor.ts`: checks with ✔/✖ table; test disk created and deleted
+- [ ] `core/state.ts` (SQLite: labs, bindings, join codes) + `core/labs.ts`
+- [ ] `core/router.ts`: `/lab new|join|status`, `/ask`, `/report`, `/refs`, `/files`, `/help`, mention = ask
+- [ ] `channels/telegram.ts` (grammY: commands, document upload, edit progress, sendDocument)
+- [ ] `channels/discord.ts` (slash command registration, attachments, deferred replies + edits)
+- [ ] `cli/gateway.ts`: start the enabled channels; graceful shutdown
+- [ ] Memory updates after each task (`facts.md`, `decisions.md`, `conversation.jsonl`)
+- [ ] "revise" intent: the Writer edits an existing report → `reports/v2`
+- [ ] ✅ **Milestone:** create a Lab in Telegram, upload a CSV, get the report → `/lab join` in Discord → "revise section 2 in English" → v2 delivered.
+
+### D3 — Mon: Slack, polish, docs, video (≈ 15 h)
+- [ ] `channels/slack.ts` (Bolt Socket Mode, slash commands, `files.uploadV2`)
+- [ ] Reviewer agent (P1), only if Slack is done by 13:00
+- [ ] `cli/labs.ts`: `list`, `pull`, `delete`
+- [ ] Error UX: friendly messages for missing keys, rate limits, exec failures
+- [ ] README (see §5), architecture diagram PNG, `.env.example`, LICENSE (Apache-2.0)
+- [ ] `npm publish --dry-run`; test `npx` from a clean folder/user
+- [ ] Graceful shutdown (SIGINT/SIGTERM) in the gateway (P0)
+- [ ] **P1, start only after Slack works:** service step in the wizard + `src/service/` (pm2 via programmatic API, systemd unit), wrapper commands `status/logs/restart/stop/update` (ARCHITECTURE §13.3–13.5), ≈ 2–3 h
+- [ ] **P1:** `install.sh` (Node check/install via fnm, user npm prefix, `npm i -g`, launch wizard), ≈ 1 h; test on a fresh VPS user
+- [ ] Deploy the gateway to the VPS with the new flow (or manually if P1 was cut); confirm the bots survive a restart and a VPS reboot
+- [ ] Record the demo video (script in §6) by **21:00**, using the VPS-hosted gateway; edit + upload as unlisted by **23:59**
+
+### D4 — Tue morning: ship (by 12:00)
+- [ ] Final `npm publish`; tag `v0.1.0`; GitHub release notes
+- [ ] YouTube link in the README
+- [ ] X post (template in §7), tagging @archildata + #ArchilHolidayHack, with repo + video links
+- [ ] Verify all 4 eligibility items in an incognito window
+
+## 3. Definition of done (submission)
+- [ ] `npx fuenzer-lab` → onboarding → `doctor` all green on a clean machine
+- [ ] Works on CLI, Telegram, Discord, Slack
+- [ ] Demo report: every citation is a verified DOI; charts embedded in DOCX
+- [ ] README states exactly how Archil is used (disks, `disk.exec`, `createDiskTools`)
+- [ ] Public repo · public/unlisted YouTube video · X post live
+
+## 4. Cut list (apply in this order if behind)
+1. Reviewer agent → move to the roadmap
+1b. One-flow deploy → keep pm2 only (drop systemd), then drop `install.sh`, then fall back to the manual commands in ARCHITECTURE §13.8
+2. `labs pull/delete` → keep only `labs list`
+3. PDF output → DOCX + MD only (already the default)
+4. Report versioning → overwrite `reports/latest/`
+5. Slack slash commands → mention-only on Slack
+6. Provider list → keep OpenRouter, Gemini, OpenAI, Anthropic, and custom OpenAI-compatible (the custom option still covers Fireworks, AI/ML API, Groq, etc. via base URL)
+
+**Never cut:** Archil disk memory, `disk.exec` analysis, DOI verification, the cross-platform demo, the video.
+
+## 5. README outline
+1. Banner + one-line pitch + demo GIF/video link
+2. **Quick start:** `npx fuenzer-lab` (try it) · `curl -fsSL https://raw.githubusercontent.com/Yogs4R/fuenzer-lab/main/install.sh | bash` (VPS, ends with a running pm2/systemd service)
+3. What it does (Researcher / Analyst / Writer, shared Lab memory)
+4. **How Fuenzer Lab uses Archil** (disk per Lab, `disk.exec`, `createDiskTools`, file layout screenshot)
+5. Architecture diagram
+6. Supported LLM providers + channels
+7. Commands (CLI + chat)
+8. Cost notes (BYOK; Archil ≈ $0.001 per run)
+9. Limitations + academic-integrity note
+10. Roadmap, license, Fuenzer ecosystem link
+
+## 6. Demo video script (≤ 3 min)
+| Time | Scene |
+|---|---|
+| 0:00–0:15 | Hook: "Group research is chaos. Meet Fuenzer Lab." Logo + one line |
+| 0:15–0:40 | Terminal: `npx fuenzer-lab` → wizard (provider select, channel checkboxes) → `doctor` all green |
+| 0:40–1:30 | **Telegram:** `/lab new`, upload `survey.csv`, ask a question → live progress (Researcher ‖ Analyst) → DOCX + charts arrive |
+| 1:30–2:05 | **Discord:** `/lab join FZ-XXXX` → "revise section 2 in English, add a chart by faculty" → v2 arrives |
+| 2:05–2:25 | **Slack** quick ask: "what have we decided so far?" → answer from memory |
+| 2:25–2:45 | **Archil view:** the Lab disk file tree (`memory/`, `research/refs.json`, `analysis/scripts/`) + one DOI clicked to prove it is real |
+| 2:45–3:00 | Outro: open source, BYOK, link to repo, #ArchilHolidayHack |
+
+Tips: record each scene separately; pre-warm the disk so exec latency doesn't stall the video; speed up waiting segments 2–4×.
+
+## 7. X post template
+```
+I built Fuenzer Lab for the #ArchilHolidayHack with @archildata 🎄
+
+A multi-agent research team for student groups:
+🔎 finds DOI-verified references (OpenAlex + Crossref)
+📊 runs Python on your data inside Archil
+📝 writes the report (DOCX + charts)
+💬 one shared Lab memory across Telegram, Discord, Slack & CLI
+
+npx fuenzer-lab
+
+Repo: <github link>
+Demo: <youtube link>
+```
+
+## 8. Budget tracking
+| Item | Budget | Notes |
+|---|---|---|
+| Archil | ≤ $5 of $100 credits | Delete test disks in `doctor`; reuse the demo Lab |
+| LLM | ≤ $5 | Cheap fast model for orchestration/search; a smart model only for the Analyst and Writer |
+| OpenAlex | $0 | Free key, $1/day |
+| Crossref | $0 | Polite pool with `mailto` |
+| Hosting | $0 extra | Gateway runs on your existing VPS with pm2 (Node 20/22) |
+
+## 9. Daily check-in questions
+1. Did today's milestone pass end-to-end (not just unit pieces)?
+2. Is anything from the cut list now needed?
+3. Is the repo pushed, with a meaningful commit history?

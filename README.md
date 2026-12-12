@@ -1,0 +1,148 @@
+# Fuenzer Lab
+
+> A multi-agent research team for student groups that lives in your chat (Telegram, Discord, Slack) and your terminal, with a shared memory on an [Archil](https://archil.com) disk.
+
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
+![Node](https://img.shields.io/badge/node-%3E%3D22.19-brightgreen)
+![Status](https://img.shields.io/badge/status-work%20in%20progress-orange)
+
+Built for the **Archil Holiday Hackathon** (#ArchilHolidayHack). Part of the [Fuenzer](https://fuenzer.web.id) ecosystem.
+
+> ⚠️ **Work in progress.** This repository is being built during the hackathon (Dec 11–15, 2026). The commands below describe the target behavior; check the [roadmap](#status--roadmap) for what already works.
+
+---
+
+## Why
+
+Student group work is scattered across chat apps. Finding credible references takes hours, and AI chatbots often make up citations. Analyzing survey data needs Python or SPSS skills that not every member has. Generic AI assistants work for one person and do not remember what the group has done.
+
+Fuenzer Lab gives each group a **Lab**: a team of AI agents with a shared, durable memory on **one Archil disk**. Any member can continue the work from any platform. Upload data in Telegram, ask for a revision in Discord, and pull the final report from the terminal.
+
+## What it does
+
+| Agent | Job |
+|---|---|
+| **Orchestrator** | Reads the Lab memory, plans the task, runs the Researcher and Analyst in parallel, and updates memory |
+| **Researcher** | Searches [OpenAlex](https://openalex.org) (Indonesian + English queries) and **verifies every DOI with [Crossref](https://www.crossref.org)** |
+| **Analyst** | Writes Python for your CSV/XLSX and runs it **inside Archil** to produce statistics and charts |
+| **Writer** | Writes `report.md` and renders `report.docx` inside Archil. It may cite only verified references |
+| **Reviewer** *(stretch)* | Checks citations and numbers against `refs.json` and `stats.json` |
+
+Every report ends with: *"AI-assisted draft. Review before submission."*
+
+## How Fuenzer Lab uses Archil
+
+Archil is the core of the project, not an add-on:
+
+| Archil feature | Used for |
+|---|---|
+| **Disks** (`createDisk` / `getDisk`, npm package [`disk`](https://www.npmjs.com/package/disk)) | One disk per Lab: the group's shared memory and workspace across every platform |
+| **Serverless execution** (`disk.exec`) | Python analysis, charts, DOCX rendering, run in isolated microVMs against the Lab's own files |
+| **AI SDK integration** ([`@archildata/ai-sdk`](https://www.npmjs.com/package/@archildata/ai-sdk) `createDiskTools`) | File tools (read, write, list, grep) given directly to the agents, scoped to the Lab disk |
+
+The gateway *thinks and talks* (LLM, OpenAlex, Crossref, chat platforms). Archil *stores and computes* (every Lab file and every piece of generated code).
+
+Lab disk layout (plain files, readable by any S3 client):
+
+```
+lab.json
+inputs/            # uploaded files
+memory/            # facts.md, decisions.md, conversation.jsonl
+research/          # refs.json, references.bib, notes.md
+analysis/          # scripts/*.py, charts/*.png, stats.json
+reports/           # v1/report.md, v1/report.docx, ...
+runs/<runId>/      # plan.json, trace.jsonl
+```
+
+See [ARCHITECTURE.md](./ARCHITECTURE.md) for details.
+
+## Quick start (target)
+
+Requires **Node.js 22.19 or later** (needed by Archil's `disk` SDK).
+
+```bash
+# Try it on your machine
+npx fuenzer-lab
+
+# Or install on a Linux/macOS VPS (ends with a running pm2/systemd service)
+curl -fsSL https://raw.githubusercontent.com/Yogs4R/fuenzer-lab/main/install.sh | bash
+```
+
+The onboarding wizard asks for:
+
+- an **Archil API key** and region (`aws-us-east-1`, `aws-us-west-2`, `aws-eu-west-1`; serverless exec is available only in AWS regions)
+- an **LLM provider** and API key (BYOK) with a *fast* and a *smart* model
+- an optional **OpenAlex API key** and an email for the Crossref polite pool
+- the **channels** to enable (CLI, Telegram, Discord, Slack) and their tokens
+
+Then:
+
+```bash
+fuenzer-lab doctor     # check keys, the LLM, and Archil
+fuenzer-lab gateway    # start all enabled chat channels
+fuenzer-lab run "Social media use and student GPA" --data examples/survey.csv
+```
+
+## Commands
+
+**CLI**
+
+| Command | Description |
+|---|---|
+| `fuenzer-lab onboard` | Interactive setup wizard |
+| `fuenzer-lab doctor` | Health check of config, LLM, Archil, and bot tokens |
+| `fuenzer-lab gateway` | Run all enabled channel adapters in one process |
+| `fuenzer-lab run "<question>" [--data <file>...] [--lab <name>]` | Full pipeline from the terminal |
+| `fuenzer-lab labs list \| open \| pull \| delete` | Manage Labs and download reports |
+| `fuenzer-lab status \| logs \| restart \| stop \| update` | Manage the background service |
+
+**Chat (Telegram, Discord, Slack)**
+
+| Command | Description |
+|---|---|
+| `/lab new "<title>"` | Create a Lab (a new Archil disk) and get a join code |
+| `/lab join <code>` | Link this channel to an existing Lab |
+| `/lab status` | Show the Lab summary |
+| `/ask <text>` (or mention / reply to the bot) | Ask the research team |
+| `/report` · `/refs` · `/files` | Get the latest report, references, or Lab files |
+| `/help` | Show help |
+
+Uploaded files (CSV, XLSX, PDF, DOCX, TXT, ≤ 20 MB) are saved to the Lab disk under `inputs/`.
+
+## Supported LLM providers
+
+OpenRouter · Google AI Studio (Gemini) · Anthropic (Claude) · OpenAI · Fireworks AI · AI/ML API · Groq · DeepSeek · Mistral · Together AI · xAI (Grok) · Ollama (local) · any OpenAI-compatible endpoint.
+
+The models you choose must support tool calling.
+
+## Cost
+
+You bring your own keys. The main cost is LLM inference.
+
+- **Archil:** about 10–25 serverless tool calls per full run (≈ $0.001 at $0.05 per 1,000) plus negligible storage. The Archil Free plan allows 5 disks and 1,000 serverless tool calls per month.
+- **OpenAlex:** free API key. **Crossref:** free.
+- **Hosting:** the gateway is one lightweight Node process. It runs on a laptop or a small VPS (1 vCPU / 1 GB RAM) and needs no public IP or open inbound port.
+
+## Security and academic integrity
+
+- Secrets stay in `~/.fuenzer-lab/.env` (mode 600) or environment variables. They are never written to a Lab disk or logs.
+- One disk per Lab isolates groups from each other. Generated code runs in Archil microVMs, not on your server.
+- The Writer may cite **only** DOI-verified references from `refs.json`.
+- Fuenzer Lab produces **drafts and analysis for students to review**, not finished work to submit. Follow your institution's rules on AI use.
+
+## Status / roadmap
+
+- [x] Product, architecture, and planning docs ([PRD](./PRD.md), [Architecture](./ARCHITECTURE.md), [Planning](./PLANNING.md))
+- [ ] Day-0 spike: Python on an Archil disk, file upload, `createDiskTools`
+- [ ] Core engine + `fuenzer-lab run`
+- [ ] Onboarding wizard + `doctor`
+- [ ] Telegram and Discord channels, cross-platform Labs
+- [ ] Slack channel
+- [ ] Reviewer agent, service install (pm2/systemd), `install.sh`
+- [ ] Demo video
+
+Later: full-text reading plugin, WhatsApp, web dashboard, SINTA/Garuda sources.
+
+## License
+
+[Apache License 2.0](./LICENSE) © 2026 Ridwan Yoga Suryantara
