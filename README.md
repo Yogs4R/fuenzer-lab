@@ -133,8 +133,8 @@ You bring your own keys. The main cost is LLM inference.
 ## Status / roadmap
 
 - [x] Product, architecture, and planning docs ([PRD](./docs/PRD.md), [Architecture](./docs/ARCHITECTURE.md), [Planning](./docs/PLANNING.md))
-- [ ] Day-0 spike: Python on an Archil disk, file upload, `createDiskTools`
-- [ ] Core engine + `fuenzer-lab run`
+- [x] Day-0 spike: Archil disk, exec, file API, `createDiskTools`
+- [x] Core engine + `fuenzer-lab run`
 - [ ] Onboarding wizard + `doctor`
 - [ ] Telegram and Discord channels, cross-platform Labs
 - [ ] Slack channel

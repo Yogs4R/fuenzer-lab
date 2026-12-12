@@ -1,0 +1,138 @@
+import type { LanguageModel } from 'ai';
+import type { Config, ProviderId } from '../config/schema.js';
+
+export interface ProviderInfo {
+  label: string;
+  needsKey: boolean;
+  /** Fixed base URL for OpenAI-compatible presets. */
+  baseUrl?: string;
+  /** Suggested [fast, smart] model IDs; onboarding may offer others. */
+  suggested: [string, string];
+}
+
+export const PROVIDER_INFO: Record<ProviderId, ProviderInfo> = {
+  openrouter: {
+    label: 'OpenRouter',
+    needsKey: true,
+    suggested: ['deepseek/deepseek-v4.1-flash-1017', 'deepseek/deepseek-v4.1-flash-1017'],
+  },
+  google: {
+    label: 'Google AI Studio (Gemini)',
+    needsKey: true,
+    suggested: ['gemini-3.5-flash-lite', 'gemini-3.5-flash'],
+  },
+  anthropic: {
+    label: 'Anthropic (Claude)',
+    needsKey: true,
+    suggested: ['claude-haiku-5-5', 'claude-sonnet-5-5'],
+  },
+  openai: { label: 'OpenAI', needsKey: true, suggested: ['gpt-6-luna', 'gpt-6-luna-pro'] },
+  fireworks: {
+    label: 'Fireworks AI',
+    needsKey: true,
+    suggested: [
+      'accounts/fireworks/models/deepseek-v4-flash',
+      'accounts/fireworks/models/deepseek-v4-flash',
+    ],
+  },
+  aimlapi: {
+    label: 'AI/ML API',
+    needsKey: true,
+    baseUrl: 'https://api.aimlapi.com/v1',
+    suggested: ['deepseek/deepseek-v4-flash', 'deepseek/deepseek-v4-flash'],
+  },
+  groq: { label: 'Groq', needsKey: true, suggested: ['openai/gpt-oss-20b', 'openai/gpt-oss-120b'] },
+  deepseek: { label: 'DeepSeek', needsKey: true, suggested: ['deepseek-chat', 'deepseek-chat'] },
+  mistral: {
+    label: 'Mistral',
+    needsKey: true,
+    suggested: ['mistral-small-latest', 'mistral-medium-latest'],
+  },
+  togetherai: {
+    label: 'Together AI',
+    needsKey: true,
+    suggested: ['openai/gpt-oss-20b', 'openai/gpt-oss-120b'],
+  },
+  xai: { label: 'xAI (Grok)', needsKey: true, suggested: ['grok-4-fast', 'grok-4'] },
+  ollama: {
+    label: 'Ollama (local)',
+    needsKey: false,
+    baseUrl: 'http://localhost:11434/v1',
+    suggested: ['qwen3:8b', 'qwen3:14b'],
+  },
+  custom: { label: 'Custom OpenAI-compatible', needsKey: false, suggested: ['', ''] },
+};
+
+export type ModelRole = 'fast' | 'smart';
+
+/**
+ * Create the AI SDK model for a role. Provider packages are imported lazily so the CLI
+ * starts fast and only the chosen provider is loaded.
+ */
+export async function createModel(
+  config: Config,
+  role: ModelRole,
+  apiKey: string | undefined,
+): Promise<LanguageModel> {
+  const { provider, baseUrl } = config.llm;
+  const modelId = role === 'fast' ? config.llm.fastModel : config.llm.smartModel;
+  const info = PROVIDER_INFO[provider];
+  if (info.needsKey && !apiKey) {
+    throw new Error(`FZ_LLM_API_KEY is not set (needed for ${info.label}).`);
+  }
+  const key = apiKey ?? '';
+
+  switch (provider) {
+    case 'openrouter': {
+      const { createOpenRouter } = await import('@openrouter/ai-sdk-provider');
+      return createOpenRouter({ apiKey: key })(modelId);
+    }
+    case 'google': {
+      const { createGoogleGenerativeAI } = await import('@ai-sdk/google');
+      return createGoogleGenerativeAI({ apiKey: key })(modelId);
+    }
+    case 'anthropic': {
+      const { createAnthropic } = await import('@ai-sdk/anthropic');
+      return createAnthropic({ apiKey: key })(modelId);
+    }
+    case 'openai': {
+      const { createOpenAI } = await import('@ai-sdk/openai');
+      return createOpenAI({ apiKey: key })(modelId);
+    }
+    case 'fireworks': {
+      const { createFireworks } = await import('@ai-sdk/fireworks');
+      return createFireworks({ apiKey: key })(modelId);
+    }
+    case 'groq': {
+      const { createGroq } = await import('@ai-sdk/groq');
+      return createGroq({ apiKey: key })(modelId);
+    }
+    case 'deepseek': {
+      const { createDeepSeek } = await import('@ai-sdk/deepseek');
+      return createDeepSeek({ apiKey: key })(modelId);
+    }
+    case 'mistral': {
+      const { createMistral } = await import('@ai-sdk/mistral');
+      return createMistral({ apiKey: key })(modelId);
+    }
+    case 'togetherai': {
+      const { createTogetherAI } = await import('@ai-sdk/togetherai');
+      return createTogetherAI({ apiKey: key })(modelId);
+    }
+    case 'xai': {
+      const { createXai } = await import('@ai-sdk/xai');
+      return createXai({ apiKey: key })(modelId);
+    }
+    case 'aimlapi':
+    case 'ollama':
+    case 'custom': {
+      const url = baseUrl ?? info.baseUrl;
+      if (!url)
+        throw new Error('FZ_LLM_BASE_URL is required for a custom OpenAI-compatible provider.');
+      const { createOpenAICompatible } = await import('@ai-sdk/openai-compatible');
+      return createOpenAICompatible({ name: provider, baseURL: url, apiKey: key || undefined })(
+        modelId,
+      );
+    }
+  }
+}

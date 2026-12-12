@@ -36,18 +36,18 @@ Rule: **if a block runs > 2 h late, apply the cut list (§4) immediately.**
 - [x] Public GitHub repo created now (README + Apache-2.0 license), so history shows the work was done during the hackathon.
 
 ### D1 — Sat: core engine (≈ 12 h)
-- [ ] `config/schema.ts` + `store.ts` (read env first, then `~/.fuenzer-lab`)
-- [ ] `llm/providers.ts`: registry with the 13 providers; lazy imports; `fast`/`smart` model getters
-- [ ] `core/archil.ts`: wrapper (`createLabDisk`, `getLabDisk`, `exec` with timeout/retry, `putFile`, `getFile`)
-- [ ] `python/bootstrap.sh`, `render_docx.py`, `profile_data.py`
-- [ ] `tools/openalex.ts` (abstract reconstruction, ID+EN queries, year filter)
-- [ ] `tools/crossref.ts` (verify DOI → APA string + BibTeX entry)
-- [ ] `tools/exec.ts` (`run_python` with stdout/stderr truncation)
-- [ ] Agents + prompts: **Orchestrator**, **Researcher**, **Analyst**, **Writer**
-- [ ] Citation post-check (only `refs.json` keys allowed)
-- [ ] `core/progress.ts`: event emitter → spinner (CLI) / message edit (chat)
-- [ ] `channels/cli.ts` + `cli/run.ts`
-- [ ] ✅ **Milestone:** a full run on `examples/survey.csv` → `reports/v1/report.docx`, 8–10 verified refs, 3+ charts. Commit + push.
+- [x] `config/schema.ts` + `store.ts` (read env first, then `~/.fuenzer-lab`)
+- [x] `llm/providers.ts`: registry with the 13 providers; lazy imports; `fast`/`smart` model getters (tested with OpenRouter only)
+- [x] `core/archil.ts`: wrapper (`createLabDisk`, `getLabDisk`, `exec` with timeout/retry, `putFile`, `getFile`)
+- [x] `python/bootstrap.sh`, `render_docx.py`, `profile_data.py`
+- [x] `tools/openalex.ts` (abstract reconstruction, ID+EN queries, year filter)
+- [x] `tools/crossref.ts` (verify DOI → APA string + BibTeX entry)
+- [x] `tools/exec.ts` (`run_python` with stdout/stderr truncation)
+- [x] Agents + prompts: **Orchestrator**, **Researcher**, **Analyst**, **Writer**
+- [x] Citation post-check (only `refs.json` keys allowed; reference list generated from `refs.json`)
+- [x] `core/progress.ts`: event emitter → spinner (CLI) / message edit (chat)
+- [x] `channels/cli.ts` + `cli/run.ts` (+ `labs list`)
+- [x] ✅ **Milestone:** a full run on `examples/survey.csv` → `reports/v1/report.docx`, 8–10 verified refs, 3+ charts. Commit + push. Passed Dec 12: 8/8 verified refs, 5 charts, ≈ 4 min; revise → `reports/v2` and memory questions also work from the CLI.
 
 ### D2 — Sun: onboarding and first two chat channels (≈ 12 h)
 - [ ] `cli/onboard.ts`: full wizard from ARCHITECTURE §7.3 (select, multiselect, password, live validation spinners)

@@ -35,6 +35,7 @@ npm run lint           # eslint
 npm run format         # prettier --write (format:check in CI)
 npm run build          # tsup → dist/cli.js
 npm run dev -- --help  # run the CLI from source with tsx
+npm run dev:cloud -- run "<question>" --data examples/survey.csv   # same, behind HTTPS_PROXY
 npm run spike          # Day-0 Archil spike (needs ARCHIL_API_KEY; creates and deletes one disk)
 npm run spike:cloud    # same, routed through HTTPS_PROXY (Claude Code cloud sessions)
 ```

@@ -39,11 +39,22 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "spike": "tsx scripts/spike.ts",
-    "spike:cloud": "NODE_USE_ENV_PROXY=1 NODE_NO_WARNINGS=1 tsx --import ./scripts/dev/proxy.mjs scripts/spike.ts"
+    "spike:cloud": "NODE_USE_ENV_PROXY=1 NODE_NO_WARNINGS=1 tsx --import ./scripts/dev/proxy.mjs scripts/spike.ts",
+    "dev:cloud": "NODE_USE_ENV_PROXY=1 NODE_NO_WARNINGS=1 tsx --import ./scripts/dev/proxy.mjs src/cli/index.ts"
   },
   "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.120",
+    "@ai-sdk/deepseek": "^3.0.98",
+    "@ai-sdk/fireworks": "^3.0.109",
+    "@ai-sdk/google": "^4.0.139",
+    "@ai-sdk/groq": "^4.0.95",
+    "@ai-sdk/mistral": "^4.0.99",
+    "@ai-sdk/openai": "^4.0.134",
     "@ai-sdk/openai-compatible": "^3.0.105",
+    "@ai-sdk/togetherai": "^3.0.108",
+    "@ai-sdk/xai": "^5.0.62",
     "@archildata/ai-sdk": "0.0.37",
+    "@clack/prompts": "^1.9.0",
     "@openrouter/ai-sdk-provider": "^3.1.0",
     "ai": "^7.1.5",
     "commander": "^15.1.0",

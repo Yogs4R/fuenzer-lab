@@ -82,20 +82,22 @@ fuenzer-lab/
 │  │  ├─ router.ts         # commands → handlers
 │  │  ├─ labs.ts           # Lab Manager (create/join/bind, disk lifecycle)
 │  │  ├─ archil.ts         # thin wrapper over Archil SDK (+ retries, timeouts)
-│  │  ├─ progress.ts       # progress events → message edits / spinners
-│  │  └─ state.ts          # SQLite bindings
+│  │  ├─ progress.ts       # progress events → message edits / spinners; run trace
+│  │  ├─ memory.ts         # facts.md, decisions.md, conversation.jsonl
+│  │  ├─ pipeline.ts       # plan → research ‖ analysis → report → memory
+│  │  └─ state.ts          # SQLite bindings (D2; D1 uses a labs.json registry)
 │  ├─ agents/
 │  │  ├─ orchestrator.ts
 │  │  ├─ researcher.ts
 │  │  ├─ analyst.ts
 │  │  ├─ writer.ts
-│  │  ├─ reviewer.ts
-│  │  └─ prompts/*.md
+│  │  ├─ reviewer.ts       # P1
+│  │  ├─ run-agent.ts      # generateText loop + step cap + trace
+│  │  └─ prompts.ts        # system prompts (TS strings, so they ship in the bundle)
 │  ├─ tools/
 │  │  ├─ openalex.ts
 │  │  ├─ crossref.ts
-│  │  ├─ exec.ts           # run_python / run_bash on the Lab disk
-│  │  └─ files.ts          # read/write/list (wraps createDiskTools)
+│  │  └─ exec.ts           # run_python on the Lab disk
 │  ├─ llm/
 │  │  └─ providers.ts      # provider registry (fast/smart model per role)
 │  └─ config/
@@ -156,14 +158,17 @@ research/
   references.bib
   notes.md                   # annotated summaries from abstracts
 analysis/
+  profile.json               # data profile (profile_data.py), input for the Analyst
   scripts/NN_<name>.py       # every script the Analyst ran (reproducible)
   charts/*.png
-  stats.json
+  stats.json                 # results + chart captions (source of truth for numbers)
+  summary.md                 # Analyst's plain-language summary
 reports/
   v1/report.md  v1/report.docx
 runs/<runId>/
   plan.json  trace.jsonl
-.pylib/                      # pip --target fallback (if needed)
+.pylib/                      # Python packages (pip --target, installed by bootstrap.sh)
+.fuenzer/                    # helper scripts: bootstrap.sh, profile_data.py, render_docx.py
 ```
 
 Plain files make the memory **human-readable, inspectable in the demo, and portable** (any S3 tool can read them, see Archil's data-ownership docs).
@@ -190,13 +195,15 @@ user msg ─► Orchestrator
 
 | Agent | Model tier | Tools | Step cap |
 |---|---|---|---|
-| Orchestrator | fast | `read_file`, `write_file`, `grep` | 6 |
-| Researcher | fast | `openalex_search`, `crossref_verify`, `write_file` | 15 |
-| Analyst | smart | `list_files`, `read_file`, `write_file`, `run_python` | 20 |
-| Writer | smart | `read_file`, `write_file`, `run_python` (render) | 10 |
-| Reviewer | fast | `read_file` | 4 |
+| Orchestrator | fast | none: memory and Lab state are put in the prompt; returns a zod-validated plan (structured output, JSON fallback) | 1 |
+| Researcher | fast | `openalex_search`, `crossref_verify` | 20 |
+| Analyst | smart | `run_python` (the gateway runs `profile_data.py` first and passes the profile) | 14 (≤ 8 execs) |
+| Writer | smart | none: one generation; the gateway renders DOCX | 1 (+1 retry) |
+| Reviewer (P1) | fast | none | 1 |
 
-Each agent is an AI SDK `generateText` loop with its own system prompt (`agents/prompts/*.md`) and a `stopWhen: isStepCount(n)` step cap. File tools come from `createDiskTools(disk)`, restricted to the Lab disk. `createDiskTools` returns `read_file`, `write_file`, `delete_file`, `list_files`, `glob`, `grep`, and `run_bash`; each agent gets only the subset in the table above (in particular, no agent gets `run_bash` or `delete_file` directly, so every exec goes through `run_python` and is counted, logged, and time-limited).
+The gateway, not the LLM, writes `refs.json`, `references.bib`, `notes.md`, `report.md`, and memory files. This keeps file writes deterministic and avoids extra disk tool calls. `createDiskTools` stays available for later agents that need to browse files.
+
+Each agent is an AI SDK `generateText` loop with its own system prompt (`agents/prompts.ts`) and a `stopWhen: isStepCount(n)` step cap. File tools come from `createDiskTools(disk)`, restricted to the Lab disk. `createDiskTools` returns `read_file`, `write_file`, `delete_file`, `list_files`, `glob`, `grep`, and `run_bash`; each agent gets only the subset in the table above (in particular, no agent gets `run_bash` or `delete_file` directly, so every exec goes through `run_python` and is counted, logged, and time-limited).
 
 ### 6.1 Tools
 - **`openalex_search({ query, from_year?, lang?, limit })`** → `GET https://api.openalex.org/works?search=…&filter=from_publication_date:…&select=id,doi,title,publication_year,authorships,primary_location,cited_by_count,abstract_inverted_index&api_key=…`. The abstract is rebuilt from the inverted index. Queries are run in both Indonesian and English.
@@ -205,7 +212,8 @@ Each agent is an AI SDK `generateText` loop with its own system prompt (`agents/
 - **File tools** → `createDiskTools(disk)` (`read_file`, `write_file`, `list_files`, `glob`, `grep` on the Lab disk).
 
 ### 6.2 Anti-hallucination rules
-- The Writer receives `refs.json` and may cite **only** those keys; a post-check regex rejects unknown citation keys.
+- The Writer receives `refs.json` and may cite **only** those keys, written as `[@key]`. A post-check finds unknown keys and asks the Writer for one rewrite; keys still unknown are removed. The gateway then converts `[@key]` to APA in-text citations and generates the reference list from the cited entries, so the LLM never writes a reference itself.
+- Chart images in the report must be files that exist in `analysis/charts/`; others are removed.
 - Numbers in the report must come from `stats.json`; the Reviewer flags mismatches.
 - The report footer states it is an AI-assisted draft.
 
@@ -228,7 +236,7 @@ state.db       # channel ↔ lab bindings, join codes
     "baseUrl": null
   },
   "archil": { "region": "aws-us-east-1" },
-  "research": { "openalexEmail": "you@example.com", "defaultFromYear": 2019, "maxRefs": 10 },
+  "research": { "mailto": "you@example.com", "defaultFromYear": 2019, "maxRefs": 10 },
   "channels": { "telegram": true, "discord": true, "slack": true },
   "report": { "language": "id", "citationStyle": "apa7", "formats": ["md", "docx"] }
 }
@@ -311,6 +319,7 @@ Free-plan caps are hard caps with no overage: 5 disks (10 GB each), 1,000 server
 | AI SDK file tools | Paths are relative to the disk root; `list_files` returns entries like `/inputs/test.csv` |
 | AI SDK tools | `createDiskTools(disk)` → `read_file`, `write_file`, `delete_file`, `list_files`, `glob`, `grep`, `run_bash` |
 | Default exec image | Ubuntu 22.04 with Python 3.10.12, no pandas. Use `baseImage: "python:3.13"` (first use converts the image, ≈ 3–5 s) |
+| Full run (D1, Dec 12) | `run` with `examples/survey.csv`: ≈ 4 min, 5–7 execs (+1 bootstrap), 8–13 verified refs, 5 charts, ≈ 130–165k tokens (≈ $0.01 with DeepSeek V4.1 Flash). Revision ≈ 25 s, 1 exec; memory question ≈ 4 s, 0 execs |
 | Measured (Dec 12, `aws-us-east-1`) | `echo` ≈ 150–250 ms client round trip (server ≈ 45–120 ms); `pip install --target .pylib pandas matplotlib scipy python-docx openpyxl` ≈ 17 s, 51 MB; pandas + scipy + chart + DOCX script ≈ 9–12 s |
 
 Other costs: **LLM** (the main cost; BYOK). **OpenAlex**: free key, $1/day budget at ≈ $0.001 per search. **Crossref**: free.
