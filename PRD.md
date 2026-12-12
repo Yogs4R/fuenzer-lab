@@ -135,10 +135,10 @@ OpenRouter · Google AI Studio (Gemini) · Anthropic (Claude) · OpenAI · Firew
 | **Lightweight server** | Gateway idle RAM ≤ 150 MB; no heavy compute on the gateway (all Python runs in Archil) |
 | **Cost** | Demo budget: ≤ $5 Archil (from the $100 credits); OpenAlex free key; LLM ≤ $5 for the whole hackathon using cheap models |
 | **Latency** | Reference search < 60 s; full pipeline (10 refs + analysis + report) < 5 min |
-| **Reliability** | Each `disk.exec` call has a timeout; failed scripts retry up to 3× with the error fed back to the Analyst |
+| **Reliability** | Each `disk.exec` call has a timeout below Archil's 5-minute per-command limit; failed scripts retry up to 3× with the error fed back to the Analyst |
 | **Security** | Keys stored in `~/.fuenzer-lab/.env` with `chmod 600`; never written to a Lab disk; one disk per Lab = isolation between groups |
 | **Honesty** | The Writer may only cite references present in `refs.json` (DOI-verified). Reports carry a footer: *"AI-assisted draft. Review before submission."* |
-| **Portability** | Node ≥ 20 (the only supported runtime); runs on Linux/macOS/Windows; production deployment on a VPS as a pm2 or systemd service |
+| **Portability** | Node ≥ 22.19 (the only supported runtime; required by Archil's `disk` SDK); runs on Linux/macOS/Windows; production deployment on a VPS as a pm2 or systemd service |
 | **Open source** | Public repo, Apache-2.0, README with setup, architecture diagram, and how Archil is used |
 
 ## 8. Success metrics
@@ -157,8 +157,8 @@ OpenRouter · Google AI Studio (Gemini) · Anthropic (Claude) · OpenAI · Firew
 | Risk | Impact | Mitigation |
 |---|---|---|
 | Solo developer + 4 channels in ~3 days | High | One shared channel interface; Telegram first, then Discord, then Slack. Cut list in PLANNING.md |
-| Archil exec image lacks pandas/matplotlib | Medium | Day-0 spike; fall back to `pip install --target /mnt/archil/.pylib` once per disk |
-| Free-tier caps (5 disks, 1,000 tool calls, 1 h sandbox) | Medium | Confirm the $100 credits lift the caps; reuse disks; clean up test disks in `doctor` |
+| Archil exec image lacks pandas/matplotlib | Medium | Run exec with `baseImage: "python:3.13"`; Day-0 spike checks whether `pip install --target /mnt/archil/.pylib` works on the Free plan (exec `network` is Developer-only), else use a public image with the packages preinstalled |
+| Free-tier caps (5 disks, 1,000 serverless tool calls/month, 1 h sandbox; hard caps, no overage) | Medium | Confirm the $100 credits lift the caps; reuse disks; clean up test disks in `doctor` |
 | Sandbox egress restricted | Medium | All external API calls (LLM, OpenAlex, Crossref) are made by the gateway, not inside Archil |
 | LLM hallucinated citations | High (trust) | Citations restricted to `refs.json`; Reviewer check; Crossref verification |
 | Academic integrity concerns | Medium | Positioned as a research **assistant**; draft footer; shows sources and code for transparency |

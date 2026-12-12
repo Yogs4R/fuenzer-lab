@@ -1,6 +1,6 @@
 # Fuenzer Lab — Architecture
 
-> Companion to [PRD.md](./PRD.md). Items marked **(verify)** depend on Archil API details that must be confirmed against https://docs.archil.com during the Day-0 spike.
+> Companion to [PRD.md](./PRD.md). Items marked **(verify)** depend on Archil API details that must be confirmed against https://docs.archil.com during the Day-0 spike. Facts already checked against the docs and npm (Dec 12, 2026) are collected in §8.1.
 
 ---
 
@@ -42,8 +42,8 @@
 
 | Layer | Choice | Why |
 |---|---|---|
-| Language/runtime | **TypeScript on Node ≥ 20 (official and only supported runtime)** | Archil's official SDKs (`disk`, `@archildata/ai-sdk`) are JS; best bot libraries; native `npx` distribution. Heavy work runs in Archil, so Node's footprint is acceptable (~60–120 MB idle). Bun is not a target for the hackathon. |
-| Agent framework | **Vercel AI SDK** (`ai`) | Native Archil integration via `createDiskTools`; tool calling, multi-step loops, and many provider packages. Pin the `ai` version that `@archildata/ai-sdk` supports **(verify)**. |
+| Language/runtime | **TypeScript on Node ≥ 22.19 (official and only supported runtime)** | Archil's `disk` SDK requires Node ≥ 22.19 (`engines`); Archil's official SDKs (`disk`, `@archildata/ai-sdk`) are JS; best bot libraries; native `npx` distribution. Heavy work runs in Archil, so Node's footprint is acceptable (~60–120 MB idle). Bun is not a target for the hackathon. |
+| Agent framework | **Vercel AI SDK** (`ai@^7`) | Native Archil integration via `createDiskTools`; tool calling, multi-step loops, and many provider packages. `@archildata/ai-sdk@0.0.37` has peer deps `ai@^7` and `disk@1.20.0` (exact), so pin `disk` to `1.20.0` and upgrade both together. |
 | CLI | `commander` + `@clack/prompts` + `picocolors` | Subcommands + interactive select / multiselect / password / spinner |
 | Telegram | `grammY` | Light, typed, long-polling (no public URL needed) |
 | Discord | `discord.js` v14 | Slash commands, attachments, message edits |
@@ -51,7 +51,7 @@
 | Local state | `better-sqlite3` | Channel ↔ Lab bindings, join codes (tiny, embedded) |
 | Validation | `zod` | Config, tool inputs, agent outputs |
 | Build | `tsup` → single ESM bundle, `bin: fuenzer-lab` | Fast `npx` start |
-| Python (inside Archil) | pandas, matplotlib, scipy, python-docx | Analysis, charts, report rendering |
+| Python (inside Archil) | `baseImage: "python:3.13"` + pandas, matplotlib, scipy, python-docx | Analysis, charts, report rendering (the default exec image does not document Python) |
 
 Rejected: **Rust/Go** (lighter, but no first-party Archil agent SDK and slower to build solo in 3 days); **Python** gateway (good libs, but `npx` distribution and Archil AI-SDK integration favor TS).
 
@@ -139,11 +139,11 @@ All four adapters implement `Channel`; everything above this line is platform-ag
 ## 5. Lab = one Archil disk
 
 ### 5.1 Lifecycle
-1. `/lab new "<title>"` → `archil.createDisk({ name: "lab-<shortid>" })` → run `python/bootstrap.sh` via `disk.exec` → write `lab.json` → bind the current channel in SQLite → return a **join code** (e.g. `FZ-7K3Q`).
+1. `/lab new "<title>"` → `const { disk } = await archil.createDisk({ name: "lab-<shortid>" })` → run `python/bootstrap.sh` via `disk.exec` → write `lab.json` → bind the current channel in SQLite → return a **join code** (e.g. `FZ-7K3Q`).
 2. `/lab join FZ-7K3Q` on another platform/channel → binds that channel to the same Lab.
-3. Every message in a bound channel resolves to `labId → disk` via SQLite, then `archil.getDisk(diskId)`.
+3. Every message in a bound channel resolves to `labId → disk` via SQLite, then `archil.getDisk(diskId)` (disk IDs look like `dsk-…`).
 
-### 5.2 Disk layout (`/mnt/archil/`)
+### 5.2 Disk layout (`/mnt/archil/`, the working directory of `disk.exec`)
 ```
 lab.json                     # title, members, created, linked channels
 inputs/                      # uploaded files, original names
@@ -169,7 +169,7 @@ runs/<runId>/
 Plain files make the memory **human-readable, inspectable in the demo, and portable** (any S3 tool can read them, see Archil's data-ownership docs).
 
 ### 5.3 Writing uploaded files to the disk
-Preferred: the SDK's object/put API **(verify)**. Fallback: stream the file with `disk.exec` (base64 chunks into `inputs/`). Files are capped at 20 MB.
+Preferred: `putObject` (the S3-compatible object API that Archil's docs point to for writing exec inputs); read back with `disk.getObject(path)`. The exact TypeScript signatures and return types (string vs. Buffer) are **(verify)**. Fallback: stream the file with `disk.exec` in base64 chunks into `inputs/`; each chunk must keep the whole command under the **100 KiB** command-length limit. Files are capped at 20 MB.
 
 ## 6. Agent pipeline
 
@@ -190,19 +190,19 @@ user msg ─► Orchestrator
 
 | Agent | Model tier | Tools | Step cap |
 |---|---|---|---|
-| Orchestrator | fast | `read_file`, `write_file` | 6 |
+| Orchestrator | fast | `read_file`, `write_file`, `grep` | 6 |
 | Researcher | fast | `openalex_search`, `crossref_verify`, `write_file` | 15 |
 | Analyst | smart | `list_files`, `read_file`, `write_file`, `run_python` | 20 |
 | Writer | smart | `read_file`, `write_file`, `run_python` (render) | 10 |
 | Reviewer | fast | `read_file` | 4 |
 
-Each agent is an AI SDK `generateText` loop with its own system prompt (`agents/prompts/*.md`) and a `stopWhen` step cap. File tools come from `createDiskTools(disk)`, restricted to the Lab disk.
+Each agent is an AI SDK `generateText` loop with its own system prompt (`agents/prompts/*.md`) and a `stopWhen: isStepCount(n)` step cap. File tools come from `createDiskTools(disk)`, restricted to the Lab disk. `createDiskTools` returns `read_file`, `write_file`, `delete_file`, `list_files`, `glob`, `grep`, and `run_bash`; each agent gets only the subset in the table above (in particular, no agent gets `run_bash` or `delete_file` directly, so every exec goes through `run_python` and is counted, logged, and time-limited).
 
 ### 6.1 Tools
 - **`openalex_search({ query, from_year?, lang?, limit })`** → `GET https://api.openalex.org/works?search=…&filter=from_publication_date:…&select=id,doi,title,publication_year,authorships,primary_location,cited_by_count,abstract_inverted_index&api_key=…`. The abstract is rebuilt from the inverted index. Queries are run in both Indonesian and English.
 - **`crossref_verify({ doi })`** → `GET https://api.crossref.org/works/{doi}` with a `mailto` param (polite pool). It returns the canonical metadata used for the APA/BibTeX output. References whose DOI fails verification are dropped (or kept as "unverified" only when the user explicitly asks).
-- **`run_python({ script_name, code, timeout_s })`** → writes `analysis/scripts/<name>.py`, then `disk.exec("cd /mnt/archil && PYTHONPATH=.pylib python3 analysis/scripts/<name>.py")`. It returns `{ exitCode, stdout (truncated 8 KB), stderr (truncated 4 KB) }`. The Analyst retries with the stderr up to 3×.
-- **File tools** → `createDiskTools(disk)` (read/write/list on the Lab disk).
+- **`run_python({ script_name, code, timeout_s })`** → writes `analysis/scripts/<name>.py` (as a file, not inline in the command, because of the 100 KiB command limit), then `disk.exec("PYTHONPATH=.pylib python3 analysis/scripts/<name>.py", { baseImage: "python:3.13" })`. The exec working directory is already `/mnt/archil`. `timeout_s` must stay below Archil's **5-minute** per-command limit (a longer run returns `504 Exec timed out`). It returns `{ exitCode, stdout (truncated 8 KB), stderr (truncated 4 KB) }`; Archil itself caps each stream at 4 MiB. The Analyst retries with the stderr up to 3×.
+- **File tools** → `createDiskTools(disk)` (`read_file`, `write_file`, `list_files`, `glob`, `grep` on the Lab disk).
 
 ### 6.2 Anti-hallucination rules
 - The Writer receives `refs.json` and may cite **only** those keys; a post-check regex rejects unknown citation keys.
@@ -233,14 +233,15 @@ state.db       # channel ↔ lab bindings, join codes
   "report": { "language": "id", "citationStyle": "apa7", "formats": ["md", "docx"] }
 }
 ```
-Model IDs are examples; onboarding fetches or suggests current IDs per provider.
+Model IDs are examples; onboarding fetches or suggests current IDs per provider. `archil.region` must be one of the exec-capable regions: `aws-us-east-1`, `aws-us-west-2`, `aws-eu-west-1`.
 
 ### 7.3 Onboarding wizard (`npx fuenzer-lab` / `fuenzer-lab onboard`)
 ```
 ◆ Welcome to Fuenzer Lab
 │
 ◇ Archil API key ············ (password)   → validated: list disks
-◇ Archil region ············· (select)     aws-us-east-1 / aws-us-west-2 / aws-eu-west-1 / gcp-us-central1
+◇ Archil region ············· (select)     aws-us-east-1 / aws-us-west-2 / aws-eu-west-1
+│                                          (gcp-us-central1 is not offered: disks work there, but disk.exec does not)
 │
 ◇ LLM provider ·············· (select)     OpenRouter · Google AI Studio (Gemini) · Anthropic (Claude) ·
 │                                          OpenAI · Fireworks AI · AI/ML API · Groq · DeepSeek · Mistral ·
@@ -276,7 +277,7 @@ Every prompt has an env-var equivalent (`ARCHIL_API_KEY`, `FZ_LLM_PROVIDER`, `TE
 | xAI | `@ai-sdk/xai` |
 | AI/ML API, Ollama, Custom | `@ai-sdk/openai-compatible` (base URL preset or user-supplied) |
 
-Provider packages are loaded lazily so the `npx` cold start stays fast. Package versions must match the pinned `ai` major **(verify)**. The models chosen must support tool calling; `doctor` checks this.
+Provider packages are loaded lazily so the `npx` cold start stays fast. Provider package versions must be the ones built for `ai@^7` (check each package's peer dependency on `ai` when pinning). The models chosen must support tool calling; `doctor` checks this.
 
 ## 8. Archil usage and cost model
 
@@ -292,7 +293,20 @@ Estimated usage for one full pipeline run: ~10–25 `exec` calls, < 50 MB storag
 - Storage: $0.20 / GiB-month → negligible
 - Optional gateway in a 1 vCPU / 2 GiB sandbox: ~$0.095/h (~$9 for 4 days); **default: run the gateway locally**, which costs $0
 
-Free-plan caps (5 disks, 1,000 tool calls, 1 h sandbox, sandbox egress allowlist) are acceptable for development. Check whether the hackathon's $100 credits lift them **(verify)**. Because only the gateway calls external APIs, the egress allowlist is not a problem.
+Free-plan caps are hard caps with no overage: 5 disks (10 GB each), 1,000 serverless tool calls per month, 1 h sandbox compute per month, default-size exec only, no `network` option on exec, and a managed egress allowlist for sandboxes. They are acceptable for development if test disks are deleted (`doctor` must delete its test disk, or it uses one of the 5 slots). Check whether the hackathon's $100 credits move the account to the Developer plan **(verify)**. The gateway makes every external API call, so Lab code never needs outbound network access, except possibly a one-time `pip install` (see §12, Q1).
+
+### 8.1 Verified Archil facts (docs.archil.com + npm, Dec 12, 2026)
+| Topic | Fact |
+|---|---|
+| Packages | `disk@1.20.0` (`engines: node >= 22.19.0`), `@archildata/ai-sdk@0.0.37` (peer deps `ai@^7`, `disk@1.20.0`), install with `npm install ai disk @archildata/ai-sdk` |
+| Client | `import * as archil from "disk"` (env `ARCHIL_API_KEY`, `ARCHIL_REGION`) or `new Archil({ apiKey, region })` |
+| Disks | `const { disk } = await archil.createDisk({ name })`; `await archil.getDisk("dsk-…")` |
+| Exec | `await disk.exec(command, options?)`; options include `stream`, `baseImage` (e.g. `"python:3.13"`), `imageId`, `vcpuCount`, `memSizeMib`, `network` (Developer+), and for streamed execs `cwd`, `env`, `timeoutSeconds`. Streamed: `const proc = await disk.exec(cmd, { stream: true }); const { stdout } = await proc.wait();` |
+| Exec limits | 5 min per command (then `504 Exec timed out`); stdout/stderr capped at 4 MiB each; command ≤ 100 KiB; default 2 vCPU / 4096 MiB; working dir `/mnt/archil` |
+| Exec regions | AWS only: `aws-us-east-1`, `aws-us-west-2`, `aws-eu-west-1`. On `gcp-us-central1`, exec returns "Exec is not enabled" |
+| Files | Write via `putObject` (S3 API); read via `disk.getObject(path)`; signatures **(verify)** |
+| AI SDK tools | `createDiskTools(disk)` → `read_file`, `write_file`, `delete_file`, `list_files`, `glob`, `grep`, `run_bash` |
+| Default exec image | Contains "most common Unix tools"; Python/pandas are **not documented**, so use `baseImage: "python:3.13"` |
 
 Other costs: **LLM** (the main cost; BYOK). **OpenAlex**: free key, $1/day budget at ≈ $0.001 per search. **Crossref**: free.
 
@@ -314,11 +328,11 @@ Other costs: **LLM** (the main cost; BYOK). **OpenAlex**: free key, $1/day budge
 - `fuenzer-lab labs open <name>` prints the latest run summary and estimated cost.
 
 ## 12. Open questions (resolve in the Day-0 spike)
-1. Does the default `disk.exec` image include Python 3 + pandas/matplotlib? If not, does the `pip install --target` fallback work under the Free egress allowlist?
-2. What is the exact SDK call for uploading a Buffer to a disk path?
-3. What is the max `disk.exec` duration (the CI example suggests ~5 min)?
-4. Do the $100 hackathon credits switch the account to Developer-level limits?
-5. Which `ai` major does `@archildata/ai-sdk` require?
+1. **Open.** With `baseImage: "python:3.13"`, Python exists but pandas/matplotlib/scipy/python-docx do not. Does a one-time `pip install --target /mnt/archil/.pylib …` reach PyPI from a Free-plan exec (the exec `network` option is Developer-only, and the default exec egress is not documented)? If not: find a public image that already has these packages, or get the Developer plan.
+2. **Partly resolved.** Use `putObject` to write and `disk.getObject` to read; confirm the TypeScript signatures and Buffer support.
+3. **Resolved.** 5 minutes per command; output capped at 4 MiB per stream; command ≤ 100 KiB.
+4. **Open.** Do the $100 hackathon credits switch the account to Developer-level limits?
+5. **Resolved.** `ai@^7`, with `disk` pinned to `1.20.0`.
 
 
 ## 13. Installation and deployment
@@ -336,7 +350,7 @@ Both end in the same wizard (`fuenzer-lab onboard`) and the same result: a perma
 
 ### 13.2 `install.sh` (in the repo root, served from GitHub raw)
 1. Detect the OS/arch; refuse to run as root unless `--allow-root` is passed (recommend a dedicated user).
-2. Check Node ≥ 20. If missing, offer to install Node 22 LTS user-locally via `fnm`; no sudo.
+2. Check Node ≥ 22.19. If missing or older, offer to install the latest Node 22 LTS (or newer LTS) user-locally via `fnm`; no sudo.
 3. Set a user-level npm prefix (`~/.local`) if the global prefix is not writable, and add `~/.local/bin` to PATH in the shell rc.
 4. `npm i -g fuenzer-lab@latest` (permanent path, not the npx cache).
 5. If `better-sqlite3` has no prebuilt binary, print the exact command for `build-essential` + `python3`.
@@ -424,7 +438,7 @@ WantedBy=multi-user.target
 
 ### 13.6 VPS requirements
 - Linux VPS (e.g. Ubuntu 22.04+); **1 vCPU / 1 GB RAM** is enough.
-- **Node 20 or 22 LTS** (installed by `install.sh` if missing).
+- **Node 22.19 or later** (installed by `install.sh` if missing).
 - `build-essential` + `python3` only if `better-sqlite3` must compile.
 - **No domain, public IP, or open inbound port**: Telegram long polling, Slack Socket Mode, and the Discord gateway are all outbound. The firewall can block everything inbound except SSH.
 - Run as a non-root user; config/state live in `~/.fuenzer-lab/`.

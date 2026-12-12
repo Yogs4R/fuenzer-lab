@@ -23,16 +23,16 @@ Rule: **if a block runs > 2 h late, apply the cut list (§4) immediately.**
 ### D0 — Fri night: spike and skeleton (≈ 4 h)
 - [ ] Join via the hackathon link (adds the $100 credits); create an Archil API key; note the region.
 - [ ] Get a free OpenAlex API key; pick a Crossref `mailto`.
-- [ ] Check npm name availability: `npm view fuenzer-lab` (fallback `@fuenzer/lab`).
+- [x] Check npm name availability: `npm view fuenzer-lab` (fallback `@fuenzer/lab`). Free as of Dec 12.
 - [ ] **Spike script** (`scripts/spike.ts`), answering ARCHITECTURE §12:
-  - [ ] `createDisk` → `exec("python3 -c 'import pandas, matplotlib, docx'")`
-  - [ ] If the import fails: `pip install --target /mnt/archil/.pylib pandas matplotlib scipy python-docx` → re-test
-  - [ ] Upload a Buffer to `inputs/test.csv` (find the SDK call)
-  - [ ] Measure exec latency and confirm the max duration
-  - [ ] `createDiskTools` + one `generateText` call with your chosen provider
-- [ ] Scaffold: `package.json` (bin, type module), `tsup`, `tsconfig`, eslint/prettier, folder layout from ARCHITECTURE §3.
+  - [ ] `createDisk` → `exec("python3 -c 'import pandas, matplotlib, docx'", { baseImage: "python:3.13" })` (use an AWS region; exec is not available on GCP)
+  - [ ] If the import fails: `pip install --target /mnt/archil/.pylib pandas matplotlib scipy python-docx` → re-test (on the Free plan, exec `network` is Developer-only, so PyPI may be blocked; then try a public image with the packages preinstalled)
+  - [ ] Upload a Buffer to `inputs/test.csv` with `putObject`, read it back with `disk.getObject` (confirm signatures)
+  - [ ] Measure exec latency (max duration is documented: 5 min per command)
+  - [ ] `createDiskTools` + one `generateText` call with your chosen provider (`ai@^7`, `disk@1.20.0`, `@archildata/ai-sdk@0.0.37`)
+- [ ] Scaffold: `package.json` (bin, type module, `engines.node >= 22.19`), `tsup`, `tsconfig`, eslint/prettier, folder layout from ARCHITECTURE §3.
 - [ ] Commit `examples/survey.csv` (≈ 120 rows: screen_time, social_media_hours, sleep_hours, gpa, faculty, gender).
-- [ ] Public GitHub repo created now (empty README), so history shows the work was done during the hackathon.
+- [x] Public GitHub repo created now (README + Apache-2.0 license), so history shows the work was done during the hackathon.
 
 ### D1 — Sat: core engine (≈ 12 h)
 - [ ] `config/schema.ts` + `store.ts` (read env first, then `~/.fuenzer-lab`)
@@ -145,7 +145,7 @@ Demo: <youtube link>
 | LLM | ≤ $5 | Cheap fast model for orchestration/search; a smart model only for the Analyst and Writer |
 | OpenAlex | $0 | Free key, $1/day |
 | Crossref | $0 | Polite pool with `mailto` |
-| Hosting | $0 extra | Gateway runs on your existing VPS with pm2 (Node 20/22) |
+| Hosting | $0 extra | Gateway runs on your existing VPS with pm2 or systemd (Node ≥ 22.19) |
 
 ## 9. Daily check-in questions
 1. Did today's milestone pass end-to-end (not just unit pieces)?

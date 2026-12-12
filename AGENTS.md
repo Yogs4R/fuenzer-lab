@@ -1,0 +1,76 @@
+# AGENTS.md
+
+Instructions for AI coding agents working on this repository.
+
+## Project
+
+Fuenzer Lab is a multi-agent research team for student groups. It runs as one Node.js gateway process that serves CLI, Telegram, Discord, and Slack. Each group's Lab is one Archil disk that holds the group's shared memory and files. Built solo for the Archil Holiday Hackathon; the hard deadline is **Tue Dec 15, 2026, 12:00 WIB** (internal).
+
+Read these before making design decisions. They are the source of truth:
+
+- [PRD.md](./PRD.md): what to build and priorities (P0/P1/P2)
+- [ARCHITECTURE.md](./ARCHITECTURE.md): how to build it; §8.1 lists verified Archil API facts
+- [PLANNING.md](./PLANNING.md): day-by-day tasks and the **cut list** (§4)
+
+If code and docs disagree, update the docs in the same change, or ask.
+
+## Stack (pinned)
+
+- TypeScript, ESM, Node **≥ 22.19** (required by `disk`). Bun is not a target.
+- `disk@1.20.0` (exact) + `@archildata/ai-sdk@0.0.37` + `ai@^7`. Upgrade `disk` and `@archildata/ai-sdk` together.
+- CLI: `commander`, `@clack/prompts`, `picocolors`. Channels: `grammY`, `discord.js` v14, `@slack/bolt` (Socket Mode).
+- `better-sqlite3` for local state, `zod` for config and tool schemas, `tsup` for the bundle.
+- Python inside Archil only: exec with `baseImage: "python:3.13"`; pandas, matplotlib, scipy, python-docx.
+
+## Layout
+
+Follow ARCHITECTURE §3: `src/{cli,service,channels,core,agents,tools,llm,config}`, `python/` (scripts uploaded to each Lab disk), `examples/`, `docs/`.
+
+## Commands
+
+The project is not scaffolded yet. Once `package.json` exists, use its scripts (`npm run build`, `npm run dev`, `npm run lint`, `npm test`) and keep this section updated.
+
+## Rules
+
+**Architecture**
+- The gateway makes every external API call (LLM, OpenAlex, Crossref, chat platforms). Code running in Archil must not need outbound network access.
+- All generated code runs in Archil via `disk.exec`, never on the gateway host.
+- All Lab state lives as plain files on the Lab disk (ARCHITECTURE §5.2). Local `~/.fuenzer-lab/state.db` holds only channel bindings and join codes.
+- Resolve a Lab only from the server-side channel binding, never from user input.
+- Everything above `channels/` is platform-agnostic; platform limits belong inside each adapter.
+- Do not give agents `run_bash` or `delete_file` from `createDiskTools`; exec goes through `run_python` (timeout, truncation, logging).
+
+**Archil limits**
+- Exec: 5 min per command, 4 MiB per output stream, command ≤ 100 KiB. Write scripts to files and run them; never inline large code or data in the command.
+- Exec works only in `aws-us-east-1`, `aws-us-west-2`, `aws-eu-west-1`.
+- Free plan: 5 disks, 1,000 serverless tool calls per month (hard caps). Tests and `doctor` must delete disks they create and avoid needless exec calls.
+- Mark unconfirmed Archil API details as **(verify)** in docs and check https://docs.archil.com rather than guessing.
+
+**Honesty of output**
+- The Writer may cite only keys in `research/refs.json` (DOI-verified via Crossref). Keep the post-check that rejects unknown keys.
+- Numbers in reports come from `analysis/stats.json`.
+- Reports keep the footer "AI-assisted draft. Review before submission."
+
+**Security**
+- Secrets live only in `~/.fuenzer-lab/.env` (mode 600) or environment variables. Never write them to Lab disks, logs, unit files, or the repo.
+- Sanitize upload filenames (no path traversal); enforce the extension and 20 MB size whitelist.
+- Log to stdout/stderr only.
+
+**Code style**
+- Strict TypeScript; validate external input and LLM tool arguments with `zod`.
+- Small, readable modules. Prefer the simplest solution that meets a P0 requirement; this is a 3-day solo build.
+- Load LLM provider packages lazily to keep `npx` start fast.
+
+**Scope**
+- Build P0 first. Before starting P1 work, check PLANNING §4 (cut list).
+- Never cut: Archil disk memory, `disk.exec` analysis, DOI verification, the cross-platform demo, the video.
+
+## Git
+
+- Work on `main` unless asked otherwise; small commits with clear messages in English.
+- Do **not** add AI attribution to commits or PRs (no `Co-Authored-By` trailers for AI tools, no session links). Commits are authored by the maintainer.
+- Never commit `.env`, `state.db`, real API keys, or files from Lab disks.
+
+## Language
+
+Docs and code are in English. The maintainer may write in Bahasa Indonesia; reply in the language they use. Reports default to Bahasa Indonesia (`report.language: "id"`).

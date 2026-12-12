@@ -1,9 +1,61 @@
+# Dependencies
 node_modules/
+
+# Build output
 dist/
+*.tsbuildinfo
+*.tgz
+
+# Tests and coverage
 coverage/
+.vitest/
+
+# Logs
+logs/
 *.log
+npm-debug.log*
+pm2*.log
+
+# Secrets and local config (real config lives in ~/.fuenzer-lab/)
 .env
 .env.*
 !.env.example
+.fuenzer-lab/
+*.pem
+*.key
+
+# Local state (SQLite: channel bindings, join codes)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Service files generated on install
+ecosystem.config.cjs
+fuenzer-lab.service
+
+# Python (scripts in python/ run inside Archil)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pylib/
+
+# Local Lab output pulled from Archil disks (`labs pull`, spike runs)
+labs/
+.spike/
+tmp/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
 .DS_Store
-*.tsbuildinfo
+Thumbs.db
+
+# AI coding assistants (local only)
+CLAUDE.md
+CLAUDE.local.md
+.claude/
