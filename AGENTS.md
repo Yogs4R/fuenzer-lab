@@ -39,6 +39,8 @@ npm run spike          # Day-0 Archil spike (needs ARCHIL_API_KEY; creates and d
 npm run spike:cloud    # same, routed through HTTPS_PROXY (Claude Code cloud sessions)
 ```
 
+Default LLM for development: OpenRouter `deepseek/deepseek-v4.1-flash-1017` (budget: $5 total). Do not switch to pricier models without asking.
+
 No test runner yet. Keep this section updated when scripts change.
 
 In Claude Code cloud sessions, keys are injected by the network proxy, so set placeholders for the run: `ARCHIL_API_KEY=key-proxy-injected FZ_LLM_API_KEY=proxy-injected`. The `disk` SDK ignores `HTTPS_PROXY`; `scripts/dev/proxy.mjs` (used by `spike:cloud`) fixes that and is never part of the published CLI.

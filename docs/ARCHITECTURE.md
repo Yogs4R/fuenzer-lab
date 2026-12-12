@@ -223,8 +223,8 @@ state.db       # channel ↔ lab bindings, join codes
 {
   "llm": {
     "provider": "openrouter",
-    "fastModel": "google/gemini-3.5-flash-lite",
-    "smartModel": "anthropic/claude-sonnet-5.5",
+    "fastModel": "deepseek/deepseek-v4.1-flash-1017",
+    "smartModel": "deepseek/deepseek-v4.1-flash-1017",
     "baseUrl": null
   },
   "archil": { "region": "aws-us-east-1" },
@@ -233,7 +233,7 @@ state.db       # channel ↔ lab bindings, join codes
   "report": { "language": "id", "citationStyle": "apa7", "formats": ["md", "docx"] }
 }
 ```
-Model IDs are examples (both were listed on OpenRouter with tool support on Dec 12, 2026; IDs get retired, e.g. `google/gemini-2.5-flash` already was); onboarding fetches or suggests current IDs per provider. `archil.region` must be one of the exec-capable regions: `aws-us-east-1`, `aws-us-west-2`, `aws-eu-west-1`.
+Model IDs are examples. The default for development and the demo is DeepSeek V4.1 Flash for both roles (≈ $0.026 / $0.26 per M input/output tokens on OpenRouter, tool calling verified Dec 12, 2026) to stay within the $5 LLM budget; a stronger smart model can be set later. IDs get retired (e.g. `google/gemini-2.5-flash` already was); onboarding fetches or suggests current IDs per provider. `archil.region` must be one of the exec-capable regions: `aws-us-east-1`, `aws-us-west-2`, `aws-eu-west-1`.
 
 ### 7.3 Onboarding wizard (`npx fuenzer-lab` / `fuenzer-lab onboard`)
 ```

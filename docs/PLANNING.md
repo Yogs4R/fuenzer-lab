@@ -30,7 +30,7 @@ Rule: **if a block runs > 2 h late, apply the cut list (§4) immediately.**
   - [x] If the import fails: `pip install --target /mnt/archil/.pylib pandas matplotlib scipy python-docx` → re-test. Works on the Free plan (exec egress is unrestricted when `network` is omitted): ≈ 17 s, 51 MB, once per disk
   - [x] Upload a Buffer to `inputs/test.csv` with `putObject`, read it back with `disk.getObject` (confirmed: `getObject` returns `Uint8Array`)
   - [x] Measure exec latency: ≈ 150–250 ms per call on the default image; `python:3.13` analysis with pandas + chart + DOCX ≈ 9–12 s
-  - [x] `createDiskTools` + one `generateText` call with your chosen provider (OpenRouter, `google/gemini-3.5-flash-lite`) (`ai@^7`, `disk@1.20.0`, `@archildata/ai-sdk@0.0.37`)
+  - [x] `createDiskTools` + one `generateText` call with your chosen provider (OpenRouter; project default is now `deepseek/deepseek-v4.1-flash-1017` for both roles) (`ai@^7`, `disk@1.20.0`, `@archildata/ai-sdk@0.0.37`)
 - [x] Scaffold: `package.json` (bin, type module, `engines.node >= 22.19`), `tsup`, `tsconfig`, eslint/prettier, folder layout from ARCHITECTURE §3.
 - [x] Commit `examples/survey.csv` (120 synthetic rows: screen_time, social_media_hours, sleep_hours, gpa, faculty, gender).
 - [x] Public GitHub repo created now (README + Apache-2.0 license), so history shows the work was done during the hackathon.
@@ -143,7 +143,7 @@ Demo: <youtube link>
 | Item | Budget | Notes |
 |---|---|---|
 | Archil | ≤ $5 of $100 credits | Delete test disks in `doctor`; reuse the demo Lab |
-| LLM | ≤ $5 | Cheap fast model for orchestration/search; a smart model only for the Analyst and Writer |
+| LLM | ≤ $5 | DeepSeek V4.1 Flash via OpenRouter for every role (`deepseek/deepseek-v4.1-flash-1017`) |
 | OpenAlex | $0 | Free key, $1/day |
 | Crossref | $0 | Polite pool with `mailto` |
 | Hosting | $0 extra | Gateway runs on your existing VPS with pm2 or systemd (Node ≥ 22.19) |
