@@ -1,0 +1,121 @@
+respondent_id,gender,faculty,screen_time,social_media_hours,sleep_hours,gpa
+R001,Laki-laki,Kedokteran,9.1,2.9,7.2,3.65
+R002,Laki-laki,MIPA,4.4,1.4,7.4,3.54
+R003,Laki-laki,Ekonomi dan Bisnis,5.5,3.5,6.7,3.08
+R004,Perempuan,Ilmu Sosial dan Ilmu Politik,5.5,1.1,6.5,3.53
+R005,Laki-laki,Kedokteran,6.2,3.0,7.5,3.26
+R006,Perempuan,Teknik,7.4,2.4,7.0,3.46
+R007,Perempuan,Teknik,7.4,3.8,6.3,3.33
+R008,Laki-laki,Ilmu Sosial dan Ilmu Politik,6.3,3.8,7.2,3.12
+R009,Perempuan,Kedokteran,8.6,4.4,5.9,2.95
+R010,Laki-laki,MIPA,6.5,3.9,7.0,2.98
+R011,Perempuan,Kedokteran,10.1,8.1,4.9,3.18
+R012,Laki-laki,Kedokteran,13.2,4.6,6.3,3.28
+R013,Laki-laki,Teknik,5.1,1.7,6.4,3.08
+R014,Perempuan,Kedokteran,5.8,2.2,6.3,3.5
+R015,Perempuan,Ilmu Sosial dan Ilmu Politik,8.0,2.7,6.6,2.96
+R016,Perempuan,MIPA,8.9,3.9,6.2,3.06
+R017,Perempuan,Kedokteran,8.7,2.4,8.0,3.54
+R018,Laki-laki,Ekonomi dan Bisnis,3.5,2.0,,3.24
+R019,Laki-laki,Kedokteran,8.4,4.9,6.6,2.93
+R020,Perempuan,Ilmu Sosial dan Ilmu Politik,6.0,3.3,5.9,3.08
+R021,Perempuan,Kedokteran,7.7,3.7,6.3,3.55
+R022,Laki-laki,Kedokteran,7.5,4.5,6.1,3.44
+R023,Perempuan,MIPA,5.7,2.0,7.1,3.69
+R024,Laki-laki,Hukum,3.2,1.2,6.3,3.4
+R025,Perempuan,Hukum,5.4,4.0,7.1,3.53
+R026,Perempuan,MIPA,8.5,3.6,5.5,2.99
+R027,Perempuan,Teknik,9.3,5.1,6.6,3.23
+R028,Laki-laki,Ekonomi dan Bisnis,9.9,5.8,6.0,2.75
+R029,Perempuan,Teknik,5.5,1.7,5.9,3.68
+R030,Perempuan,Ilmu Sosial dan Ilmu Politik,4.2,2.0,7.0,3.37
+R031,Perempuan,Teknik,5.4,2.6,5.6,3.23
+R032,Laki-laki,Ekonomi dan Bisnis,7.2,3.8,6.9,3.2
+R033,Perempuan,Teknik,6.2,3.9,6.0,2.98
+R034,Laki-laki,MIPA,8.3,4.1,5.5,3.22
+R035,Laki-laki,Ekonomi dan Bisnis,6.6,3.9,7.1,3.13
+R036,Perempuan,Ekonomi dan Bisnis,5.4,2.3,7.6,3.69
+R037,Perempuan,MIPA,7.9,2.3,5.8,3.54
+R038,Perempuan,Teknik,8.0,5.1,5.8,3.29
+R039,Laki-laki,Teknik,6.0,2.2,7.2,3.05
+R040,Laki-laki,Teknik,5.9,4.9,4.7,3.13
+R041,Laki-laki,Kedokteran,7.2,5.2,5.6,2.9
+R042,Laki-laki,Ilmu Sosial dan Ilmu Politik,8.0,3.4,6.4,3.24
+R043,Laki-laki,Kedokteran,8.4,3.2,6.7,3.07
+R044,Perempuan,Ilmu Sosial dan Ilmu Politik,6.8,2.6,6.9,3.2
+R045,Laki-laki,Teknik,2.7,1.0,7.5,3.74
+R046,Laki-laki,Ilmu Sosial dan Ilmu Politik,7.5,3.7,5.7,3.34
+R047,Laki-laki,Ilmu Sosial dan Ilmu Politik,3.7,0.5,9.5,3.63
+R048,Laki-laki,Kedokteran,10.2,4.8,3.7,2.86
+R049,Perempuan,MIPA,7.2,5.0,6.8,2.82
+R050,Laki-laki,Ilmu Sosial dan Ilmu Politik,7.8,3.5,6.3,3.34
+R051,Perempuan,Ekonomi dan Bisnis,7.2,3.3,6.9,3.2
+R052,Perempuan,Kedokteran,11.2,5.9,4.0,2.86
+R053,Perempuan,Ekonomi dan Bisnis,5.6,2.3,8.1,3.69
+R054,Perempuan,Ilmu Sosial dan Ilmu Politik,10.7,6.5,4.8,2.57
+R055,Perempuan,Ekonomi dan Bisnis,6.4,3.6,7.4,3.59
+R056,Laki-laki,Teknik,8.0,5.1,6.9,3.19
+R057,Laki-laki,Kedokteran,8.5,5.2,6.4,3.1
+R058,Perempuan,Ekonomi dan Bisnis,6.9,3.7,6.2,2.76
+R059,Perempuan,Ilmu Sosial dan Ilmu Politik,8.0,4.0,,2.59
+R060,Perempuan,MIPA,3.3,1.8,7.0,3.31
+R061,Laki-laki,Teknik,11.9,6.5,5.7,2.86
+R062,Laki-laki,MIPA,9.5,3.1,6.7,3.37
+R063,Laki-laki,MIPA,9.8,3.3,7.3,3.4
+R064,Perempuan,MIPA,4.3,1.8,6.1,3.59
+R065,Laki-laki,Teknik,9.2,5.2,6.0,2.9
+R066,Laki-laki,MIPA,7.9,3.3,6.4,3.32
+R067,Laki-laki,Ekonomi dan Bisnis,10.7,6.2,5.8,2.85
+R068,Perempuan,MIPA,3.9,1.2,6.9,3.74
+R069,Laki-laki,MIPA,4.8,0.5,7.6,3.93
+R070,Laki-laki,Teknik,5.8,3.6,5.6,3.36
+R071,Laki-laki,Kedokteran,10.5,5.6,4.9,3.02
+R072,Perempuan,MIPA,5.6,4.6,6.4,2.98
+R073,Laki-laki,Teknik,7.1,3.2,6.9,3.07
+R074,Perempuan,Ekonomi dan Bisnis,7.1,3.0,6.1,3.04
+R075,Perempuan,Ekonomi dan Bisnis,9.5,5.0,6.0,3.19
+R076,Laki-laki,MIPA,4.9,3.9,6.5,3.4
+R077,Laki-laki,Ilmu Sosial dan Ilmu Politik,8.2,4.6,6.8,2.84
+R078,Perempuan,Hukum,7.3,4.0,7.1,3.19
+R079,Laki-laki,Ekonomi dan Bisnis,8.9,4.2,5.2,3.39
+R080,Laki-laki,Teknik,4.9,3.9,7.6,2.93
+R081,Laki-laki,MIPA,9.9,6.4,6.3,2.81
+R082,Perempuan,Kedokteran,8.5,4.5,5.2,2.9
+R083,Laki-laki,Hukum,5.1,1.9,6.8,3.61
+R084,Laki-laki,Ekonomi dan Bisnis,7.2,4.6,6.4,3.29
+R085,Laki-laki,MIPA,7.6,3.9,7.0,3.17
+R086,Laki-laki,Ekonomi dan Bisnis,6.6,4.0,6.1,3.4
+R087,Laki-laki,Kedokteran,6.5,3.3,5.6,3.2
+R088,Perempuan,MIPA,7.5,4.7,6.6,2.9
+R089,Perempuan,Ilmu Sosial dan Ilmu Politik,4.7,1.9,8.9,3.37
+R090,Laki-laki,Ekonomi dan Bisnis,4.9,1.9,6.1,3.19
+R091,Perempuan,Hukum,3.5,2.5,7.1,3.55
+R092,Laki-laki,Teknik,5.4,3.5,7.0,3.36
+R093,Perempuan,Teknik,6.0,3.2,7.1,3.47
+R094,Laki-laki,MIPA,6.5,4.6,,3.14
+R095,Perempuan,Kedokteran,10.2,8.1,5.8,2.82
+R096,Perempuan,Ilmu Sosial dan Ilmu Politik,8.4,2.6,7.2,3.08
+R097,Laki-laki,Ekonomi dan Bisnis,9.3,5.8,5.4,2.75
+R098,Laki-laki,MIPA,5.1,3.8,6.7,3.12
+R099,Perempuan,MIPA,6.9,2.5,5.6,3.33
+R100,Perempuan,Kedokteran,4.6,0.7,6.0,3.42
+R101,Laki-laki,Ilmu Sosial dan Ilmu Politik,6.0,2.5,5.7,3.04
+R102,Perempuan,Teknik,6.4,3.3,8.3,3.53
+R103,Perempuan,Hukum,13.0,7.3,6.3,2.58
+R104,Perempuan,Kedokteran,8.9,3.9,7.0,2.9
+R105,Laki-laki,MIPA,7.6,2.8,6.9,3.01
+R106,Laki-laki,Kedokteran,7.5,4.7,5.8,3.21
+R107,Laki-laki,Kedokteran,11.9,6.3,6.2,3.38
+R108,Laki-laki,Ekonomi dan Bisnis,8.0,2.6,6.3,3.48
+R109,Laki-laki,MIPA,4.2,0.9,5.2,3.93
+R110,Perempuan,Ekonomi dan Bisnis,6.6,2.7,7.1,3.2
+R111,Perempuan,Hukum,7.1,4.3,7.1,3.23
+R112,Perempuan,Hukum,9.0,4.2,6.7,3.2
+R113,Perempuan,Ilmu Sosial dan Ilmu Politik,5.9,1.5,6.7,3.64
+R114,Laki-laki,Ilmu Sosial dan Ilmu Politik,9.4,4.5,5.8,3.23
+R115,Laki-laki,Kedokteran,10.8,7.1,5.3,2.83
+R116,Perempuan,Hukum,4.6,3.4,5.2,3.22
+R117,Perempuan,Ilmu Sosial dan Ilmu Politik,6.5,3.4,7.1,3.09
+R118,Perempuan,Ilmu Sosial dan Ilmu Politik,6.2,3.1,6.0,3.16
+R119,Laki-laki,Teknik,6.3,1.5,6.8,3.52
+R120,Perempuan,Hukum,5.1,1.6,6.6,3.32

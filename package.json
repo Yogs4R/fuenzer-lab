@@ -1,0 +1,63 @@
+{
+  "name": "fuenzer-lab",
+  "version": "0.0.0",
+  "description": "A multi-agent research team for student groups that lives in your chat (Telegram, Discord, Slack) and your terminal, with a shared memory on an Archil disk.",
+  "license": "Apache-2.0",
+  "author": "Ridwan Yoga Suryantara (https://github.com/Yogs4R)",
+  "homepage": "https://github.com/Yogs4R/fuenzer-lab#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yogs4R/fuenzer-lab.git"
+  },
+  "bugs": "https://github.com/Yogs4R/fuenzer-lab/issues",
+  "keywords": [
+    "archil",
+    "ai-agents",
+    "research",
+    "telegram",
+    "discord",
+    "slack",
+    "cli"
+  ],
+  "type": "module",
+  "bin": {
+    "fuenzer-lab": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "python",
+    "examples"
+  ],
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsx src/cli/index.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "spike": "tsx scripts/spike.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.105",
+    "@archildata/ai-sdk": "0.0.37",
+    "@openrouter/ai-sdk-provider": "^3.1.0",
+    "ai": "^7.1.5",
+    "commander": "^15.1.0",
+    "disk": "1.20.0",
+    "picocolors": "^1.1.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.2",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0"
+  }
+}
