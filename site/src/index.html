@@ -1,0 +1,2477 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fuenzer Lab — Multi-agent research team for student groups</title>
+    <meta
+      name="description"
+      content="A multi-agent research team for student groups that lives in your chat (Telegram, Discord, Slack) and your terminal, with a shared memory on an Archil disk. Open source, Apache-2.0."
+    />
+    <link rel="canonical" href="https://lab.fuenzer.web.id/" />
+    <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121412" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Fuenzer Lab" />
+    <meta property="og:url" content="https://lab.fuenzer.web.id/" />
+    <meta
+      property="og:title"
+      content="Fuenzer Lab — Multi-agent research team for student groups"
+    />
+    <meta
+      property="og:description"
+      content="A multi-agent research team for student groups that lives in your chat (Telegram, Discord, Slack) and your terminal, with a shared memory on an Archil disk. Open source, Apache-2.0."
+    />
+    <meta property="og:image" content="https://lab.fuenzer.web.id/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('fz-theme');
+          if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches))
+            document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;icon_names=admin_panel_settings,arrow_forward,article,calculate,check,confirmation_number,content_copy,dark_mode,description,dns,expand_more,fact_check,folder_shared,forum,hub,light_mode,menu_book,photo_camera,play_arrow,play_circle,query_stats,report_problem,speed,terminal,verified&amp;display=block"
+      rel="stylesheet"
+    />
+    <link href="styles.css" rel="stylesheet" />
+  </head>
+  <body
+    class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-surface-enter"
+  >
+    <div class="min-h-screen flex flex-col">
+      <header
+        class="sticky top-0 z-30 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface"
+      >
+        <div
+          class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md"
+        >
+          <a
+            class="flex items-center gap-gutter-sm text-light-on-surface dark:text-dark-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary rounded"
+            href="#top"
+          >
+            <img
+              alt="Fuenzer Lab logo"
+              class="w-8 h-8 rounded object-contain bg-light-surface-container-lowest p-0.5 border border-light-outline-variant dark:border-dark-outline-variant"
+              height="64"
+              src="assets/logo-64.webp"
+              srcset="assets/logo-64.webp 1x, assets/logo-128.webp 2x"
+              width="64"
+            />
+            <span class="font-title text-title-md tracking-tight">Fuenzer Lab</span>
+          </a>
+          <nav
+            aria-label="Primary"
+            class="hidden md:flex items-center gap-gutter-lg text-label-lg font-label text-light-on-surface-variant dark:text-dark-on-surface-variant"
+          >
+            <a
+              class="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change"
+              data-i18n="nav_how"
+              href="#how-it-works"
+              >How it works</a
+            >
+            <a
+              class="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change"
+              data-i18n="nav_features"
+              href="#features"
+              >Features</a
+            >
+            <a
+              class="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change"
+              data-i18n="nav_platforms"
+              href="#platforms"
+              >Platforms</a
+            >
+            <a
+              class="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change"
+              data-i18n="nav_lecturers"
+              href="#lecturers"
+              >For lecturers</a
+            >
+            <a
+              class="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change"
+              data-i18n="nav_quickstart"
+              href="#quickstart"
+              >Quick start</a
+            >
+            <a
+              class="hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change"
+              data-i18n="nav_faq"
+              href="#faq"
+              >FAQ</a
+            >
+          </nav>
+          <div class="flex items-center gap-gutter-sm">
+            <div
+              aria-label="Language toggle"
+              class="inline-flex items-center rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-0.5"
+              role="group"
+            >
+              <button
+                aria-pressed="true"
+                class="px-2.5 py-1 rounded-full font-label text-label-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary transition-colors duration-state-change"
+                data-lang="en"
+                id="lang-en"
+                type="button"
+              >
+                EN
+              </button>
+              <button
+                aria-pressed="false"
+                class="px-2.5 py-1 rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change"
+                data-lang="id"
+                id="lang-id"
+                type="button"
+              >
+                ID
+              </button>
+            </div>
+            <button
+              aria-label="Toggle color theme"
+              class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
+              data-i18n-aria="aria.theme"
+              id="theme-toggle"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="material-symbols-outlined text-title-md"
+                id="theme-icon"
+                >dark_mode</span
+              >
+            </button>
+            <a
+              aria-label="Star fuenzer-lab on GitHub"
+              class="gh-star-3d inline-flex items-center justify-center gap-gutter-sm h-9 px-3.5 rounded border border-light-inverse-surface dark:border-dark-outline-variant bg-light-inverse-surface dark:bg-dark-surface-container-high text-light-inverse-on-surface dark:text-dark-on-surface font-label text-label-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
+              data-i18n-aria="aria.star"
+              href="https://github.com/Yogs4R/fuenzer-lab"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <svg aria-hidden="true" class="w-4 h-4 shrink-0 fill-current" viewbox="0 0 16 16">
+                <path
+                  d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"
+                ></path>
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="w-3.5 h-3.5 shrink-0 fill-mint-glow"
+                viewbox="0 0 16 16"
+              >
+                <path
+                  d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"
+                ></path>
+              </svg>
+              <span
+                aria-hidden="true"
+                class="w-px h-4 bg-dark-outline-variant"
+                hidden=""
+                id="star-sep"
+              ></span>
+              <span class="font-mono text-mono-sm tabular-nums" hidden="" id="star-count"></span>
+            </a>
+          </div>
+        </div>
+      </header>
+      <main class="flex-1" id="top">
+        <section
+          class="hero-pattern py-section border-b border-light-outline-variant dark:border-dark-outline-variant"
+        >
+          <div
+            class="max-w-4xl mx-auto px-page-margin text-center flex flex-col items-center gap-gutter-lg"
+          >
+            <div aria-hidden="true" class="h-7"></div>
+            <h1
+              class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance"
+              data-i18n="hero_title"
+            >
+              Your study group's research team. Shared memory in every chat.
+            </h1>
+            <p
+              class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-2xl text-pretty"
+              data-i18n="hero_pitch"
+            >
+              A multi-agent research team for student groups that lives in your chat and your
+              terminal, with a shared memory on an Archil disk.
+            </p>
+            <div
+              class="w-full max-w-2xl rounded-md border border-light-inverse-surface dark:border-dark-outline-variant bg-light-inverse-surface dark:bg-dark-surface-container-lowest text-light-inverse-on-surface dark:text-dark-on-surface overflow-hidden text-left"
+            >
+              <div
+                aria-label="Install methods"
+                class="flex items-center justify-between border-b border-dark-outline-variant bg-dark-surface-container-low px-gutter-md pt-gutter-sm gap-gutter-md"
+                role="tablist"
+              >
+                <div aria-hidden="true" class="flex items-center gap-1.5 pb-gutter-sm">
+                  <span class="w-2.5 h-2.5 rounded-full bg-dark-outline"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-dark-outline"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-dark-outline"></span>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <button
+                    aria-controls="install-panel-npx"
+                    aria-selected="true"
+                    class="install-tab px-3 py-1.5 rounded-t font-mono text-mono-sm border-b-2 border-mint-glow text-mint-glow bg-light-inverse-surface dark:bg-dark-surface-container-lowest transition-colors duration-state-change"
+                    data-install-tab="npx"
+                    id="install-tab-npx"
+                    role="tab"
+                    tabindex="0"
+                  >
+                    <span>npx</span>
+                  </button>
+                  <button
+                    aria-controls="install-panel-npm"
+                    aria-selected="false"
+                    class="install-tab px-3 py-1.5 rounded-t font-mono text-mono-sm border-b-2 border-transparent text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change"
+                    data-install-tab="npm"
+                    id="install-tab-npm"
+                    role="tab"
+                    tabindex="-1"
+                  >
+                    <span>npm</span>
+                  </button>
+                  <button
+                    aria-controls="install-panel-curl"
+                    aria-selected="false"
+                    class="install-tab px-3 py-1.5 rounded-t font-mono text-mono-sm border-b-2 border-transparent text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change"
+                    data-install-tab="curl"
+                    id="install-tab-curl"
+                    role="tab"
+                    tabindex="-1"
+                  >
+                    <span>curl</span>
+                  </button>
+                </div>
+              </div>
+              <div class="p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div
+                  aria-labelledby="install-tab-npx"
+                  class="install-panel overflow-x-auto flex items-center gap-gutter-sm"
+                  id="install-panel-npx"
+                  role="tabpanel"
+                >
+                  <span aria-hidden="true" class="font-mono text-mono-md text-mint-glow select-none"
+                    >$</span
+                  >
+                  <code
+                    class="font-mono text-mono-md text-light-inverse-on-surface dark:text-dark-on-surface"
+                    >npx fuenzer-lab</code
+                  >
+                </div>
+                <div
+                  aria-labelledby="install-tab-npm"
+                  class="install-panel overflow-x-auto flex items-center gap-gutter-sm"
+                  hidden=""
+                  id="install-panel-npm"
+                  role="tabpanel"
+                >
+                  <span aria-hidden="true" class="font-mono text-mono-md text-mint-glow select-none"
+                    >$</span
+                  >
+                  <code
+                    class="font-mono text-mono-md text-light-inverse-on-surface dark:text-dark-on-surface"
+                    >npm install -g fuenzer-lab</code
+                  >
+                </div>
+                <div
+                  aria-labelledby="install-tab-curl"
+                  class="install-panel overflow-x-auto flex items-center gap-gutter-sm"
+                  hidden=""
+                  id="install-panel-curl"
+                  role="tabpanel"
+                >
+                  <span aria-hidden="true" class="font-mono text-mono-md text-mint-glow select-none"
+                    >$</span
+                  >
+                  <code
+                    class="font-mono text-mono-md text-light-inverse-on-surface dark:text-dark-on-surface"
+                    >curl -fsSL https://lab.fuenzer.web.id/install.sh | bash</code
+                  >
+                </div>
+                <button
+                  aria-label="Copy install command"
+                  class="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded border border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface-variant transition-colors duration-state-change hover:text-dark-on-surface hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-mint-glow"
+                  data-i18n-aria="aria.copy"
+                  id="copy-install-btn"
+                  type="button"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="material-symbols-outlined text-title-md"
+                    id="copy-install-icon"
+                    >content_copy</span
+                  >
+                </button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+              <a
+                class="gh-star-3d inline-flex items-center justify-center gap-gutter-sm h-11 px-5 rounded border border-light-inverse-surface dark:border-dark-outline-variant bg-light-inverse-surface dark:bg-dark-surface-container-high text-light-inverse-on-surface dark:text-dark-on-surface font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
+                href="https://github.com/Yogs4R/fuenzer-lab"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <svg aria-hidden="true" class="w-5 h-5 shrink-0 fill-current" viewbox="0 0 16 16">
+                  <path
+                    d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"
+                  ></path>
+                </svg>
+                <span data-i18n="cta_github">View on GitHub</span>
+              </a>
+              <a
+                class="inline-flex items-center justify-center gap-gutter-sm h-11 px-5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
+                href="#demo"
+              >
+                <span
+                  aria-hidden="true"
+                  class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary"
+                  >play_circle</span
+                >
+                <span data-i18n="cta_demo">Watch the demo</span>
+              </a>
+            </div>
+          </div>
+        </section>
+        <section
+          class="py-section bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant"
+        >
+          <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+            <div class="max-w-2xl flex flex-col gap-gutter-sm">
+              <h2
+                class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance"
+                data-i18n="problem_heading"
+              >
+                Why student group research breaks down
+              </h2>
+              <p
+                class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                data-i18n="problem_sub"
+              >
+                Generic AI assistants work for one person on a web page—with no access to the
+                group's data and no shared memory.
+              </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+              <article
+                class="h-full p-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-sm"
+              >
+                <span
+                  aria-hidden="true"
+                  class="material-symbols-outlined text-light-primary dark:text-dark-primary text-headline-md"
+                  >forum</span
+                >
+                <h3
+                  class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                  data-i18n="problem.1"
+                >
+                  Scattered across chat apps
+                </h3>
+                <p
+                  class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                  data-i18n="problem.2"
+                >
+                  One member prefers Telegram, the lab uses Discord, and the campus org uses Slack.
+                  Files and decisions get lost in the scroll.
+                </p>
+              </article>
+              <article
+                class="h-full p-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-sm"
+              >
+                <span
+                  aria-hidden="true"
+                  class="material-symbols-outlined text-light-primary dark:text-dark-primary text-headline-md"
+                  >menu_book</span
+                >
+                <h3
+                  class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                  data-i18n="problem.3"
+                >
+                  Hours finding references
+                </h3>
+                <p
+                  class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                  data-i18n="problem.4"
+                >
+                  Hunting for credible, peer-reviewed papers—especially in both English and
+                  Indonesian journals—eats up nights before deadlines.
+                </p>
+              </article>
+              <article
+                class="h-full p-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-sm"
+              >
+                <span
+                  aria-hidden="true"
+                  class="material-symbols-outlined text-light-error dark:text-dark-error text-headline-md"
+                  >report_problem</span
+                >
+                <h3
+                  class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                  data-i18n="problem.5"
+                >
+                  Hallucinated citations
+                </h3>
+                <p
+                  class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                  data-i18n="problem.6"
+                >
+                  Standard AI chatbots routinely invent paper titles, authors, and DOIs that fail
+                  verification when a lecturer checks them.
+                </p>
+              </article>
+              <article
+                class="h-full p-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-sm"
+              >
+                <span
+                  aria-hidden="true"
+                  class="material-symbols-outlined text-light-primary dark:text-dark-primary text-headline-md"
+                  >query_stats</span
+                >
+                <h3
+                  class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                  data-i18n="problem.7"
+                >
+                  Data analysis bottlenecks
+                </h3>
+                <p
+                  class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                  data-i18n="problem.8"
+                >
+                  Running descriptive stats, correlations, and charts on CSV/XLSX survey data
+                  requires Python or SPSS skills not every member has.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+        <section
+          class="py-section border-b border-light-outline-variant dark:border-dark-outline-variant"
+          id="demo"
+        >
+          <div class="max-w-4xl mx-auto px-page-margin flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <h2
+                class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface"
+                data-i18n="demo_heading"
+              >
+                See one Lab across three platforms
+              </h2>
+              <p
+                class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                data-i18n="demo.1"
+              >
+                Upload survey data in Telegram, ask for a revision in Discord, and pull the finished
+                report from the terminal.
+              </p>
+            </div>
+            <figure class="flex flex-col gap-gutter-sm">
+              <div
+                class="aspect-video w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container flex flex-col items-center justify-center gap-gutter-md p-gutter-lg text-center"
+                data-youtube-id=""
+                id="demo-video"
+              >
+                <div
+                  class="w-16 h-16 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="material-symbols-outlined text-headline-lg"
+                    style="font-variation-settings: 'FILL' 1"
+                    >play_arrow</span
+                  >
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span
+                    class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                    data-i18n="demo.2"
+                    >Demo video coming soon</span
+                  >
+                  <span
+                    class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    data-i18n="demo.3"
+                    >#ArchilHolidayHack · 3-minute walkthrough</span
+                  >
+                </div>
+              </div>
+              <figcaption
+                class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                data-i18n="demo.4"
+              >
+                An end-to-end run: a dataset uploaded in Telegram, Researcher and Analyst working in
+                parallel on Archil, a revision asked in Discord, and the report pulled from the
+                terminal.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+        <section
+          class="py-section bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant"
+          id="how-it-works"
+        >
+          <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+            <div class="max-w-2xl flex flex-col gap-gutter-sm">
+              <h2
+                class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance"
+                data-i18n="how_heading"
+              >
+                How the agent team works
+              </h2>
+              <p
+                class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                data-i18n="how_it_works.1"
+              >
+                One lightweight Node.js gateway routes messages from your chat or terminal to five
+                specialized agents backed by an Archil disk.
+              </p>
+            </div>
+            <div
+              class="p-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-lg"
+            >
+              <div
+                class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm"
+              >
+                <span
+                  class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  data-i18n="how_it_works.2"
+                  >AGENT PIPELINE &amp; ARCHIL ARCHITECTURE</span
+                >
+                <span
+                  class="font-mono text-mono-sm text-light-primary dark:text-dark-primary"
+                  data-i18n="how_it_works.3"
+                  >Gateway thinks &amp; talks · Archil stores &amp; computes</span
+                >
+              </div>
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+                <div
+                  class="lg:col-span-3 p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container flex flex-col justify-between gap-gutter-sm"
+                >
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between gap-gutter-xs">
+                      <span
+                        class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                        data-i18n="how_it_works.4"
+                        >1. Orchestrator</span
+                      >
+                      <span
+                        aria-hidden="true"
+                        class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-md"
+                        >hub</span
+                      >
+                    </div>
+                    <p
+                      class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                      data-i18n-html="how_it_works.5"
+                    >
+                      Reads Lab memory (<code>facts.md</code>, <code>decisions.md</code>), writes
+                      <code>plan.json</code>, dispatches agents, and updates memory.
+                    </p>
+                  </div>
+                  <span
+                    class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary"
+                    data-i18n="how_it_works.6"
+                    >fast model</span
+                  >
+                </div>
+                <div
+                  class="hidden lg:flex lg:col-span-1 items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                >
+                  <span aria-hidden="true" class="material-symbols-outlined">arrow_forward</span>
+                </div>
+                <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+                  <div
+                    class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container flex flex-col gap-gutter-xs"
+                  >
+                    <div class="flex items-center justify-between gap-gutter-xs">
+                      <span
+                        class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                        data-i18n="how_it_works.7"
+                        >2a. Researcher</span
+                      >
+                      <span
+                        class="font-mono text-mono-sm px-2 py-0.5 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container"
+                        data-i18n="how_it_works.8"
+                        >parallel</span
+                      >
+                    </div>
+                    <p
+                      class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                      data-i18n-html="how_it_works.9"
+                    >
+                      Searches OpenAlex (ID + EN queries) and verifies every DOI with Crossref.
+                      Writes <code>refs.json</code> &amp; <code>references.bib</code>.
+                    </p>
+                  </div>
+                  <div
+                    class="p-gutter-md rounded border border-light-primary dark:border-dark-primary bg-light-surface-container-low dark:bg-dark-surface-container flex flex-col gap-gutter-xs"
+                  >
+                    <div class="flex items-center justify-between gap-gutter-xs">
+                      <span
+                        class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                        data-i18n="how_it_works.10"
+                        >2b. Analyst</span
+                      >
+                      <span
+                        class="font-mono text-mono-sm px-2 py-0.5 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container"
+                        data-i18n="how_it_works.11"
+                        >disk.exec</span
+                      >
+                    </div>
+                    <p
+                      class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                      data-i18n-html="how_it_works.12"
+                    >
+                      Writes Python for your CSV/XLSX and runs it inside an Archil microVM
+                      (<code>python:3.13</code>) to produce charts + <code>stats.json</code>.
+                    </p>
+                  </div>
+                </div>
+                <div
+                  class="hidden lg:flex lg:col-span-1 items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                >
+                  <span aria-hidden="true" class="material-symbols-outlined">arrow_forward</span>
+                </div>
+                <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+                  <div
+                    class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container flex flex-col gap-gutter-xs"
+                  >
+                    <span
+                      class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                      data-i18n="how_it_works.13"
+                      >3. Writer</span
+                    >
+                    <p
+                      class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                      data-i18n-html="how_it_works.14"
+                    >
+                      Composes <code>report.md</code> and renders <code>report.docx</code> with
+                      embedded charts inside Archil. Cites only <code>refs.json</code>.
+                    </p>
+                  </div>
+                  <div
+                    class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container flex flex-col gap-gutter-xs"
+                  >
+                    <span
+                      class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                      data-i18n="how_it_works.15"
+                      >4. Reviewer</span
+                    >
+                    <p
+                      class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                      data-i18n-html="how_it_works.16"
+                    >
+                      Checks every number against <code>stats.json</code> and every citation against
+                      its abstract; flags weak claims before delivery.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section
+          class="py-section border-b border-light-outline-variant dark:border-dark-outline-variant"
+          id="features"
+        >
+          <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+            <div class="max-w-2xl flex flex-col gap-gutter-sm">
+              <h2
+                class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance"
+                data-i18n="features.1"
+              >
+                Built for real group research workflows
+              </h2>
+              <p
+                class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                data-i18n="features.2"
+              >
+                Everything a student group needs from initial question to verified draft—stored on
+                one Archil disk and accessible from any channel.
+              </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+              <article
+                class="h-full p-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-sm"
+              >
+                <div
+                  class="flex items-start gap-gutter-sm text-light-primary dark:text-dark-primary"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="material-symbols-outlined text-headline-md shrink-0 leading-none"
+                    >folder_shared</span
+                  >
+                  <h3
+                    class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                    data-i18n="features.3"
+                  >
+                    Shared Lab memory
+                  </h3>
+                </div>
+                <p
+                  class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                  data-i18n-html="features.4"
+                >
+                  One Archil disk per group holds <code>facts.md</code>, <code>decisions.md</code>,
+                  <code>conversation.jsonl</code>, and all uploaded datasets across every platform.
+                </p>
+              </article>
+              <article
+                class="h-full p-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-sm"
+              >
+                <div
+                  class="flex items-start gap-gutter-sm text-light-primary dark:text-dark-primary"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="material-symbols-outlined text-headline-md shrink-0 leading-none"
+                    >verified</span
+                  >
+                  <h3
+                    class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                    data-i18n="features.5"
+                  >
+                    DOI-verified literature
+                  </h3>
+                </div>
+                <p
+                  class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                  data-i18n="features.6"
+                >
+                  Queries OpenAlex in Indonesian and English, and verifies every DOI against
+                  Crossref before the Writer is allowed to cite it.
+                </p>
+              </article>
+              <article
+                class="h-full p-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-sm"
+              >
+                <div
+                  class="flex items-start gap-gutter-sm text-light-primary dark:text-dark-primary"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="material-symbols-outlined text-headline-md shrink-0 leading-none"
+                    >terminal</span
+                  >
+                  <h3
+                    class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                    data-i18n="features.7"
+                  >
+                    Sandboxed Python analysis
+                  </h3>
+                </div>
+                <p
+                  class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                  data-i18n-html="features.8"
+                >
+                  Runs descriptive stats, correlations, group comparisons, and PNG charts on
+                  CSV/XLSX uploads inside isolated Archil microVMs (<code>disk.exec</code>).
+                </p>
+              </article>
+              <article
+                class="h-full p-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-sm"
+              >
+                <div
+                  class="flex items-start gap-gutter-sm text-light-primary dark:text-dark-primary"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="material-symbols-outlined text-headline-md shrink-0 leading-none"
+                    >description</span
+                  >
+                  <h3
+                    class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                    data-i18n="features.9"
+                  >
+                    Structured DOCX &amp; BibTeX
+                  </h3>
+                </div>
+                <p
+                  class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                  data-i18n-html="features.10"
+                >
+                  Produces <code>report.md</code>, renders <code>report.docx</code> with embedded
+                  charts inside Archil, and exports <code>references.bib</code>.
+                </p>
+              </article>
+              <article
+                class="h-full p-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-sm"
+              >
+                <div
+                  class="flex items-start gap-gutter-sm text-light-primary dark:text-dark-primary"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="material-symbols-outlined text-headline-md shrink-0 leading-none"
+                    >fact_check</span
+                  >
+                  <h3
+                    class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                    data-i18n="features.11"
+                  >
+                    Automated Reviewer pass
+                  </h3>
+                </div>
+                <p
+                  class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                  data-i18n-html="features.12"
+                >
+                  Audits every reported number against <code>stats.json</code> and every citation
+                  against its abstract, flagging overgeneralized claims in one pass.
+                </p>
+              </article>
+              <article
+                class="h-full p-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-sm"
+              >
+                <div
+                  class="flex items-start gap-gutter-sm text-light-primary dark:text-dark-primary"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="material-symbols-outlined text-headline-md shrink-0 leading-none"
+                    >dns</span
+                  >
+                  <h3
+                    class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                    data-i18n="features.13"
+                  >
+                    Self-hosted &amp; multi-channel
+                  </h3>
+                </div>
+                <p
+                  class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                  data-i18n-html="features.14"
+                >
+                  Runs as a single Node.js gateway on a laptop or 1 vCPU / 1 GB VPS with Telegram,
+                  Discord, Slack, and CLI support plus <code>systemd</code>/<code>pm2</code> service
+                  management.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+        <section
+          class="py-section border-b border-light-outline-variant dark:border-dark-outline-variant"
+          id="platforms"
+        >
+          <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+              <div class="max-w-2xl flex flex-col gap-gutter-sm">
+                <h2
+                  class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance"
+                  data-i18n="platforms_heading"
+                >
+                  One Lab, every platform
+                </h2>
+                <p
+                  class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                  data-i18n-html="platforms.1"
+                >
+                  Start in Telegram, link Discord or Slack with a join code (<code
+                    >/lab join FZ-XXXX</code
+                  >), and pull files from the terminal. Same disk, same memory.
+                </p>
+              </div>
+              <div
+                class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface"
+              >
+                <span>Telegram</span>
+                <span aria-hidden="true">→</span>
+                <span>Discord</span>
+                <span aria-hidden="true">→</span>
+                <span>Slack</span>
+                <span aria-hidden="true">→</span>
+                <span>Terminal</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-start">
+              <figure
+                class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low overflow-hidden flex flex-col"
+              >
+                <div
+                  class="px-gutter-md py-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-between"
+                >
+                  <span
+                    class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                    >Telegram</span
+                  >
+                  <span
+                    class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    data-i18n="platforms.2"
+                    >group chat</span
+                  >
+                </div>
+                <div
+                  class="aspect-[720/1250] w-full flex flex-col items-center justify-center gap-gutter-sm p-gutter-lg text-center bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  id="telegram-shot"
+                >
+                  <span aria-hidden="true" class="material-symbols-outlined text-headline-lg"
+                    >photo_camera</span
+                  ><span class="font-body text-body-sm" data-i18n="platforms.3"
+                    >Screenshot coming soon</span
+                  >
+                </div>
+                <figcaption
+                  class="p-gutter-md font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  data-i18n-html="platforms.4"
+                >
+                  Upload <code>survey.csv</code> and receive <code>report.docx</code> plus the
+                  generated PNG charts.
+                </figcaption>
+              </figure>
+              <figure
+                class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low overflow-hidden flex flex-col"
+              >
+                <div
+                  class="px-gutter-md py-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-between"
+                >
+                  <span
+                    class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                    >Discord</span
+                  >
+                  <span
+                    class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    data-i18n="platforms.5"
+                    >server channel</span
+                  >
+                </div>
+                <img
+                  alt="Fuenzer Lab slash commands and report-v2.docx in Discord"
+                  class="w-full h-auto object-cover"
+                  decoding="async"
+                  height="1247"
+                  loading="lazy"
+                  src="assets/discord.webp"
+                  width="720"
+                />
+                <figcaption
+                  class="p-gutter-md font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  data-i18n-html="platforms.6"
+                >
+                  Check <code>/lab status</code>, share join code <code>FZ-XXXX</code>, and download
+                  <code>report-v2.docx</code>.
+                </figcaption>
+              </figure>
+              <figure
+                class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low overflow-hidden flex flex-col"
+              >
+                <div
+                  class="px-gutter-md py-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-between"
+                >
+                  <span
+                    class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                    >Slack</span
+                  >
+                  <span
+                    class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    >Socket Mode</span
+                  >
+                </div>
+                <img
+                  alt="Fuenzer Lab linked to Slack showing report-v2.docx preview"
+                  class="w-full h-auto object-cover"
+                  decoding="async"
+                  height="1257"
+                  loading="lazy"
+                  src="assets/slack.webp"
+                  width="720"
+                />
+                <figcaption
+                  class="p-gutter-md font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  data-i18n-html="platforms.7"
+                >
+                  Link your campus workspace with <code>/lab join</code>; all memory and files sync
+                  immediately.
+                </figcaption>
+              </figure>
+            </div>
+            <div
+              class="rounded-md border border-dark-outline-variant bg-light-inverse-surface dark:bg-dark-surface-container-lowest overflow-hidden"
+            >
+              <div
+                class="px-gutter-lg py-gutter-sm border-b border-dark-outline-variant bg-dark-surface-container-low flex flex-wrap items-center justify-between gap-gutter-sm"
+              >
+                <div class="flex items-center gap-gutter-sm">
+                  <div aria-hidden="true" class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-dark-error"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-dark-outline"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-mint-glow"></span>
+                  </div>
+                  <h3
+                    class="font-mono text-mono-sm text-light-inverse-on-surface dark:text-dark-on-surface"
+                    data-i18n="platforms.8"
+                  >
+                    Terminal commands (from laptop or server)
+                  </h3>
+                </div>
+                <span class="font-mono text-mono-sm text-mint-glow" data-i18n="platforms.9"
+                  >CLI · Laptop &amp; VPS</span
+                >
+              </div>
+              <div class="divide-y divide-dark-outline-variant/60">
+                <div
+                  class="px-gutter-lg py-gutter-sm grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-center"
+                >
+                  <div class="md:col-span-7 flex items-center gap-gutter-xs overflow-x-auto">
+                    <span
+                      aria-hidden="true"
+                      class="font-mono text-mono-sm text-mint-glow select-none"
+                      >$</span
+                    >
+                    <code
+                      class="font-mono text-mono-sm text-light-inverse-on-surface dark:text-dark-on-surface whitespace-nowrap"
+                      >fuenzer-lab onboard</code
+                    >
+                  </div>
+                  <div class="md:col-span-5 flex items-center justify-between gap-gutter-sm">
+                    <span
+                      class="font-body text-body-sm text-dark-on-surface-variant"
+                      data-i18n="platforms.10"
+                      >Interactive setup wizard</span
+                    >
+                    <button
+                      aria-label="Copy fuenzer-lab onboard"
+                      class="qs-copy-btn shrink-0 inline-flex items-center justify-center w-7 h-7 rounded border border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change"
+                      data-copy-cmd="fuenzer-lab onboard"
+                      type="button"
+                    >
+                      <span aria-hidden="true" class="material-symbols-outlined text-body-md"
+                        >content_copy</span
+                      >
+                    </button>
+                  </div>
+                </div>
+                <div
+                  class="px-gutter-lg py-gutter-sm grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-center"
+                >
+                  <div class="md:col-span-7 flex items-center gap-gutter-xs overflow-x-auto">
+                    <span
+                      aria-hidden="true"
+                      class="font-mono text-mono-sm text-mint-glow select-none"
+                      >$</span
+                    >
+                    <code
+                      class="font-mono text-mono-sm text-light-inverse-on-surface dark:text-dark-on-surface whitespace-nowrap"
+                      >fuenzer-lab doctor</code
+                    >
+                  </div>
+                  <div class="md:col-span-5 flex items-center justify-between gap-gutter-sm">
+                    <span
+                      class="font-body text-body-sm text-dark-on-surface-variant"
+                      data-i18n="platforms.11"
+                      >Health check of config, LLM, Archil, and bot tokens</span
+                    >
+                    <button
+                      aria-label="Copy fuenzer-lab doctor"
+                      class="qs-copy-btn shrink-0 inline-flex items-center justify-center w-7 h-7 rounded border border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change"
+                      data-copy-cmd="fuenzer-lab doctor"
+                      type="button"
+                    >
+                      <span aria-hidden="true" class="material-symbols-outlined text-body-md"
+                        >content_copy</span
+                      >
+                    </button>
+                  </div>
+                </div>
+                <div
+                  class="px-gutter-lg py-gutter-sm grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-center"
+                >
+                  <div class="md:col-span-7 flex items-center gap-gutter-xs overflow-x-auto">
+                    <span
+                      aria-hidden="true"
+                      class="font-mono text-mono-sm text-mint-glow select-none"
+                      >$</span
+                    >
+                    <code
+                      class="font-mono text-mono-sm text-light-inverse-on-surface dark:text-dark-on-surface whitespace-nowrap"
+                      >fuenzer-lab gateway</code
+                    >
+                  </div>
+                  <div class="md:col-span-5 flex items-center justify-between gap-gutter-sm">
+                    <span
+                      class="font-body text-body-sm text-dark-on-surface-variant"
+                      data-i18n="platforms.12"
+                      >Run all enabled channel adapters in one process</span
+                    >
+                    <button
+                      aria-label="Copy fuenzer-lab gateway"
+                      class="qs-copy-btn shrink-0 inline-flex items-center justify-center w-7 h-7 rounded border border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change"
+                      data-copy-cmd="fuenzer-lab gateway"
+                      type="button"
+                    >
+                      <span aria-hidden="true" class="material-symbols-outlined text-body-md"
+                        >content_copy</span
+                      >
+                    </button>
+                  </div>
+                </div>
+                <div
+                  class="px-gutter-lg py-gutter-sm grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-center"
+                >
+                  <div class="md:col-span-7 flex items-center gap-gutter-xs overflow-x-auto">
+                    <span
+                      aria-hidden="true"
+                      class="font-mono text-mono-sm text-mint-glow select-none"
+                      >$</span
+                    >
+                    <code
+                      class="font-mono text-mono-sm text-light-inverse-on-surface dark:text-dark-on-surface whitespace-nowrap"
+                      >fuenzer-lab run "&lt;question&gt;" [--data &lt;file&gt;...] [--lab
+                      &lt;name&gt;]</code
+                    >
+                  </div>
+                  <div class="md:col-span-5 flex items-center justify-between gap-gutter-sm">
+                    <span
+                      class="font-body text-body-sm text-dark-on-surface-variant"
+                      data-i18n="platforms.13"
+                      >Full pipeline from the terminal</span
+                    >
+                    <button
+                      aria-label="Copy fuenzer-lab run"
+                      class="qs-copy-btn shrink-0 inline-flex items-center justify-center w-7 h-7 rounded border border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change"
+                      data-copy-cmd="fuenzer-lab run"
+                      type="button"
+                    >
+                      <span aria-hidden="true" class="material-symbols-outlined text-body-md"
+                        >content_copy</span
+                      >
+                    </button>
+                  </div>
+                </div>
+                <div
+                  class="px-gutter-lg py-gutter-sm grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-center"
+                >
+                  <div class="md:col-span-7 flex items-center gap-gutter-xs overflow-x-auto">
+                    <span
+                      aria-hidden="true"
+                      class="font-mono text-mono-sm text-mint-glow select-none"
+                      >$</span
+                    >
+                    <code
+                      class="font-mono text-mono-sm text-light-inverse-on-surface dark:text-dark-on-surface whitespace-nowrap"
+                      >fuenzer-lab labs list | pull | delete</code
+                    >
+                  </div>
+                  <div class="md:col-span-5 flex items-center justify-between gap-gutter-sm">
+                    <span
+                      class="font-body text-body-sm text-dark-on-surface-variant"
+                      data-i18n="platforms.14"
+                      >List Labs, download a Lab to a folder, delete a Lab and its disk</span
+                    >
+                    <button
+                      aria-label="Copy fuenzer-lab labs list"
+                      class="qs-copy-btn shrink-0 inline-flex items-center justify-center w-7 h-7 rounded border border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change"
+                      data-copy-cmd="fuenzer-lab labs list"
+                      type="button"
+                    >
+                      <span aria-hidden="true" class="material-symbols-outlined text-body-md"
+                        >content_copy</span
+                      >
+                    </button>
+                  </div>
+                </div>
+                <div
+                  class="px-gutter-lg py-gutter-sm grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-center"
+                >
+                  <div class="md:col-span-7 flex items-center gap-gutter-xs overflow-x-auto">
+                    <span
+                      aria-hidden="true"
+                      class="font-mono text-mono-sm text-mint-glow select-none"
+                      >$</span
+                    >
+                    <code
+                      class="font-mono text-mono-sm text-light-inverse-on-surface dark:text-dark-on-surface whitespace-nowrap"
+                      >fuenzer-lab access invite | list | revoke | admin | guild | set</code
+                    >
+                  </div>
+                  <div class="md:col-span-5 flex items-center justify-between gap-gutter-sm">
+                    <span
+                      class="font-body text-body-sm text-dark-on-surface-variant"
+                      data-i18n="platforms.15"
+                      >Invite codes, admins and limits (who may create Labs)</span
+                    >
+                    <button
+                      aria-label="Copy fuenzer-lab access list"
+                      class="qs-copy-btn shrink-0 inline-flex items-center justify-center w-7 h-7 rounded border border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change"
+                      data-copy-cmd="fuenzer-lab access list"
+                      type="button"
+                    >
+                      <span aria-hidden="true" class="material-symbols-outlined text-body-md"
+                        >content_copy</span
+                      >
+                    </button>
+                  </div>
+                </div>
+                <div
+                  class="px-gutter-lg py-gutter-sm grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-center"
+                >
+                  <div class="md:col-span-7 flex items-center gap-gutter-xs overflow-x-auto">
+                    <span
+                      aria-hidden="true"
+                      class="font-mono text-mono-sm text-mint-glow select-none"
+                      >$</span
+                    >
+                    <code
+                      class="font-mono text-mono-sm text-light-inverse-on-surface dark:text-dark-on-surface whitespace-nowrap"
+                      >fuenzer-lab service install [--systemd|--pm2] | uninstall</code
+                    >
+                  </div>
+                  <div class="md:col-span-5 flex items-center justify-between gap-gutter-sm">
+                    <span
+                      class="font-body text-body-sm text-dark-on-surface-variant"
+                      data-i18n="platforms.16"
+                      >Run the gateway in the background, started on boot</span
+                    >
+                    <button
+                      aria-label="Copy fuenzer-lab service install"
+                      class="qs-copy-btn shrink-0 inline-flex items-center justify-center w-7 h-7 rounded border border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change"
+                      data-copy-cmd="fuenzer-lab service install"
+                      type="button"
+                    >
+                      <span aria-hidden="true" class="material-symbols-outlined text-body-md"
+                        >content_copy</span
+                      >
+                    </button>
+                  </div>
+                </div>
+                <div
+                  class="px-gutter-lg py-gutter-sm grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-center"
+                >
+                  <div class="md:col-span-7 flex items-center gap-gutter-xs overflow-x-auto">
+                    <span
+                      aria-hidden="true"
+                      class="font-mono text-mono-sm text-mint-glow select-none"
+                      >$</span
+                    >
+                    <code
+                      class="font-mono text-mono-sm text-light-inverse-on-surface dark:text-dark-on-surface whitespace-nowrap"
+                      >fuenzer-lab status | logs [-f] | restart | stop | update</code
+                    >
+                  </div>
+                  <div class="md:col-span-5 flex items-center justify-between gap-gutter-sm">
+                    <span
+                      class="font-body text-body-sm text-dark-on-surface-variant"
+                      data-i18n="platforms.17"
+                      >Manage the background service; update pulls the new version and
+                      restarts</span
+                    >
+                    <button
+                      aria-label="Copy fuenzer-lab status"
+                      class="qs-copy-btn shrink-0 inline-flex items-center justify-center w-7 h-7 rounded border border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change"
+                      data-copy-cmd="fuenzer-lab status"
+                      type="button"
+                    >
+                      <span aria-hidden="true" class="material-symbols-outlined text-body-md"
+                        >content_copy</span
+                      >
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section
+          class="py-section bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant"
+        >
+          <div
+            class="max-w-6xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center"
+          >
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <h2
+                  class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface"
+                  data-i18n="honest_heading"
+                >
+                  Honest by design
+                </h2>
+                <p
+                  class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  data-i18n="honest.1"
+                >
+                  Built as a research assistant for students to review, never a black-box paper
+                  generator.
+                </p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+                <article
+                  class="h-full p-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-xs"
+                >
+                  <div
+                    class="flex items-start gap-gutter-sm text-light-primary dark:text-dark-primary"
+                  >
+                    <span
+                      aria-hidden="true"
+                      class="material-symbols-outlined text-title-md shrink-0 leading-none mt-1"
+                      >verified</span
+                    >
+                    <h3
+                      class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                      data-i18n="honest.2"
+                    >
+                      Every reference is DOI-verified
+                    </h3>
+                  </div>
+                  <p
+                    class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    data-i18n-html="honest.3"
+                  >
+                    The Writer may cite only references present in <code>refs.json</code>, verified
+                    against Crossref.
+                  </p>
+                </article>
+                <article
+                  class="h-full p-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-xs"
+                >
+                  <div
+                    class="flex items-start gap-gutter-sm text-light-primary dark:text-dark-primary"
+                  >
+                    <span
+                      aria-hidden="true"
+                      class="material-symbols-outlined text-title-md shrink-0 leading-none mt-1"
+                      >calculate</span
+                    >
+                    <h3
+                      class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                      data-i18n="honest.4"
+                    >
+                      Numbers come from your data
+                    </h3>
+                  </div>
+                  <p
+                    class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    data-i18n-html="honest.5"
+                  >
+                    Statistics and charts are computed by Python scripts executed inside Archil and
+                    saved to <code>stats.json</code>.
+                  </p>
+                </article>
+                <article
+                  class="h-full p-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-xs"
+                >
+                  <div
+                    class="flex items-start gap-gutter-sm text-light-primary dark:text-dark-primary"
+                  >
+                    <span
+                      aria-hidden="true"
+                      class="material-symbols-outlined text-title-md shrink-0 leading-none mt-1"
+                      >fact_check</span
+                    >
+                    <h3
+                      class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                      data-i18n="honest.6"
+                    >
+                      Reviewer fixes claims before you see them
+                    </h3>
+                  </div>
+                  <p
+                    class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    data-i18n-html="honest.7"
+                  >
+                    The Reviewer audits numbers against <code>stats.json</code> and flags causal or
+                    overgeneralized claims in one pass.
+                  </p>
+                </article>
+                <article
+                  class="h-full p-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-xs"
+                >
+                  <div
+                    class="flex items-start gap-gutter-sm text-light-primary dark:text-dark-primary"
+                  >
+                    <span
+                      aria-hidden="true"
+                      class="material-symbols-outlined text-title-md shrink-0 leading-none mt-1"
+                      >description</span
+                    >
+                    <h3
+                      class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                      data-i18n="honest.8"
+                    >
+                      Clear draft attribution
+                    </h3>
+                  </div>
+                  <p
+                    class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    data-i18n-html="honest.9"
+                  >
+                    Every report ends with:
+                    <span class="italic">"AI-assisted draft. Review before submission."</span>
+                  </p>
+                </article>
+              </div>
+            </div>
+            <div class="lg:col-span-5">
+              <figure
+                class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low overflow-hidden flex flex-col"
+              >
+                <div
+                  class="px-gutter-md py-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-between"
+                >
+                  <div class="flex items-center gap-gutter-sm">
+                    <span
+                      aria-hidden="true"
+                      class="material-symbols-outlined text-light-secondary dark:text-dark-secondary shrink-0"
+                      >article</span
+                    >
+                    <span
+                      class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface"
+                      >report-v2.docx</span
+                    >
+                  </div>
+                  <span
+                    class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    >364.46 KB</span
+                  >
+                </div>
+                <img
+                  alt="Rendered report-v2.docx preview showing Figure 1 charts, statistical analysis, and Table 2 Pearson correlations"
+                  class="w-full h-auto object-cover"
+                  decoding="async"
+                  height="604"
+                  loading="lazy"
+                  src="assets/report-docx.webp"
+                  width="587"
+                />
+              </figure>
+            </div>
+          </div>
+        </section>
+        <section
+          class="py-section border-b border-light-outline-variant dark:border-dark-outline-variant"
+          id="archil"
+        >
+          <div
+            class="max-w-6xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center"
+          >
+            <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <h2
+                  class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface"
+                  data-i18n="archil_heading"
+                >
+                  Powered by Archil
+                </h2>
+                <p
+                  class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                  data-i18n="archil.1"
+                >
+                  Archil is the core of Fuenzer Lab—not an add-on. Every Lab is one isolated Archil
+                  disk containing plain files readable by any S3 client.
+                </p>
+              </div>
+              <div class="flex flex-col gap-gutter-md">
+                <div
+                  class="p-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-xs"
+                >
+                  <h3
+                    class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                    data-i18n-html="archil.2"
+                  >
+                    Disks (<code>createDisk</code> / <code>getDisk</code>)
+                  </h3>
+                  <p
+                    class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    data-i18n="archil.3"
+                  >
+                    One disk per Lab isolates student groups and acts as shared memory across CLI,
+                    Telegram, Discord, and Slack.
+                  </p>
+                </div>
+                <div
+                  class="p-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-xs"
+                >
+                  <h3
+                    class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                    data-i18n-html="archil.4"
+                  >
+                    Serverless execution (<code>disk.exec</code>)
+                  </h3>
+                  <p
+                    class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    data-i18n="archil.5"
+                  >
+                    Python data analysis, matplotlib charts, and DOCX rendering run in isolated
+                    microVMs mounted directly on the Lab's files.
+                  </p>
+                </div>
+                <div
+                  class="p-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-xs"
+                >
+                  <h3
+                    class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                    data-i18n-html="archil.6"
+                  >
+                    AI SDK tools (<code>createDiskTools</code>)
+                  </h3>
+                  <p
+                    class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    data-i18n-html="archil.7"
+                  >
+                    Read, write, list, and grep tools from <code>@archildata/ai-sdk</code> given
+                    directly to agents, scoped to the Lab disk.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-6">
+              <div
+                class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-inverse-surface dark:bg-dark-surface-container-lowest text-light-inverse-on-surface dark:text-dark-on-surface overflow-hidden"
+              >
+                <div
+                  class="px-gutter-md py-gutter-sm border-b border-dark-outline-variant flex items-center justify-between"
+                >
+                  <span class="font-mono text-mono-sm text-mint-glow">archil://lab-becb0c/</span>
+                  <span class="font-mono text-mono-sm text-dark-on-surface-variant"
+                    >aws-us-east-1</span
+                  >
+                </div>
+                <pre
+                  class="p-gutter-lg font-mono text-mono-sm leading-relaxed overflow-x-auto"
+                ><code>lab.json
+├── inputs/            <span class="text-mint-glow"># uploaded CSV, XLSX, PDF, DOCX</span>
+├── memory/            <span class="text-mint-glow"># facts.md, decisions.md, conversation.jsonl</span>
+├── research/          <span class="text-mint-glow"># refs.json, references.bib, notes.md</span>
+├── analysis/          <span class="text-mint-glow"># scripts/*.py, charts/*.png, stats.json</span>
+├── reports/           <span class="text-mint-glow"># v1/report.md, v1/report.docx, ...</span>
+└── runs/&lt;runId&gt;/      <span class="text-mint-glow"># plan.json, trace.jsonl</span></code></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section
+          class="py-section bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant"
+          id="lecturers"
+        >
+          <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+            <div class="max-w-2xl flex flex-col gap-gutter-sm">
+              <h2
+                class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface"
+                data-i18n="lecturers_heading"
+              >
+                Built for lecturers &amp; teaching assistants
+              </h2>
+              <p
+                class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                data-i18n="lecturers.1"
+              >
+                Self-host one instance for your classes. Labs live on your Archil account, runs use
+                your LLM key, and access stays under your control.
+              </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+              <article
+                class="h-full p-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-sm"
+              >
+                <span
+                  aria-hidden="true"
+                  class="material-symbols-outlined text-light-primary dark:text-dark-primary"
+                  >confirmation_number</span
+                >
+                <h3
+                  class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                  data-i18n="lecturers.2"
+                >
+                  Invite codes for Labs
+                </h3>
+                <p
+                  class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  data-i18n-html="lecturers.3"
+                >
+                  Issue time- and use-limited invite codes (<code>FZI-XXXXXX</code>) per class so
+                  only your students can create Labs.
+                </p>
+              </article>
+              <article
+                class="h-full p-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-sm"
+              >
+                <span
+                  aria-hidden="true"
+                  class="material-symbols-outlined text-light-primary dark:text-dark-primary"
+                  >admin_panel_settings</span
+                >
+                <h3
+                  class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                  data-i18n-html="lecturers.4"
+                >
+                  Admins via <code>/whoami</code>
+                </h3>
+                <p
+                  class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  data-i18n-html="lecturers.5"
+                >
+                  Run <code>/whoami</code> in chat and register teaching assistants with
+                  <code>fuenzer-lab access admin add &lt;id&gt;</code>.
+                </p>
+              </article>
+              <article
+                class="h-full p-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-sm"
+              >
+                <span
+                  aria-hidden="true"
+                  class="material-symbols-outlined text-light-primary dark:text-dark-primary"
+                  >speed</span
+                >
+                <h3
+                  class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                  data-i18n="lecturers.6"
+                >
+                  Daily limits per Lab
+                </h3>
+                <p
+                  class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  data-i18n="lecturers.7"
+                >
+                  Cap daily requests per Lab and keep bots from idling in unauthorized Telegram
+                  groups automatically.
+                </p>
+              </article>
+              <article
+                class="h-full p-gutter-lg rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-sm"
+              >
+                <span
+                  aria-hidden="true"
+                  class="material-symbols-outlined text-light-primary dark:text-dark-primary"
+                  >dns</span
+                >
+                <h3
+                  class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                  data-i18n="lecturers.8"
+                >
+                  1 vCPU / 1 GB VPS
+                </h3>
+                <p
+                  class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  data-i18n-html="lecturers.9"
+                >
+                  Runs as a <code>systemd</code> or <code>pm2</code> service with no open inbound
+                  port or public IP required.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+        <section
+          class="py-section border-b border-light-outline-variant dark:border-dark-outline-variant"
+          id="quickstart"
+        >
+          <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+            <div class="max-w-2xl flex flex-col gap-gutter-sm">
+              <h2
+                class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface"
+                data-i18n="quickstart_heading"
+              >
+                Quick start in 3 steps
+              </h2>
+              <p
+                class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                data-i18n-html="quickstart.1"
+              >
+                Requires Node.js ≥ 22.19. Keys are stored locally in
+                <code>~/.fuenzer-lab/.env</code> (mode 600).
+              </p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+              <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+                <div
+                  class="p-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-sm"
+                >
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3
+                      class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                      data-i18n="quickstart.2"
+                    >
+                      Step 1 · Install
+                    </h3>
+                    <p
+                      class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                      data-i18n-html="quickstart.3"
+                    >
+                      Run directly with npx, install globally with npm, or use
+                      <code>install.sh</code> on Linux/macOS.
+                    </p>
+                  </div>
+                  <div
+                    class="px-3 py-2 rounded bg-light-inverse-surface dark:bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-between gap-gutter-sm"
+                  >
+                    <div class="flex items-center gap-gutter-xs overflow-x-auto">
+                      <span
+                        aria-hidden="true"
+                        class="font-mono text-mono-sm text-mint-glow select-none"
+                        >$</span
+                      >
+                      <code
+                        class="font-mono text-mono-sm text-light-inverse-on-surface dark:text-dark-on-surface whitespace-nowrap"
+                        >npx fuenzer-lab</code
+                      >
+                    </div>
+                    <button
+                      aria-label="Copy npx fuenzer-lab"
+                      class="qs-copy-btn shrink-0 inline-flex items-center justify-center w-7 h-7 rounded border border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change"
+                      data-copy-cmd="npx fuenzer-lab"
+                      type="button"
+                    >
+                      <span aria-hidden="true" class="material-symbols-outlined text-body-md"
+                        >content_copy</span
+                      >
+                    </button>
+                  </div>
+                </div>
+                <div
+                  class="p-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-sm"
+                >
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3
+                      class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                      data-i18n="quickstart.4"
+                    >
+                      Step 2 · Onboard
+                    </h3>
+                    <p
+                      class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                      data-i18n="quickstart.5"
+                    >
+                      Interactive wizard configures your Archil key &amp; region, fast/smart LLM
+                      keys, and Telegram, Discord, or Slack tokens.
+                    </p>
+                  </div>
+                  <div
+                    class="px-3 py-2 rounded bg-light-inverse-surface dark:bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-between gap-gutter-sm"
+                  >
+                    <div class="flex items-center gap-gutter-xs overflow-x-auto">
+                      <span
+                        aria-hidden="true"
+                        class="font-mono text-mono-sm text-mint-glow select-none"
+                        >$</span
+                      >
+                      <code
+                        class="font-mono text-mono-sm text-light-inverse-on-surface dark:text-dark-on-surface whitespace-nowrap"
+                        >fuenzer-lab onboard</code
+                      >
+                    </div>
+                    <button
+                      aria-label="Copy fuenzer-lab onboard"
+                      class="qs-copy-btn shrink-0 inline-flex items-center justify-center w-7 h-7 rounded border border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change"
+                      data-copy-cmd="fuenzer-lab onboard"
+                      type="button"
+                    >
+                      <span aria-hidden="true" class="material-symbols-outlined text-body-md"
+                        >content_copy</span
+                      >
+                    </button>
+                  </div>
+                </div>
+                <div
+                  class="p-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-sm"
+                >
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3
+                      class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                      data-i18n="quickstart.6"
+                    >
+                      Step 3 · Doctor
+                    </h3>
+                    <p
+                      class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                      data-i18n-html="quickstart.7"
+                    >
+                      Verifies Node, config, Archil test disk + <code>disk.exec</code>, LLM tool
+                      calling, OpenAlex, and Crossref.
+                    </p>
+                  </div>
+                  <div
+                    class="px-3 py-2 rounded bg-light-inverse-surface dark:bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-between gap-gutter-sm"
+                  >
+                    <div class="flex items-center gap-gutter-xs overflow-x-auto">
+                      <span
+                        aria-hidden="true"
+                        class="font-mono text-mono-sm text-mint-glow select-none"
+                        >$</span
+                      >
+                      <code
+                        class="font-mono text-mono-sm text-light-inverse-on-surface dark:text-dark-on-surface whitespace-nowrap"
+                        >fuenzer-lab doctor</code
+                      >
+                    </div>
+                    <button
+                      aria-label="Copy fuenzer-lab doctor"
+                      class="qs-copy-btn shrink-0 inline-flex items-center justify-center w-7 h-7 rounded border border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change"
+                      data-copy-cmd="fuenzer-lab doctor"
+                      type="button"
+                    >
+                      <span aria-hidden="true" class="material-symbols-outlined text-body-md"
+                        >content_copy</span
+                      >
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <figure
+                class="lg:col-span-7 rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low overflow-hidden"
+              >
+                <div
+                  class="px-gutter-md py-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-between"
+                >
+                  <span
+                    class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface"
+                    data-i18n="quickstart.8"
+                    >fuenzer-lab doctor</span
+                  >
+                  <span
+                    class="font-mono text-mono-sm text-light-primary dark:text-dark-primary"
+                    data-i18n="quickstart.9"
+                    >All checks passed</span
+                  >
+                </div>
+                <img
+                  alt="Terminal output of fuenzer-lab doctor showing all checks passing"
+                  class="w-full h-auto object-cover"
+                  decoding="async"
+                  height="332"
+                  loading="lazy"
+                  src="assets/doctor.webp"
+                  width="1000"
+                />
+              </figure>
+            </div>
+            <div
+              class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low overflow-hidden"
+            >
+              <div
+                class="px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container flex flex-wrap items-center justify-between gap-gutter-sm"
+              >
+                <h3
+                  class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                  data-i18n="quickstart.10"
+                >
+                  Chat commands (Telegram, Discord, Slack)
+                </h3>
+                <span
+                  class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  data-i18n="quickstart.11"
+                  >Slash &amp; bot commands</span
+                >
+              </div>
+              <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                <div
+                  class="px-gutter-lg py-gutter-sm grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-baseline"
+                >
+                  <code
+                    class="md:col-span-5 font-mono text-mono-sm text-light-primary dark:text-dark-primary"
+                    >/lab new "&lt;title&gt;" FZI-XXXXXX</code
+                  >
+                  <span
+                    class="md:col-span-7 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    data-i18n="quickstart.12"
+                    >Create a Lab (a new Archil disk) with an invite code and get a join code</span
+                  >
+                </div>
+                <div
+                  class="px-gutter-lg py-gutter-sm grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-baseline"
+                >
+                  <code
+                    class="md:col-span-5 font-mono text-mono-sm text-light-primary dark:text-dark-primary"
+                    >/lab join &lt;code&gt;</code
+                  >
+                  <span
+                    class="md:col-span-7 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    data-i18n="quickstart.13"
+                    >Link this channel to an existing Lab</span
+                  >
+                </div>
+                <div
+                  class="px-gutter-lg py-gutter-sm grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-baseline"
+                >
+                  <code
+                    class="md:col-span-5 font-mono text-mono-sm text-light-primary dark:text-dark-primary"
+                    >/lab status</code
+                  >
+                  <span
+                    class="md:col-span-7 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    data-i18n="quickstart.14"
+                    >Show the Lab summary</span
+                  >
+                </div>
+                <div
+                  class="px-gutter-lg py-gutter-sm grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-baseline"
+                >
+                  <code
+                    class="md:col-span-5 font-mono text-mono-sm text-light-primary dark:text-dark-primary"
+                    >/lab model [name|default]</code
+                  >
+                  <span
+                    class="md:col-span-7 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    data-i18n="quickstart.15"
+                    >List or pick an AI model preset for this Lab (presets are set by the
+                    operator)</span
+                  >
+                </div>
+                <div
+                  class="px-gutter-lg py-gutter-sm grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-baseline"
+                >
+                  <code
+                    class="md:col-span-5 font-mono text-mono-sm text-light-primary dark:text-dark-primary"
+                    >/ask &lt;text&gt;</code
+                  >
+                  <span
+                    class="md:col-span-7 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    data-i18n="quickstart.16"
+                    >Ask the research team (or mention / reply to the bot)</span
+                  >
+                </div>
+                <div
+                  class="px-gutter-lg py-gutter-sm grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-baseline"
+                >
+                  <code
+                    class="md:col-span-5 font-mono text-mono-sm text-light-primary dark:text-dark-primary"
+                    >/report · /refs · /files</code
+                  >
+                  <span
+                    class="md:col-span-7 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    data-i18n="quickstart.17"
+                    >Get the latest report, references, or Lab files</span
+                  >
+                </div>
+                <div
+                  class="px-gutter-lg py-gutter-sm grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-baseline"
+                >
+                  <code
+                    class="md:col-span-5 font-mono text-mono-sm text-light-primary dark:text-dark-primary"
+                    >/lab invite [uses] [days] [label]</code
+                  >
+                  <span
+                    class="md:col-span-7 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    data-i18n="quickstart.18"
+                    >Admins only: create an invite code</span
+                  >
+                </div>
+                <div
+                  class="px-gutter-lg py-gutter-sm grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-baseline"
+                >
+                  <code
+                    class="md:col-span-5 font-mono text-mono-sm text-light-primary dark:text-dark-primary"
+                    >/whoami</code
+                  >
+                  <span
+                    class="md:col-span-7 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    data-i18n="quickstart.19"
+                    >Show your user id (to become an admin)</span
+                  >
+                </div>
+                <div
+                  class="px-gutter-lg py-gutter-sm grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-baseline"
+                >
+                  <code
+                    class="md:col-span-5 font-mono text-mono-sm text-light-primary dark:text-dark-primary"
+                    >/help</code
+                  >
+                  <span
+                    class="md:col-span-7 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    data-i18n="quickstart.20"
+                    >Show help</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section
+          class="py-section bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant"
+        >
+          <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+              <div class="max-w-2xl flex flex-col gap-gutter-sm">
+                <h2
+                  class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface"
+                  data-i18n="byom_heading"
+                >
+                  Bring your own model
+                </h2>
+                <p
+                  class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                  data-i18n-html="byom.1"
+                >
+                  Assign separate <strong>fast</strong> (planning, literature search) and
+                  <strong>smart</strong> (analysis, writing) models—even from different
+                  providers—plus an optional <strong>backup</strong> model for automatic failover.
+                </p>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-gutter-md">
+              <div
+                class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+              >
+                OpenRouter
+              </div>
+              <div
+                class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+              >
+                Google AI Studio
+              </div>
+              <div
+                class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+              >
+                Anthropic
+              </div>
+              <div
+                class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+              >
+                OpenAI
+              </div>
+              <div
+                class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+              >
+                Fireworks AI
+              </div>
+              <div
+                class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+              >
+                AI/ML API
+              </div>
+              <div
+                class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+              >
+                Groq
+              </div>
+              <div
+                class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+              >
+                DeepSeek
+              </div>
+              <div
+                class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+              >
+                Mistral
+              </div>
+              <div
+                class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+              >
+                Together AI
+              </div>
+              <div
+                class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+              >
+                xAI
+              </div>
+              <div
+                class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                data-i18n="byom.2"
+              >
+                Ollama (local)
+              </div>
+              <div
+                class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                data-i18n="byom.3"
+              >
+                OpenAI-compatible
+              </div>
+            </div>
+          </div>
+        </section>
+        <section
+          class="py-section border-b border-light-outline-variant dark:border-dark-outline-variant"
+        >
+          <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+            <div class="max-w-2xl flex flex-col gap-gutter-sm">
+              <h2
+                class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface"
+                data-i18n="cost_heading"
+              >
+                Transparent, low running cost
+              </h2>
+              <p
+                class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                data-i18n="cost.1"
+              >
+                You bring your own keys. The only meaningful cost is your chosen LLM inference.
+              </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+              <article
+                class="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container flex flex-col gap-gutter-xs"
+              >
+                <span
+                  class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums"
+                  data-i18n="cost.2"
+                  >~ $0.001 / run</span
+                >
+                <h3
+                  class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface"
+                  data-i18n="cost.3"
+                >
+                  Archil serverless
+                </h3>
+                <p
+                  class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  data-i18n="cost.4"
+                >
+                  About 10–25 serverless tool calls per full run. Archil's Free plan includes 5
+                  disks and 1,000 serverless calls per month.
+                </p>
+              </article>
+              <article
+                class="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container flex flex-col gap-gutter-xs"
+              >
+                <span
+                  class="font-mono text-mono-md text-light-primary dark:text-dark-primary"
+                  data-i18n="cost.5"
+                  >$0 API fees</span
+                >
+                <h3
+                  class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface"
+                  data-i18n="cost.6"
+                >
+                  OpenAlex &amp; Crossref
+                </h3>
+                <p
+                  class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  data-i18n="cost.7"
+                >
+                  OpenAlex provides a free API key for literature search, and Crossref DOI
+                  verification is free.
+                </p>
+              </article>
+              <article
+                class="h-full p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container flex flex-col gap-gutter-xs"
+              >
+                <span
+                  class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums"
+                  data-i18n="cost.8"
+                  >1 Node process</span
+                >
+                <h3
+                  class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface"
+                  data-i18n="cost.9"
+                >
+                  Lightweight gateway
+                </h3>
+                <p
+                  class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  data-i18n="cost.10"
+                >
+                  Runs on a laptop or a 1 vCPU / 1 GB RAM VPS because all Python compute runs inside
+                  Archil microVMs.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+        <section
+          class="py-section bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant"
+          id="faq"
+        >
+          <div class="max-w-3xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+            <h2
+              class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface"
+              data-i18n="faq_heading"
+            >
+              Frequently asked questions
+            </h2>
+            <div
+              class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant border-y border-light-outline-variant dark:border-dark-outline-variant"
+            >
+              <details class="group py-gutter-md" open="">
+                <summary
+                  class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                >
+                  <span data-i18n="faq.1">Is my data private?</span>
+                  <span
+                    aria-hidden="true"
+                    class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-surface-enter group-open:rotate-180"
+                    >expand_more</span
+                  >
+                </summary>
+                <div class="pt-gutter-sm pr-8">
+                  <p
+                    class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    data-i18n-html="faq.2"
+                  >
+                    Yes. Each group gets one isolated Archil disk, and secrets stay in
+                    <code>~/.fuenzer-lab/.env</code> (mode 600) on your server—never written to a
+                    Lab disk or logs.
+                  </p>
+                </div>
+              </details>
+              <details class="group py-gutter-md">
+                <summary
+                  class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                >
+                  <span data-i18n="faq.3">Can it write my assignment for me?</span>
+                  <span
+                    aria-hidden="true"
+                    class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-surface-enter group-open:rotate-180"
+                    >expand_more</span
+                  >
+                </summary>
+                <div class="pt-gutter-sm pr-8">
+                  <p
+                    class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    data-i18n="faq.4"
+                  >
+                    No. Fuenzer Lab produces structured drafts and statistical analysis for students
+                    to review, not finished work to submit. Always follow your institution's rules
+                    on AI use.
+                  </p>
+                </div>
+              </details>
+              <details class="group py-gutter-md">
+                <summary
+                  class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                >
+                  <span data-i18n="faq.5">Which languages does it support?</span>
+                  <span
+                    aria-hidden="true"
+                    class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-surface-enter group-open:rotate-180"
+                    >expand_more</span
+                  >
+                </summary>
+                <div class="pt-gutter-sm pr-8">
+                  <p
+                    class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    data-i18n="faq.6"
+                  >
+                    Reports can be generated in Bahasa Indonesia or English, and the Researcher
+                    queries OpenAlex in both languages.
+                  </p>
+                </div>
+              </details>
+              <details class="group py-gutter-md">
+                <summary
+                  class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                >
+                  <span data-i18n="faq.7">Does it run on Windows?</span>
+                  <span
+                    aria-hidden="true"
+                    class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-surface-enter group-open:rotate-180"
+                    >expand_more</span
+                  >
+                </summary>
+                <div class="pt-gutter-sm pr-8">
+                  <p
+                    class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    data-i18n-html="faq.8"
+                  >
+                    Yes, <code>npx fuenzer-lab</code> and the CLI work on Windows (Node ≥ 22.19).
+                    The <code>systemd</code>/<code>pm2</code> background service and
+                    <code>install.sh</code> target Linux and macOS.
+                  </p>
+                </div>
+              </details>
+              <details class="group py-gutter-md">
+                <summary
+                  class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                >
+                  <span data-i18n="faq.9">What does it cost?</span>
+                  <span
+                    aria-hidden="true"
+                    class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-surface-enter group-open:rotate-180"
+                    >expand_more</span
+                  >
+                </summary>
+                <div class="pt-gutter-sm pr-8">
+                  <p
+                    class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    data-i18n="faq.10"
+                  >
+                    Fuenzer Lab itself is free and Apache-2.0 open source. You bring your own LLM
+                    API key; Archil serverless calls cost roughly $0.001 per full run (with a Free
+                    plan for up to 5 disks), and OpenAlex/Crossref are free.
+                  </p>
+                </div>
+              </details>
+              <details class="group py-gutter-md">
+                <summary
+                  class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                >
+                  <span data-i18n="faq.11">How is it different from ChatGPT?</span>
+                  <span
+                    aria-hidden="true"
+                    class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-surface-enter group-open:rotate-180"
+                    >expand_more</span
+                  >
+                </summary>
+                <div class="pt-gutter-sm pr-8">
+                  <p
+                    class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                    data-i18n="faq.12"
+                  >
+                    ChatGPT is single-player on a web page. Fuenzer Lab gives your whole group
+                    shared memory on an Archil disk across Telegram, Discord, Slack, and CLI,
+                    verifies every DOI via Crossref, and runs real Python statistics on your
+                    uploaded data.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+        <section
+          class="py-section border-b border-light-outline-variant dark:border-dark-outline-variant"
+        >
+          <div class="max-w-6xl mx-auto px-page-margin">
+            <div
+              class="p-gutter-xl rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-xl"
+            >
+              <div class="max-w-xl flex flex-col gap-gutter-sm">
+                <h2
+                  class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance"
+                  data-i18n="cta.1"
+                >
+                  Ready to run your group's first Lab?
+                </h2>
+                <p
+                  class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"
+                  data-i18n="cta.2"
+                >
+                  Start locally in one command or self-host on a 1 vCPU VPS. Free and Apache-2.0
+                  open source.
+                </p>
+              </div>
+              <div
+                class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md shrink-0"
+              >
+                <div
+                  class="px-3 py-2 rounded bg-light-inverse-surface dark:bg-dark-surface-container-lowest border border-dark-outline-variant flex items-center justify-between gap-gutter-sm"
+                >
+                  <div class="flex items-center gap-gutter-xs">
+                    <span
+                      aria-hidden="true"
+                      class="font-mono text-mono-sm text-mint-glow select-none"
+                      >$</span
+                    >
+                    <code
+                      class="font-mono text-mono-sm text-light-inverse-on-surface dark:text-dark-on-surface whitespace-nowrap"
+                      >npx fuenzer-lab</code
+                    >
+                  </div>
+                  <button
+                    aria-label="Copy npx fuenzer-lab"
+                    class="qs-copy-btn shrink-0 inline-flex items-center justify-center w-7 h-7 rounded border border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change"
+                    data-copy-cmd="npx fuenzer-lab"
+                    type="button"
+                  >
+                    <span aria-hidden="true" class="material-symbols-outlined text-body-md"
+                      >content_copy</span
+                    >
+                  </button>
+                </div>
+                <a
+                  class="inline-flex items-center justify-center gap-gutter-sm h-11 px-5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
+                  href="#quickstart"
+                >
+                  <span data-i18n="cta.3">Quick start</span>
+                  <span aria-hidden="true" class="material-symbols-outlined text-title-md"
+                    >arrow_forward</span
+                  >
+                </a>
+                <a
+                  class="inline-flex items-center justify-center gap-gutter-sm h-11 px-5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
+                  href="https://github.com/Yogs4R/fuenzer-lab"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <svg aria-hidden="true" class="w-4 h-4 shrink-0 fill-current" viewbox="0 0 16 16">
+                    <path
+                      d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"
+                    ></path>
+                  </svg>
+                  <span data-i18n="cta.4">View on GitHub</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="py-gutter-xl bg-light-surface dark:bg-dark-surface">
+        <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-lg">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <img
+                alt="Fuenzer Lab logo"
+                class="w-7 h-7 rounded object-contain bg-light-surface-container-lowest p-0.5 border border-light-outline-variant dark:border-dark-outline-variant"
+                decoding="async"
+                height="64"
+                loading="lazy"
+                src="assets/logo-64.webp"
+                srcset="assets/logo-64.webp 1x, assets/logo-128.webp 2x"
+                width="64"
+              />
+              <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                >Fuenzer Lab</span
+              >
+            </div>
+            <div
+              class="flex flex-wrap items-center gap-gutter-lg font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+            >
+              <a
+                class="hover:text-light-on-surface dark:hover:text-dark-on-surface"
+                href="https://github.com/Yogs4R/fuenzer-lab"
+                rel="noopener noreferrer"
+                target="_blank"
+                >GitHub</a
+              ><a
+                class="hover:text-light-on-surface dark:hover:text-dark-on-surface"
+                href="https://www.npmjs.com/package/fuenzer-lab"
+                rel="noopener noreferrer"
+                target="_blank"
+                >npm</a
+              ><a
+                class="hover:text-light-on-surface dark:hover:text-dark-on-surface"
+                data-i18n="footer.docs"
+                href="https://github.com/Yogs4R/fuenzer-lab#readme"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Docs</a
+              ><a
+                class="hover:text-light-on-surface dark:hover:text-dark-on-surface"
+                data-i18n="footer.security"
+                href="https://github.com/Yogs4R/fuenzer-lab/blob/main/SECURITY.md"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Security</a
+              ><a
+                class="hover:text-light-on-surface dark:hover:text-dark-on-surface"
+                data-i18n="footer.conduct"
+                href="https://github.com/Yogs4R/fuenzer-lab/blob/main/CODE_OF_CONDUCT.md"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Code of conduct</a
+              ><a
+                class="hover:text-light-on-surface dark:hover:text-dark-on-surface"
+                href="https://fuenzer.web.id"
+                rel="noopener noreferrer"
+                target="_blank"
+                >fuenzer.web.id</a
+              >
+            </div>
+          </div>
+          <div
+            class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+          >
+            <span data-i18n="footer.copy">© 2026 Fuenzer Lab · built for #ArchilHolidayHack</span>
+            <a
+              class="text-light-primary dark:text-dark-primary hover:underline"
+              data-i18n="footer.1"
+              href="https://github.com/Yogs4R/fuenzer-lab/blob/main/LICENSE"
+              rel="noopener noreferrer"
+              target="_blank"
+              >Open source · Apache-2.0</a
+            >
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script defer="" src="i18n.js"></script>
+    <script defer="" src="main.js"></script>
+  </body>
+</html>

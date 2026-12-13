@@ -1,0 +1,17 @@
+{
+  "name": "fuenzer-lab-site",
+  "private": true,
+  "description": "Landing page for Fuenzer Lab (lab.fuenzer.web.id), built for Cloudflare Pages",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs && npx --yes serve dist"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
