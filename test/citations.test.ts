@@ -82,3 +82,21 @@ describe('helpers', () => {
     assert.ok(parts.every((p) => p.length <= 60));
   });
 });
+
+describe('pipeline summary', async () => {
+  const { buildSummary, wantsAnalysis } = await import('../src/core/pipeline.js');
+  it('warns when analysis was asked for but the Lab has no data', () => {
+    const plan = {
+      intent: 'research',
+      language: 'id',
+      needResearch: true,
+      needAnalysis: false,
+      title: 'T',
+    };
+    assert.ok(wantsAnalysis('cari 8 referensi sejak 2019 dan analisis datanya', plan));
+    assert.ok(!wantsAnalysis('cari 8 referensi sejak 2019', plan));
+    const text = buildSummary(plan as never, 8, null, null, '', { missingData: true });
+    assert.match(text, /8 referensi terverifikasi DOI/);
+    assert.match(text, /Belum ada data di Lab ini/);
+  });
+});

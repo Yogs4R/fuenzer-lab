@@ -215,7 +215,9 @@ export async function runPipeline(
       if (analysis && (p.needAnalysis || p.intent === 'analyze'))
         files.push(...analysis.charts.map((c) => c.file));
 
-      summary = buildSummary(p, refs.length, analysis, reportVersion, researchSummary);
+      summary = buildSummary(p, refs.length, analysis, reportVersion, researchSummary, {
+        missingData: dataFiles.length === 0 && wantsAnalysis(req.text, p),
+      });
     }
 
     await updateMemory(lab.disk, { facts: p.memoryFacts, decisions: p.memoryDecisions });
@@ -245,12 +247,22 @@ export async function runPipeline(
   };
 }
 
-function buildSummary(
+/** The user asked for data analysis (in words or via the plan), whether or not data exists. */
+export function wantsAnalysis(text: string, p: Pick<Plan, 'intent'>): boolean {
+  return (
+    p.intent === 'analyze' ||
+    p.intent === 'full' ||
+    /analis|analy[sz]|statisti|regres|korelasi|correlat|dataset|\bdata\b/i.test(text)
+  );
+}
+
+export function buildSummary(
   p: Plan,
   refCount: number,
   analysis: AnalysisOutput | null,
   version: number | null,
   researchSummary: string,
+  opts: { missingData?: boolean } = {},
 ): string {
   const id = p.language === 'id';
   const lines: string[] = [];
@@ -273,5 +285,13 @@ function buildSummary(
   }
   if (!version && p.needAnalysis && analysis?.summary) lines.push('', analysis.summary);
   if (!version && p.intent === 'research' && researchSummary) lines.push('', researchSummary);
+  if (opts.missingData) {
+    lines.push(
+      '',
+      id
+        ? '⚠️ Belum ada data di Lab ini, jadi analisis data dilewati. Unggah CSV/XLSX ke chat (sebagai file), lalu minta lagi, mis.: /ask analisis datanya.'
+        : '⚠️ This Lab has no data yet, so the data analysis was skipped. Upload a CSV/XLSX to the chat (as a file), then ask again, e.g. /ask analyse the data.',
+    );
+  }
   return lines.join('\n');
 }
