@@ -31,8 +31,8 @@ export const PROVIDER_INFO: Record<ProviderId, ProviderInfo> = {
     label: 'Fireworks AI',
     needsKey: true,
     suggested: [
-      'accounts/fireworks/models/deepseek-v4-flash',
-      'accounts/fireworks/models/deepseek-v4-flash',
+      'accounts/fireworks/models/deepseek-v4p1-flash-1017',
+      'accounts/fireworks/models/deepseek-v4p1-flash-1017',
     ],
   },
   aimlapi: {

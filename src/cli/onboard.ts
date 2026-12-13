@@ -51,7 +51,9 @@ async function verify(label: string, run: () => Promise<c.CheckResult>): Promise
     return true;
   }
   s.error(`${pc.red('✖')} ${label}: ${r.detail}`);
-  return !bail(await p.confirm({ message: 'Enter it again?', initialValue: true }));
+  return !bail(
+    await p.confirm({ message: 'Try again? (Enter keeps saved values)', initialValue: true }),
+  );
 }
 
 export async function runOnboard(): Promise<void> {
@@ -99,22 +101,30 @@ export async function runOnboard(): Promise<void> {
       }),
     );
   } else config.llm.baseUrl = null;
-  for (const role of ['fast', 'smart'] as const) {
-    const key = role === 'fast' ? 'fastModel' : 'smartModel';
-    const suggested = info.suggested[role === 'fast' ? 0 : 1];
-    config.llm[key] = bail(
-      await p.text({
-        message: `${role === 'fast' ? 'Fast' : 'Smart'} model ID`,
-        initialValue: changed ? suggested : config.llm[key],
-        validate: (x) => (x?.trim() ? undefined : 'Required'),
-      }),
-    ).trim();
+  // Models and key are asked again together, so a wrong model ID can be fixed too.
+  let keyForProvider = changed ? undefined : s.llmApiKey;
+  let first = true;
+  for (;;) {
+    for (const role of ['fast', 'smart'] as const) {
+      const key = role === 'fast' ? 'fastModel' : 'smartModel';
+      const suggested = info.suggested[role === 'fast' ? 0 : 1];
+      config.llm[key] = bail(
+        await p.text({
+          message: `${role === 'fast' ? 'Fast' : 'Smart'} model ID`,
+          initialValue: first && changed ? suggested : config.llm[key],
+          validate: (x) => (x?.trim() ? undefined : 'Required'),
+        }),
+      ).trim();
+    }
+    first = false;
+    if (info.needsKey) keyForProvider = await secret(`${info.label} API key`, keyForProvider);
+    s.llmApiKey = keyForProvider;
+    const ok =
+      (await verify('LLM fast model', () => c.checkLlm(config, s.llmApiKey, 'fast'))) &&
+      (config.llm.smartModel === config.llm.fastModel ||
+        (await verify('LLM smart model', () => c.checkLlm(config, s.llmApiKey, 'smart'))));
+    if (ok) break;
   }
-  do
-    s.llmApiKey = info.needsKey
-      ? await secret(`${info.label} API key`, changed ? undefined : s.llmApiKey)
-      : s.llmApiKey;
-  while (!(await verify('LLM tool calling', () => c.checkLlm(config, s.llmApiKey, 'fast'))));
 
   // Research
   const mailto = bail(
