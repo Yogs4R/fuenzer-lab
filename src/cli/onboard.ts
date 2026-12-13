@@ -276,9 +276,46 @@ export async function runOnboard(): Promise<void> {
   ) {
     await runDoctor();
   }
+
+  // Background service, so the bots survive logouts and reboots (ARCHITECTURE §13.3).
+  if (enabled.length) {
+    const svc = await import('./service.js');
+    let canInstall = true;
+    try {
+      svc.cliPath();
+    } catch (e) {
+      canInstall = false;
+      p.log.warn((e as Error).message);
+    }
+    const backends = canInstall ? await svc.availableBackends() : [];
+    const how = bail(
+      await p.select<string>({
+        message: 'How should the bots run?',
+        options: [
+          ...backends.map((n) => ({
+            value: n,
+            label:
+              n === 'systemd'
+                ? 'Background service: systemd (starts on boot, lightest)'
+                : 'Background service: pm2 (starts on boot)',
+          })),
+          {
+            value: 'later',
+            label: 'Later (run `fuenzer-lab gateway` or `fuenzer-lab service install`)',
+          },
+        ],
+        initialValue: config.service ?? backends[0] ?? 'later',
+      }),
+    );
+    if (how === 'systemd' || how === 'pm2') {
+      await svc.installService(how);
+      p.outro('Done. The bots are running. Check them with: fuenzer-lab status');
+      return;
+    }
+  }
   p.outro(
     enabled.length
-      ? 'Done. Start the bots with: fuenzer-lab gateway'
+      ? 'Done. Start the bots with: fuenzer-lab gateway (or fuenzer-lab service install)'
       : 'Done. Try: fuenzer-lab run "your question" --data data.csv',
   );
 }

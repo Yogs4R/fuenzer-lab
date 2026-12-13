@@ -416,10 +416,9 @@ interface ServiceBackend {
 The chosen backend is saved in `config.json` (`"service": "systemd"`), and the wrapper commands dispatch to it.
 
 **pm2 backend**
-- Uses pm2's **programmatic API** (`pm2` as a dependency), so no global pm2 install is needed.
-- `pm2.start({ name: 'fuenzer-lab', script: <cliPath>, args: 'gateway', exec_mode: 'fork', instances: 1, max_memory_restart: '300M', kill_timeout: 10000, restart_delay: 3000 })` → `pm2.dump()` (= `pm2 save`).
-- Boot start: run `pm2 startup` and execute the sudo line it prints, with inherited stdio so the user types their own password.
-- Also writes `ecosystem.config.cjs` to `~/.fuenzer-lab/` for manual use.
+- Uses the `pm2` CLI on PATH (`npm i -g pm2`), not a dependency: pm2 is large and most users of `npx fuenzer-lab` never need it. `service install` says how to install it when it is missing.
+- `pm2 start <cliPath> --name fuenzer-lab --interpreter <nodePath> --max-memory-restart 400M --kill-timeout 15000 --restart-delay 3000 -- gateway`, then `pm2 save`.
+- Boot start: `pm2 startup -u <user> --hp <home>` (through `sudo env PATH=…` when not root).
 
 **systemd backend** (Linux only)
 - Writes `/etc/systemd/system/fuenzer-lab.service` (via `sudo tee`), then `systemctl daemon-reload && systemctl enable --now fuenzer-lab`:
@@ -436,9 +435,10 @@ WorkingDirectory=/home/<user>/.fuenzer-lab
 ExecStart=<nodePath> <cliPath> gateway
 Restart=always
 RestartSec=3
-TimeoutStopSec=10
+TimeoutStopSec=15
 Environment=NODE_ENV=production
-MemoryMax=300M
+Environment=FZ_SERVICE=systemd
+MemoryMax=400M
 
 [Install]
 WantedBy=multi-user.target
@@ -446,7 +446,7 @@ WantedBy=multi-user.target
 - Logs via `journalctl -u fuenzer-lab`; `fuenzer-lab logs` wraps it.
 - No extra daemon, so it uses the least RAM of all options.
 
-**Both:** `instances` = 1 always (two Telegram pollers would conflict). Secrets stay in `~/.fuenzer-lab/.env`, which the gateway reads itself; they are never written into unit or ecosystem files.
+**Both:** `instances` = 1 always (two Telegram pollers would conflict); the service sets `FZ_SERVICE`, and `fuenzer-lab gateway` in the foreground refuses to start while the service runs. Secrets stay in `~/.fuenzer-lab/.env`, which the gateway reads itself; they are never written into unit or ecosystem files.
 
 ### 13.5 Wrapper commands
 | Command | Does |
@@ -455,7 +455,7 @@ WantedBy=multi-user.target
 | `fuenzer-lab status` | running/stopped, PID, RAM, uptime, enabled channels |
 | `fuenzer-lab logs [-f]` | pm2 logs or journalctl |
 | `fuenzer-lab restart` / `stop` | Service control (use after `onboard --channels-only`) |
-| `fuenzer-lab update` | `npm i -g fuenzer-lab@latest` then restart |
+| `fuenzer-lab update` | Git checkout: `git pull --ff-only`, `npm ci`, `npm run build`; npm install: `npm i -g fuenzer-lab@latest`. Then restart the service. CI/CD runs this over SSH |
 | `fuenzer-lab service uninstall` | Remove the service (keeps config and Labs) |
 
 ### 13.6 VPS requirements

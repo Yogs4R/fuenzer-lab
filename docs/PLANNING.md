@@ -74,7 +74,7 @@ Rule: **if a block runs > 2 h late, apply the cut list (§4) immediately.**
 - [ ] README (see §5), architecture diagram PNG, `.env.example`, LICENSE (Apache-2.0)
 - [ ] `npm publish --dry-run`; test `npx` from a clean folder/user
 - [x] Graceful shutdown (SIGINT/SIGTERM) in the gateway (P0)
-- [ ] **P1, start only after Slack works:** service step in the wizard + `src/service/` (pm2 via programmatic API, systemd unit), wrapper commands `status/logs/restart/stop/update` (ARCHITECTURE §13.3–13.5), ≈ 2–3 h
+- [x] **P1, start only after Slack works:** service step in the wizard + `src/service/` (pm2 CLI, systemd unit), wrapper commands `status/logs/restart/stop/update` (ARCHITECTURE §13.3–13.5). pm2 lifecycle tested in a container Dec 13; systemd needs a real VPS.
 - [ ] **P1:** `install.sh` (Node check/install via fnm, user npm prefix, `npm i -g`, launch wizard), ≈ 1 h; test on a fresh VPS user
 - [ ] Deploy the gateway to the VPS with the new flow (or manually if P1 was cut); confirm the bots survive a restart and a VPS reboot
 - [ ] Record the demo video (script in §6) by **21:00**, using the VPS-hosted gateway; edit + upload as unlisted by **23:59**

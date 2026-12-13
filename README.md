@@ -95,7 +95,8 @@ fuenzer-lab run "Social media use and student GPA" --data examples/survey.csv
 | `fuenzer-lab run "<question>" [--data <file>...] [--lab <name>]` | Full pipeline from the terminal |
 | `fuenzer-lab labs list \| pull \| delete` | List Labs, download a Lab to a folder, delete a Lab and its disk |
 | `fuenzer-lab access invite \| list \| revoke \| admin \| guild \| set` | Invite codes, admins and limits (who may create Labs) |
-| `fuenzer-lab status \| logs \| restart \| stop \| update` | Manage the background service |
+| `fuenzer-lab service install [--systemd\|--pm2] \| uninstall` | Run the gateway in the background, started on boot |
+| `fuenzer-lab status \| logs [-f] \| restart \| stop \| update` | Manage the background service; `update` pulls the new version and restarts |
 
 **Chat (Telegram, Discord, Slack)**
 

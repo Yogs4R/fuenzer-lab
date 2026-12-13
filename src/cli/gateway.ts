@@ -46,6 +46,16 @@ export function registerGateway(program: Command): void {
     .option('--only <platforms>', 'comma-separated subset, e.g. telegram,slack')
     .action(async (opts: { only?: string }) => {
       const ctx = await loadContext();
+      // A second gateway next to the service would fight over the Telegram poller.
+      if (!process.env.FZ_SERVICE && ctx.config.service) {
+        const { BACKENDS } = await import('../service/index.js');
+        const st = await BACKENDS[ctx.config.service].status().catch(() => null);
+        if (st?.running) {
+          throw new Error(
+            `The gateway already runs as a ${ctx.config.service} service. Use \`fuenzer-lab logs -f\`, or \`fuenzer-lab stop\` first.`,
+          );
+        }
+      }
       if (!ctx.secrets.archilApiKey)
         throw new Error('ARCHIL_API_KEY is missing. Run `fuenzer-lab onboard`.');
       const only = opts.only?.split(',').map((p) => p.trim().toLowerCase());

@@ -11,6 +11,7 @@ import { registerGateway } from './gateway.js';
 import { registerLabs } from './labs.js';
 import { registerOnboard, runOnboard } from './onboard.js';
 import { registerRun } from './run.js';
+import { registerService } from './service.js';
 
 const program = new Command();
 
@@ -22,6 +23,7 @@ registerRun(program);
 registerLabs(program);
 registerGateway(program);
 registerAccess(program);
+registerService(program);
 
 // No command: first run → wizard, otherwise help.
 program.action(async () => {
