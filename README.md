@@ -175,6 +175,10 @@ You bring your own keys. The main cost is LLM inference.
 
 Later: full-text reading plugin, WhatsApp, web dashboard, SINTA/Garuda sources.
 
+## Contributing
+
+Contributions are welcome: see [CONTRIBUTING.md](./CONTRIBUTING.md), the [Code of Conduct](./CODE_OF_CONDUCT.md) and [CONTRIBUTORS.md](./CONTRIBUTORS.md). Report security issues privately as described in [SECURITY.md](./SECURITY.md).
+
 ## License
 
 [Apache License 2.0](./LICENSE) © 2026 Ridwan Yoga Suryantara
