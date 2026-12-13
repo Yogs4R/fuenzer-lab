@@ -93,7 +93,7 @@ fuenzer-lab run "Social media use and student GPA" --data examples/survey.csv
 | `fuenzer-lab doctor` | Health check of config, LLM, Archil, and bot tokens |
 | `fuenzer-lab gateway` | Run all enabled channel adapters in one process |
 | `fuenzer-lab run "<question>" [--data <file>...] [--lab <name>]` | Full pipeline from the terminal |
-| `fuenzer-lab labs list \| open \| pull \| delete` | Manage Labs and download reports |
+| `fuenzer-lab labs list \| pull \| delete` | List Labs, download a Lab to a folder, delete a Lab and its disk |
 | `fuenzer-lab access invite \| list \| revoke \| admin \| guild \| set` | Invite codes, admins and limits (who may create Labs) |
 | `fuenzer-lab status \| logs \| restart \| stop \| update` | Manage the background service |
 

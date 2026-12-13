@@ -88,10 +88,31 @@ export async function openLab(ref: string, progress?: Progress): Promise<Lab> {
   return open(info, progress);
 }
 
-/** Delete the Lab's Archil disk and forget it locally. */
-export async function deleteLab(lab: Lab): Promise<void> {
-  await lab.disk.disk.delete();
-  getState().deleteLab(lab.info.id);
+/**
+ * Open a Lab only to read or delete it: no bootstrap, so no exec call (CLI `labs pull`/`delete`).
+ */
+export async function openLabForRead(ref: string): Promise<Lab> {
+  const info = getState().findLab(ref);
+  if (!info) throw new Error(`No Lab named "${ref}". See \`fuenzer-lab labs list\`.`);
+  return { info, disk: await getLabDisk(info.diskId) };
+}
+
+/**
+ * Delete a Lab's Archil disk and forget it locally (bindings, join codes, usage). A disk that is
+ * already gone (deleted in the Archil console) is not an error.
+ * @returns false when the disk no longer existed.
+ */
+export async function deleteLab(info: LabInfo): Promise<boolean> {
+  let existed = true;
+  try {
+    const disk = await getLabDisk(info.diskId);
+    await disk.disk.delete();
+  } catch (err) {
+    if (!/404|not ?found/i.test(String((err as Error)?.message ?? err))) throw err;
+    existed = false;
+  }
+  getState().deleteLab(info.id);
+  return existed;
 }
 
 /** Record a linked chat in lab.json (human-readable; the binding itself lives in state.db). */
