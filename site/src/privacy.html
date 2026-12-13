@@ -124,9 +124,17 @@
             </p>
             <h2>1. This website</h2>
             <ul>
+              <li><strong>No accounts and no ads.</strong></li>
               <li>
-                <strong>No accounts, no analytics, no ads, no cookies.</strong> We do not add
-                tracking scripts.
+                <strong>Cloudflare Web Analytics.</strong> Counts page views without cookies and
+                without identifying you; Cloudflare reports only aggregated numbers.
+              </li>
+              <li>
+                <strong>Google Analytics 4 (only if you accept).</strong> If you click "Accept" in
+                the cookie banner, Google Analytics sets cookies (such as <code>_ga</code>) and
+                sends usage data (pages viewed, device and browser type, approximate location) to
+                Google, under Google's privacy policy. If you decline, Google Analytics is never
+                loaded. Change your choice any time with "Cookie settings" in the footer.
               </li>
               <li>
                 <strong>Hosting.</strong> The site is served by Cloudflare Pages. Like any web host,
@@ -143,8 +151,8 @@
                 10 minutes.
               </li>
               <li>
-                <strong>Your settings.</strong> Your theme and language choice are saved in your
-                browser's local storage. They never leave your device; clear your site data to
+                <strong>Your settings.</strong> Your theme, language and cookie choice are saved in
+                your browser's local storage. They never leave your device; clear your site data to
                 remove them.
               </li>
               <li>
@@ -224,9 +232,18 @@
             </p>
             <h2>1. Situs web ini</h2>
             <ul>
+              <li><strong>Tanpa akun dan tanpa iklan.</strong></li>
               <li>
-                <strong>Tanpa akun, analitik, iklan, maupun cookie.</strong> Kami tidak menambahkan
-                skrip pelacak.
+                <strong>Cloudflare Web Analytics.</strong> Menghitung kunjungan halaman tanpa cookie
+                dan tanpa mengidentifikasi Anda; Cloudflare hanya melaporkan angka agregat.
+              </li>
+              <li>
+                <strong>Google Analytics 4 (hanya jika Anda setuju).</strong> Jika Anda menekan
+                "Terima" pada banner cookie, Google Analytics memasang cookie (seperti
+                <code>_ga</code>) dan mengirim data penggunaan (halaman yang dilihat, jenis
+                perangkat dan browser, perkiraan lokasi) ke Google, sesuai kebijakan privasi Google.
+                Jika Anda menolak, Google Analytics tidak pernah dimuat. Ubah pilihan kapan saja
+                lewat "Pengaturan cookie" di footer.
               </li>
               <li>
                 <strong>Hosting.</strong> Situs ini dilayani oleh Cloudflare Pages. Seperti layanan
@@ -244,9 +261,9 @@
                 browser selama 10 menit.
               </li>
               <li>
-                <strong>Pengaturan Anda.</strong> Pilihan tema dan bahasa disimpan di local storage
-                browser. Data ini tidak pernah keluar dari perangkat Anda; hapus data situs untuk
-                menghapusnya.
+                <strong>Pengaturan Anda.</strong> Pilihan tema, bahasa, dan cookie disimpan di local
+                storage browser. Data ini tidak pernah keluar dari perangkat Anda; hapus data situs
+                untuk menghapusnya.
               </li>
               <li>
                 <strong>Video demo.</strong> Jika video demo ditampilkan, video dimuat dari domain
@@ -362,7 +379,15 @@
                 data-i18n="footer.tos"
                 href="/tos"
                 >Terms of service</a
+              ><button
+                class="hover:text-light-on-surface dark:hover:text-dark-on-surface"
+                data-i18n="footer.cookies"
+                hidden=""
+                id="cookie-settings"
+                type="button"
               >
+                Cookie settings
+              </button>
             </div>
           </div>
           <div

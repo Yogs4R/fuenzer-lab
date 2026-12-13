@@ -227,6 +227,12 @@ window.FZ_I18N = {
     'footer.tos': 'Terms of service',
     'legal.back': 'Back to home',
     'aria.menu': 'Open menu',
+    'consent.title': 'Cookie consent',
+    'consent.text':
+      'We use Google Analytics cookies to see how visitors use this page. Optional: the page works the same either way. <a class="underline" href="/privacy">Privacy policy</a>',
+    'consent.accept': 'Accept',
+    'consent.decline': 'Decline',
+    'footer.cookies': 'Cookie settings',
   },
   id: {
     'meta.title': 'Fuenzer Lab | Multi-Agent Research Team',
@@ -454,5 +460,11 @@ window.FZ_I18N = {
     'footer.tos': 'Ketentuan layanan',
     'legal.back': 'Kembali ke beranda',
     'aria.menu': 'Buka menu',
+    'consent.title': 'Persetujuan cookie',
+    'consent.text':
+      'Kami memakai cookie Google Analytics untuk melihat cara pengunjung memakai halaman ini. Opsional: halaman tetap berfungsi sama. <a class="underline" href="/privacy">Kebijakan privasi</a>',
+    'consent.accept': 'Terima',
+    'consent.decline': 'Tolak',
+    'footer.cookies': 'Pengaturan cookie',
   },
 };

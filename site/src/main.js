@@ -190,6 +190,73 @@
   var initial = fromUrl || read('fz-lang') || 'en';
   if (initial !== 'en') setLang(initial, Boolean(fromUrl));
 
+  // Analytics. Cloudflare Web Analytics is cookieless and enabled in the Pages dashboard.
+  // Google Analytics 4 loads only after the visitor accepts cookies. Set the GA4
+  // Measurement ID here (it is public, not a secret); empty turns GA and the banner off.
+  var GA_ID = '';
+  function loadGa() {
+    if (window.gtag) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID);
+    var tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+    document.head.appendChild(tag);
+  }
+  function consentBanner() {
+    var old = document.getElementById('consent');
+    if (old) old.remove();
+    var box = document.createElement('div');
+    box.id = 'consent';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-live', 'polite');
+    box.setAttribute('aria-label', t('consent.title'));
+    box.className =
+      'fixed z-40 bottom-4 left-4 right-4 sm:left-auto sm:max-w-sm p-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-lg flex flex-col gap-gutter-sm';
+    var text = document.createElement('p');
+    text.className =
+      'font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';
+    text.innerHTML = t('consent.text');
+    var row = document.createElement('div');
+    row.className = 'flex gap-gutter-sm justify-end';
+    function button(label, primary, value) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      b.className =
+        'h-9 px-4 rounded font-label text-label-lg ' +
+        (primary
+          ? 'bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary'
+          : 'border border-light-outline-variant dark:border-dark-outline-variant');
+      b.addEventListener('click', function () {
+        store('fz-consent', value);
+        box.remove();
+        if (value === 'granted') loadGa();
+        else if (window.gtag) location.reload();
+      });
+      return b;
+    }
+    row.appendChild(button(t('consent.decline'), false, 'denied'));
+    row.appendChild(button(t('consent.accept'), true, 'granted'));
+    box.appendChild(text);
+    box.appendChild(row);
+    document.body.appendChild(box);
+  }
+  var cookieLink = document.getElementById('cookie-settings');
+  if (GA_ID) {
+    var consent = read('fz-consent');
+    if (consent === 'granted') loadGa();
+    else if (!consent) consentBanner();
+    if (cookieLink) {
+      cookieLink.hidden = false;
+      cookieLink.addEventListener('click', consentBanner);
+    }
+  }
+
   // Demo video: set data-youtube-id on #demo-video once the video is public
   var video = document.getElementById('demo-video');
   var videoId = video && video.getAttribute('data-youtube-id');
