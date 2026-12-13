@@ -28,5 +28,5 @@
   "exclude_merge_branches": [],
   "commit_template": "- #{{TITLE}}",
   "empty_template": "- No changes",
-  "template": "#{{CHANGELOG}}\n\n## ❓ Other Changes\n#{{UNCATEGORIZED}}\n\n## 📦 Install\n\n```bash\nnpx fuenzer-lab@#{{TO_TAG}}\n```\n\nRequires Node.js 22.19 or later. VPS setup: [docs/DEPLOY.md](https://github.com/Yogs4R/fuenzer-lab/blob/main/docs/DEPLOY.md).\n\n**Full Changelog:** #{{RELEASE_DIFF}}\n\n---\n*This changelog was generated automatically from Conventional Commit messages.*"
+  "template": "#{{CHANGELOG}}\n\n## ❓ Other Changes\n#{{UNCATEGORIZED}}\n\n## 📦 Install\n\n```bash\nnpx fuenzer-lab\n```\n\nRequires Node.js 22.19 or later. VPS setup: [docs/DEPLOY.md](https://github.com/Yogs4R/fuenzer-lab/blob/main/docs/DEPLOY.md).\n\n**Full Changelog:** #{{RELEASE_DIFF}}\n\n---\n*This changelog was generated automatically from Conventional Commit messages.*"
 }
