@@ -27,7 +27,8 @@ execFileSync(
   { stdio: 'inherit', cwd: root },
 );
 
-for (const file of ['index.html', 'main.js', 'i18n.js']) cpSync(join(src, file), join(dist, file));
+for (const file of ['index.html', 'privacy.html', 'tos.html', 'main.js', 'i18n.js'])
+  cpSync(join(src, file), join(dist, file));
 cpSync(join(src, 'assets'), join(dist, 'assets'), { recursive: true });
 
 const installer = join(root, '..', 'install.sh');

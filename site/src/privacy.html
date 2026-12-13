@@ -1,0 +1,388 @@
+<!doctype html>
+<html
+  lang="en"
+  data-title-en="Privacy policy · Fuenzer Lab"
+  data-title-id="Kebijakan privasi · Fuenzer Lab"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Privacy policy · Fuenzer Lab</title>
+    <meta
+      content="How the Fuenzer Lab website and the self-hosted Fuenzer Lab software handle data."
+      name="description"
+    />
+    <link href="https://lab.fuenzer.web.id/privacy" rel="canonical" />
+    <meta content="#FAF9F6" media="(prefers-color-scheme: light)" name="theme-color" />
+    <meta content="#121412" media="(prefers-color-scheme: dark)" name="theme-color" />
+
+    <link href="assets/favicon-32.png" rel="icon" sizes="32x32" type="image/png" />
+    <link href="assets/apple-touch-icon.png" rel="apple-touch-icon" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('fz-theme');
+          if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches))
+            document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;icon_names=admin_panel_settings,api,arrow_back,arrow_forward,article,calculate,check,confirmation_number,content_copy,dark_mode,description,dns,expand_more,fact_check,folder_shared,forum,hub,light_mode,menu_book,play_arrow,play_circle,query_stats,report_problem,speed,terminal,verified&amp;display=block"
+      rel="stylesheet"
+    />
+    <link href="styles.css" rel="stylesheet" />
+  </head>
+  <body
+    class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased"
+  >
+    <div class="min-h-screen flex flex-col">
+      <header
+        class="sticky top-0 z-30 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface"
+      >
+        <div
+          class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md"
+        >
+          <a
+            class="flex items-center gap-gutter-sm text-light-on-surface dark:text-dark-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary rounded"
+            href="/"
+          >
+            <img
+              alt="Fuenzer Lab logo"
+              class="w-8 h-8 rounded object-contain bg-light-surface-container-lowest p-0.5 border border-light-outline-variant dark:border-dark-outline-variant"
+              height="64"
+              src="assets/logo-64.webp"
+              srcset="assets/logo-64.webp 1x, assets/logo-128.webp 2x"
+              width="64"
+            />
+            <span class="font-title text-title-md tracking-tight">Fuenzer Lab</span>
+          </a>
+
+          <div class="flex items-center gap-gutter-sm">
+            <div
+              aria-label="Language toggle"
+              class="inline-flex items-center rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-0.5"
+              role="group"
+            >
+              <button
+                aria-pressed="true"
+                class="px-2.5 py-1 rounded-full font-label text-label-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary transition-colors duration-state-change"
+                data-lang="en"
+                id="lang-en"
+                type="button"
+              >
+                EN
+              </button>
+              <button
+                aria-pressed="false"
+                class="px-2.5 py-1 rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change"
+                data-lang="id"
+                id="lang-id"
+                type="button"
+              >
+                ID
+              </button>
+            </div>
+            <button
+              aria-label="Toggle color theme"
+              class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
+              data-i18n-aria="aria.theme"
+              id="theme-toggle"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="material-symbols-outlined text-title-md"
+                id="theme-icon"
+                >dark_mode</span
+              >
+            </button>
+          </div>
+        </div>
+      </header>
+      <main class="flex-1 py-section">
+        <div class="max-w-3xl mx-auto px-page-margin">
+          <a
+            href="/"
+            class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline"
+            ><span class="material-symbols-outlined text-title-md" aria-hidden="true"
+              >arrow_back</span
+            ><span data-i18n="legal.back">Back to home</span></a
+          >
+          <article class="legal mt-gutter-lg" data-lang-block="en">
+            <h1>Privacy policy</h1>
+            <p class="lead">Last updated: December 13, 2026</p>
+            <p>
+              Fuenzer Lab is open-source software (Apache-2.0) that you run yourself. This policy
+              covers two things: this website, <strong>lab.fuenzer.web.id</strong>, and the Fuenzer
+              Lab software when someone installs and runs it.
+            </p>
+            <h2>1. This website</h2>
+            <ul>
+              <li>
+                <strong>No accounts, no analytics, no ads, no cookies.</strong> We do not add
+                tracking scripts.
+              </li>
+              <li>
+                <strong>Hosting.</strong> The site is served by Cloudflare Pages. Like any web host,
+                Cloudflare processes your IP address and request details to deliver the page and
+                protect it from abuse, under Cloudflare's own privacy policy.
+              </li>
+              <li>
+                <strong>Fonts.</strong> Fonts and icons load from Google Fonts, so your browser
+                sends a request (including your IP address) to Google.
+              </li>
+              <li>
+                <strong>GitHub star count.</strong> Your browser asks the public GitHub API for the
+                repository's star count. The answer is cached in your browser's session storage for
+                10 minutes.
+              </li>
+              <li>
+                <strong>Your settings.</strong> Your theme and language choice are saved in your
+                browser's local storage. They never leave your device; clear your site data to
+                remove them.
+              </li>
+              <li>
+                <strong>Demo video.</strong> When a demo video is embedded, it loads from YouTube's
+                privacy-enhanced domain (youtube-nocookie.com).
+              </li>
+            </ul>
+            <h2>2. The Fuenzer Lab software</h2>
+            <p>
+              Fuenzer Lab runs on a computer or server chosen by whoever installs it (the
+              <strong>operator</strong>, for example a student, a lecturer or a teaching assistant).
+              The project maintainers do not run a hosted service and
+              <strong>receive no data from your installation</strong>. The software sends no
+              telemetry.
+            </p>
+            <p>
+              When you use a Fuenzer Lab bot or the CLI, your data goes to the operator's
+              installation and the services the operator configured:
+            </p>
+            <ul>
+              <li>
+                <strong>Chat platforms</strong> (Telegram, Discord, Slack) carry your messages and
+                files to the bot, under each platform's own terms.
+              </li>
+              <li>
+                <strong>Archil.</strong> Each Lab is one Archil disk on the operator's Archil
+                account. It holds the group's memory (facts, decisions, conversation log), uploaded
+                files, references, analysis results and reports.
+              </li>
+              <li>
+                <strong>The LLM provider</strong> the operator chose (for example OpenRouter, Google
+                AI Studio, Anthropic or OpenAI) receives prompts that include your questions and
+                relevant Lab content.
+              </li>
+              <li>
+                <strong>OpenAlex and Crossref</strong> receive literature search queries and DOI
+                lookups, with a contact email set by the operator.
+              </li>
+            </ul>
+            <p>
+              On the operator's machine, <code>~/.fuenzer-lab/state.db</code> stores the Lab
+              registry, channel bindings, join and invite codes, admin user IDs and daily run
+              counts. API keys and bot tokens stay in <code>~/.fuenzer-lab/.env</code> (mode 600)
+              and are never written to a Lab disk or to logs.
+            </p>
+            <p>
+              To delete a Lab and its disk, the operator runs <code>fuenzer-lab labs delete</code>.
+              For questions about data in a specific installation, contact its operator.
+            </p>
+            <h2>3. Your data in surveys</h2>
+            <p>
+              If you upload survey data about other people, anonymize it first and follow your
+              institution's research ethics rules. Do not upload data you have no right to share.
+            </p>
+            <h2>4. Changes and contact</h2>
+            <p>
+              We will update this page when the website or the software changes how data is handled;
+              the date above shows the latest version. Questions:
+              <a href="mailto:fuenzerofficial@gmail.com">fuenzerofficial@gmail.com</a>. Security
+              issues:
+              <a
+                href="https://github.com/Yogs4R/fuenzer-lab/security/advisories/new"
+                target="_blank"
+                rel="noopener noreferrer"
+                >report privately on GitHub</a
+              >.
+            </p>
+          </article>
+          <article class="legal mt-gutter-lg" data-lang-block="id" lang="id" hidden>
+            <h1>Kebijakan privasi</h1>
+            <p class="lead">Terakhir diperbarui: 13 Desember 2026</p>
+            <p>
+              Fuenzer Lab adalah perangkat lunak open source (Apache-2.0) yang Anda jalankan
+              sendiri. Kebijakan ini mencakup dua hal: situs web ini,
+              <strong>lab.fuenzer.web.id</strong>, dan perangkat lunak Fuenzer Lab saat dipasang dan
+              dijalankan seseorang.
+            </p>
+            <h2>1. Situs web ini</h2>
+            <ul>
+              <li>
+                <strong>Tanpa akun, analitik, iklan, maupun cookie.</strong> Kami tidak menambahkan
+                skrip pelacak.
+              </li>
+              <li>
+                <strong>Hosting.</strong> Situs ini dilayani oleh Cloudflare Pages. Seperti layanan
+                hosting lain, Cloudflare memproses alamat IP dan detail permintaan Anda untuk
+                menampilkan halaman dan melindunginya dari penyalahgunaan, sesuai kebijakan privasi
+                Cloudflare.
+              </li>
+              <li>
+                <strong>Font.</strong> Font dan ikon dimuat dari Google Fonts, sehingga browser Anda
+                mengirim permintaan (termasuk alamat IP) ke Google.
+              </li>
+              <li>
+                <strong>Jumlah bintang GitHub.</strong> Browser Anda meminta jumlah bintang
+                repositori ke API publik GitHub. Hasilnya disimpan sementara di session storage
+                browser selama 10 menit.
+              </li>
+              <li>
+                <strong>Pengaturan Anda.</strong> Pilihan tema dan bahasa disimpan di local storage
+                browser. Data ini tidak pernah keluar dari perangkat Anda; hapus data situs untuk
+                menghapusnya.
+              </li>
+              <li>
+                <strong>Video demo.</strong> Jika video demo ditampilkan, video dimuat dari domain
+                YouTube dengan privasi yang ditingkatkan (youtube-nocookie.com).
+              </li>
+            </ul>
+            <h2>2. Perangkat lunak Fuenzer Lab</h2>
+            <p>
+              Fuenzer Lab berjalan di komputer atau server pilihan orang yang memasangnya
+              (<strong>operator</strong>, misalnya mahasiswa, dosen, atau asisten dosen). Pengelola
+              proyek tidak menjalankan layanan hosting dan
+              <strong>tidak menerima data apa pun dari instalasi Anda</strong>. Perangkat lunak ini
+              tidak mengirim telemetri.
+            </p>
+            <p>
+              Saat Anda memakai bot atau CLI Fuenzer Lab, data Anda dikirim ke instalasi operator
+              dan layanan yang diatur operator:
+            </p>
+            <ul>
+              <li>
+                <strong>Platform chat</strong> (Telegram, Discord, Slack) membawa pesan dan file
+                Anda ke bot, sesuai ketentuan masing-masing platform.
+              </li>
+              <li>
+                <strong>Archil.</strong> Setiap Lab adalah satu disk Archil di akun Archil milik
+                operator. Disk ini menyimpan memori kelompok (fakta, keputusan, log percakapan),
+                file yang diunggah, referensi, hasil analisis, dan laporan.
+              </li>
+              <li>
+                <strong>Penyedia LLM</strong> yang dipilih operator (misalnya OpenRouter, Google AI
+                Studio, Anthropic, atau OpenAI) menerima prompt yang berisi pertanyaan Anda dan
+                konten Lab yang relevan.
+              </li>
+              <li>
+                <strong>OpenAlex dan Crossref</strong> menerima kueri pencarian literatur dan
+                pengecekan DOI, dengan email kontak yang diatur operator.
+              </li>
+            </ul>
+            <p>
+              Di mesin operator, <code>~/.fuenzer-lab/state.db</code> menyimpan daftar Lab,
+              keterkaitan channel, kode gabung dan kode undangan, user ID admin, serta hitungan
+              proses harian. API key dan token bot tetap di <code>~/.fuenzer-lab/.env</code> (mode
+              600) dan tidak pernah ditulis ke disk Lab atau log.
+            </p>
+            <p>
+              Untuk menghapus Lab beserta disknya, operator menjalankan
+              <code>fuenzer-lab labs delete</code>. Untuk pertanyaan tentang data di instalasi
+              tertentu, hubungi operatornya.
+            </p>
+            <h2>3. Data survei Anda</h2>
+            <p>
+              Jika Anda mengunggah data survei tentang orang lain, anonimkan terlebih dahulu dan
+              ikuti aturan etika penelitian kampus Anda. Jangan unggah data yang tidak berhak Anda
+              bagikan.
+            </p>
+            <h2>4. Perubahan dan kontak</h2>
+            <p>
+              Kami akan memperbarui halaman ini jika situs web atau perangkat lunak mengubah cara
+              data ditangani; tanggal di atas menunjukkan versi terbaru. Pertanyaan:
+              <a href="mailto:fuenzerofficial@gmail.com">fuenzerofficial@gmail.com</a>. Masalah
+              keamanan:
+              <a
+                href="https://github.com/Yogs4R/fuenzer-lab/security/advisories/new"
+                target="_blank"
+                rel="noopener noreferrer"
+                >laporkan secara privat di GitHub</a
+              >.
+            </p>
+          </article>
+        </div>
+      </main>
+      <footer class="py-gutter-xl bg-light-surface dark:bg-dark-surface">
+        <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-lg">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <img
+                alt="Fuenzer Lab logo"
+                class="w-7 h-7 rounded object-contain bg-light-surface-container-lowest p-0.5 border border-light-outline-variant dark:border-dark-outline-variant"
+                decoding="async"
+                height="64"
+                loading="lazy"
+                src="assets/logo-64.webp"
+                srcset="assets/logo-64.webp 1x, assets/logo-128.webp 2x"
+                width="64"
+              />
+              <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                >Fuenzer Lab</span
+              >
+            </div>
+            <div
+              class="flex flex-wrap items-center gap-gutter-lg font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+            >
+              <a
+                class="hover:text-light-on-surface dark:hover:text-dark-on-surface"
+                href="https://github.com/Yogs4R/fuenzer-lab"
+                rel="noopener noreferrer"
+                target="_blank"
+                >GitHub</a
+              ><a
+                class="hover:text-light-on-surface dark:hover:text-dark-on-surface"
+                data-i18n="footer.docs"
+                href="https://github.com/Yogs4R/fuenzer-lab#readme"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Docs</a
+              ><a
+                class="hover:text-light-on-surface dark:hover:text-dark-on-surface"
+                data-i18n="footer.privacy"
+                href="/privacy"
+                >Privacy policy</a
+              ><a
+                class="hover:text-light-on-surface dark:hover:text-dark-on-surface"
+                data-i18n="footer.tos"
+                href="/tos"
+                >Terms of service</a
+              >
+            </div>
+          </div>
+          <div
+            class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+          >
+            <span>© 2026 Fuenzer Lab</span>
+            <a
+              class="text-light-primary dark:text-dark-primary hover:underline"
+              data-i18n="footer.1"
+              href="https://github.com/Yogs4R/fuenzer-lab/blob/main/LICENSE"
+              rel="noopener noreferrer"
+              target="_blank"
+              >Open source · Apache-2.0</a
+            >
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script defer src="i18n.js"></script>
+    <script defer src="main.js"></script>
+  </body>
+</html>

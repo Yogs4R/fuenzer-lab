@@ -79,10 +79,13 @@
       selectTab(next.getAttribute('data-install-tab'), true);
     });
   });
-  document.getElementById('copy-install-btn').addEventListener('click', function () {
-    var code = document.querySelector('#install-panel-' + activeTab + ' code');
-    copy(code.textContent.trim(), document.getElementById('copy-install-icon'));
-  });
+  var copyInstall = document.getElementById('copy-install-btn');
+  if (copyInstall) {
+    copyInstall.addEventListener('click', function () {
+      var code = document.querySelector('#install-panel-' + activeTab + ' code');
+      copy(code.textContent.trim(), document.getElementById('copy-install-icon'));
+    });
+  }
   document.querySelectorAll('.qs-copy-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       copy(btn.getAttribute('data-copy-cmd'), btn.querySelector('.material-symbols-outlined'));
@@ -94,9 +97,14 @@
   function setLang(next, save) {
     lang = dict[next] ? next : 'en';
     html.lang = lang;
-    document.title = t('meta.title');
+    // Pages other than the home page carry their own titles as data-title-<lang> on <html>.
+    var pageTitle = html.getAttribute('data-title-' + lang);
+    document.title = pageTitle || t('meta.title');
     var desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute('content', t('meta.description'));
+    if (desc && !pageTitle) desc.setAttribute('content', t('meta.description'));
+    document.querySelectorAll('[data-lang-block]').forEach(function (el) {
+      el.hidden = el.getAttribute('data-lang-block') !== lang;
+    });
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var v = t(el.getAttribute('data-i18n'));
       if (v) el.textContent = v;
@@ -152,7 +160,7 @@
   var starEl = document.getElementById('star-count');
   var starSep = document.getElementById('star-sep');
   function showStars(n) {
-    if (typeof n !== 'number' || n < 1) return;
+    if (!starEl || typeof n !== 'number' || n < 1) return;
     starEl.textContent = new Intl.NumberFormat('en', { notation: 'compact' }).format(n);
     starEl.hidden = false;
     starSep.hidden = false;
@@ -165,7 +173,7 @@
   }
   if (cached && Date.now() - cached.at < 10 * 60 * 1000) {
     showStars(cached.n);
-  } else if (window.fetch) {
+  } else if (starEl && window.fetch) {
     fetch('https://api.github.com/repos/Yogs4R/fuenzer-lab', {
       headers: { Accept: 'application/vnd.github+json' },
     })

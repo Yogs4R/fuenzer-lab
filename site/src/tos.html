@@ -1,0 +1,333 @@
+<!doctype html>
+<html
+  lang="en"
+  data-title-en="Terms of service · Fuenzer Lab"
+  data-title-id="Ketentuan layanan · Fuenzer Lab"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Terms of service · Fuenzer Lab</title>
+    <meta content="Terms for using the Fuenzer Lab website and software." name="description" />
+    <link href="https://lab.fuenzer.web.id/tos" rel="canonical" />
+    <meta content="#FAF9F6" media="(prefers-color-scheme: light)" name="theme-color" />
+    <meta content="#121412" media="(prefers-color-scheme: dark)" name="theme-color" />
+
+    <link href="assets/favicon-32.png" rel="icon" sizes="32x32" type="image/png" />
+    <link href="assets/apple-touch-icon.png" rel="apple-touch-icon" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('fz-theme');
+          if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches))
+            document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;icon_names=admin_panel_settings,api,arrow_back,arrow_forward,article,calculate,check,confirmation_number,content_copy,dark_mode,description,dns,expand_more,fact_check,folder_shared,forum,hub,light_mode,menu_book,play_arrow,play_circle,query_stats,report_problem,speed,terminal,verified&amp;display=block"
+      rel="stylesheet"
+    />
+    <link href="styles.css" rel="stylesheet" />
+  </head>
+  <body
+    class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased"
+  >
+    <div class="min-h-screen flex flex-col">
+      <header
+        class="sticky top-0 z-30 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface"
+      >
+        <div
+          class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md"
+        >
+          <a
+            class="flex items-center gap-gutter-sm text-light-on-surface dark:text-dark-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary rounded"
+            href="/"
+          >
+            <img
+              alt="Fuenzer Lab logo"
+              class="w-8 h-8 rounded object-contain bg-light-surface-container-lowest p-0.5 border border-light-outline-variant dark:border-dark-outline-variant"
+              height="64"
+              src="assets/logo-64.webp"
+              srcset="assets/logo-64.webp 1x, assets/logo-128.webp 2x"
+              width="64"
+            />
+            <span class="font-title text-title-md tracking-tight">Fuenzer Lab</span>
+          </a>
+
+          <div class="flex items-center gap-gutter-sm">
+            <div
+              aria-label="Language toggle"
+              class="inline-flex items-center rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-0.5"
+              role="group"
+            >
+              <button
+                aria-pressed="true"
+                class="px-2.5 py-1 rounded-full font-label text-label-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary transition-colors duration-state-change"
+                data-lang="en"
+                id="lang-en"
+                type="button"
+              >
+                EN
+              </button>
+              <button
+                aria-pressed="false"
+                class="px-2.5 py-1 rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change"
+                data-lang="id"
+                id="lang-id"
+                type="button"
+              >
+                ID
+              </button>
+            </div>
+            <button
+              aria-label="Toggle color theme"
+              class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
+              data-i18n-aria="aria.theme"
+              id="theme-toggle"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="material-symbols-outlined text-title-md"
+                id="theme-icon"
+                >dark_mode</span
+              >
+            </button>
+          </div>
+        </div>
+      </header>
+      <main class="flex-1 py-section">
+        <div class="max-w-3xl mx-auto px-page-margin">
+          <a
+            href="/"
+            class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline"
+            ><span class="material-symbols-outlined text-title-md" aria-hidden="true"
+              >arrow_back</span
+            ><span data-i18n="legal.back">Back to home</span></a
+          >
+          <article class="legal mt-gutter-lg" data-lang-block="en">
+            <h1>Terms of service</h1>
+            <p class="lead">Last updated: December 13, 2026</p>
+            <p>
+              These terms apply to this website, <strong>lab.fuenzer.web.id</strong>, and describe
+              what we expect from people who use the Fuenzer Lab software. By using either, you
+              agree to them.
+            </p>
+            <h2>1. The software and its license</h2>
+            <p>
+              Fuenzer Lab is open-source software under the
+              <a
+                href="https://github.com/Yogs4R/fuenzer-lab/blob/main/LICENSE"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Apache License 2.0</a
+              >. The license governs how you may use, modify and share the code. If these terms and
+              the license disagree, the license wins.
+            </p>
+            <h2>2. No hosted service</h2>
+            <p>
+              The maintainers do not run Fuenzer Lab for you. Whoever installs it (the
+              <strong>operator</strong>) runs it on their own computer or server, with their own
+              Archil account, LLM keys and bot tokens. The operator is responsible for that
+              installation: its costs, its access settings and the people they let use it.
+            </p>
+            <h2>3. Academic integrity</h2>
+            <ul>
+              <li>
+                Fuenzer Lab produces <strong>AI-assisted drafts</strong> for students to review.
+                Every report says so.
+              </li>
+              <li>
+                You are responsible for checking the content, the numbers and the references before
+                you use them, and for following your institution's rules on AI use.
+              </li>
+              <li>
+                Do not submit generated work as your own where your institution does not allow it.
+              </li>
+            </ul>
+            <h2>4. Acceptable use</h2>
+            <ul>
+              <li>
+                Only upload data you have the right to use. Anonymize personal data in surveys.
+              </li>
+              <li>
+                Follow the terms of the services Fuenzer Lab connects to: Archil, your LLM provider,
+                OpenAlex, Crossref, Telegram, Discord and Slack.
+              </li>
+              <li>
+                Do not use Fuenzer Lab to break the law, harass people, or attack or overload other
+                services.
+              </li>
+            </ul>
+            <h2>5. No warranty</h2>
+            <p>
+              The software and this website are provided <strong>"as is"</strong>, without
+              warranties of any kind. AI output can be wrong. To the extent the law allows, the
+              maintainers are not liable for damages from using them, as set out in sections 7 and 8
+              of the Apache License 2.0.
+            </p>
+            <h2>6. Trademarks</h2>
+            <p>
+              Archil, the AI providers and the chat platforms named on this site are trademarks of
+              their owners. Their names and logos are shown only to describe compatibility and do
+              not imply endorsement. Fuenzer Lab is an independent project built for the Archil
+              Holiday Hackathon, not an official Archil product.
+            </p>
+            <h2>7. Changes and contact</h2>
+            <p>
+              We may update these terms; the date above shows the latest version. Questions:
+              <a href="mailto:fuenzerofficial@gmail.com">fuenzerofficial@gmail.com</a>.
+            </p>
+          </article>
+          <article class="legal mt-gutter-lg" data-lang-block="id" lang="id" hidden>
+            <h1>Ketentuan layanan</h1>
+            <p class="lead">Terakhir diperbarui: 13 Desember 2026</p>
+            <p>
+              Ketentuan ini berlaku untuk situs web ini, <strong>lab.fuenzer.web.id</strong>, dan
+              menjelaskan apa yang kami harapkan dari orang yang memakai perangkat lunak Fuenzer
+              Lab. Dengan memakai salah satunya, Anda menyetujui ketentuan ini.
+            </p>
+            <h2>1. Perangkat lunak dan lisensinya</h2>
+            <p>
+              Fuenzer Lab adalah perangkat lunak open source dengan
+              <a
+                href="https://github.com/Yogs4R/fuenzer-lab/blob/main/LICENSE"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Apache License 2.0</a
+              >. Lisensi tersebut mengatur cara Anda memakai, mengubah, dan membagikan kodenya. Jika
+              ketentuan ini berbeda dengan lisensi, yang berlaku adalah lisensi.
+            </p>
+            <h2>2. Bukan layanan hosting</h2>
+            <p>
+              Pengelola proyek tidak menjalankan Fuenzer Lab untuk Anda. Orang yang memasangnya
+              (<strong>operator</strong>) menjalankannya di komputer atau server sendiri, dengan
+              akun Archil, kunci LLM, dan token bot sendiri. Operator bertanggung jawab atas
+              instalasi tersebut: biayanya, pengaturan aksesnya, dan siapa saja yang diizinkan
+              memakainya.
+            </p>
+            <h2>3. Integritas akademik</h2>
+            <ul>
+              <li>
+                Fuenzer Lab menghasilkan <strong>draf berbantuan AI</strong> untuk ditinjau
+                mahasiswa. Setiap laporan mencantumkan hal ini.
+              </li>
+              <li>
+                Anda bertanggung jawab memeriksa isi, angka, dan referensi sebelum memakainya, serta
+                mengikuti aturan kampus Anda tentang penggunaan AI.
+              </li>
+              <li>
+                Jangan mengumpulkan hasil yang dibuat AI sebagai karya Anda sendiri jika kampus Anda
+                tidak mengizinkannya.
+              </li>
+            </ul>
+            <h2>4. Penggunaan yang diperbolehkan</h2>
+            <ul>
+              <li>
+                Hanya unggah data yang berhak Anda gunakan. Anonimkan data pribadi dalam survei.
+              </li>
+              <li>
+                Ikuti ketentuan layanan yang terhubung dengan Fuenzer Lab: Archil, penyedia LLM
+                Anda, OpenAlex, Crossref, Telegram, Discord, dan Slack.
+              </li>
+              <li>
+                Jangan memakai Fuenzer Lab untuk melanggar hukum, melecehkan orang lain, atau
+                menyerang maupun membebani layanan lain.
+              </li>
+            </ul>
+            <h2>5. Tanpa jaminan</h2>
+            <p>
+              Perangkat lunak dan situs web ini disediakan <strong>"sebagaimana adanya"</strong>,
+              tanpa jaminan apa pun. Keluaran AI bisa salah. Sejauh diizinkan hukum, pengelola tidak
+              bertanggung jawab atas kerugian akibat penggunaannya, sebagaimana diatur dalam bagian
+              7 dan 8 Apache License 2.0.
+            </p>
+            <h2>6. Merek dagang</h2>
+            <p>
+              Archil, penyedia AI, dan platform chat yang disebut di situs ini adalah merek dagang
+              milik pemiliknya. Nama dan logonya hanya ditampilkan untuk menjelaskan kompatibilitas
+              dan tidak berarti dukungan resmi. Fuenzer Lab adalah proyek independen yang dibuat
+              untuk Archil Holiday Hackathon, bukan produk resmi Archil.
+            </p>
+            <h2>7. Perubahan dan kontak</h2>
+            <p>
+              Kami dapat memperbarui ketentuan ini; tanggal di atas menunjukkan versi terbaru.
+              Pertanyaan: <a href="mailto:fuenzerofficial@gmail.com">fuenzerofficial@gmail.com</a>.
+            </p>
+          </article>
+        </div>
+      </main>
+      <footer class="py-gutter-xl bg-light-surface dark:bg-dark-surface">
+        <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-lg">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <img
+                alt="Fuenzer Lab logo"
+                class="w-7 h-7 rounded object-contain bg-light-surface-container-lowest p-0.5 border border-light-outline-variant dark:border-dark-outline-variant"
+                decoding="async"
+                height="64"
+                loading="lazy"
+                src="assets/logo-64.webp"
+                srcset="assets/logo-64.webp 1x, assets/logo-128.webp 2x"
+                width="64"
+              />
+              <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"
+                >Fuenzer Lab</span
+              >
+            </div>
+            <div
+              class="flex flex-wrap items-center gap-gutter-lg font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+            >
+              <a
+                class="hover:text-light-on-surface dark:hover:text-dark-on-surface"
+                href="https://github.com/Yogs4R/fuenzer-lab"
+                rel="noopener noreferrer"
+                target="_blank"
+                >GitHub</a
+              ><a
+                class="hover:text-light-on-surface dark:hover:text-dark-on-surface"
+                data-i18n="footer.docs"
+                href="https://github.com/Yogs4R/fuenzer-lab#readme"
+                rel="noopener noreferrer"
+                target="_blank"
+                >Docs</a
+              ><a
+                class="hover:text-light-on-surface dark:hover:text-dark-on-surface"
+                data-i18n="footer.privacy"
+                href="/privacy"
+                >Privacy policy</a
+              ><a
+                class="hover:text-light-on-surface dark:hover:text-dark-on-surface"
+                data-i18n="footer.tos"
+                href="/tos"
+                >Terms of service</a
+              >
+            </div>
+          </div>
+          <div
+            class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+          >
+            <span>© 2026 Fuenzer Lab</span>
+            <a
+              class="text-light-primary dark:text-dark-primary hover:underline"
+              data-i18n="footer.1"
+              href="https://github.com/Yogs4R/fuenzer-lab/blob/main/LICENSE"
+              rel="noopener noreferrer"
+              target="_blank"
+              >Open source · Apache-2.0</a
+            >
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script defer src="i18n.js"></script>
+    <script defer src="main.js"></script>
+  </body>
+</html>
