@@ -1,6 +1,6 @@
 {
   "name": "fuenzer-lab",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "A multi-agent research team for student groups that lives in your chat (Telegram, Discord, Slack) and your terminal, with a shared memory on an Archil disk.",
   "license": "Apache-2.0",
   "author": "Ridwan Yoga Suryantara (https://github.com/Yogs4R)",
