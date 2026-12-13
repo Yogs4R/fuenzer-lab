@@ -186,13 +186,18 @@
   }
 
   // GitHub star count (cached per tab session; stays hidden if the API fails)
-  var starEl = document.getElementById('star-count');
-  var starSep = document.getElementById('star-sep');
+  var starEls = document.querySelectorAll('[data-star-count]');
+  var starSeps = document.querySelectorAll('[data-star-sep]');
   function showStars(n) {
-    if (!starEl || typeof n !== 'number' || n < 1) return;
-    starEl.textContent = new Intl.NumberFormat('en', { notation: 'compact' }).format(n);
-    starEl.hidden = false;
-    starSep.hidden = false;
+    if (!starEls.length || typeof n !== 'number' || n < 1) return;
+    var text = new Intl.NumberFormat('en', { notation: 'compact' }).format(n);
+    starEls.forEach(function (el) {
+      el.textContent = text;
+      el.hidden = false;
+    });
+    starSeps.forEach(function (el) {
+      el.hidden = false;
+    });
   }
   var cached;
   try {
@@ -202,7 +207,7 @@
   }
   if (cached && Date.now() - cached.at < 10 * 60 * 1000) {
     showStars(cached.n);
-  } else if (starEl && window.fetch) {
+  } else if (starEls.length && window.fetch) {
     fetch('https://api.github.com/repos/Yogs4R/fuenzer-lab', {
       headers: { Accept: 'application/vnd.github+json' },
     })
