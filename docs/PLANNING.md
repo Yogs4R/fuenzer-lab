@@ -89,7 +89,8 @@ Design: one-page mockup from Stitch (`code.html`, Tailwind, light/dark, EN/ID to
 - [x] Serve `install.sh` at `https://lab.fuenzer.web.id/install.sh` (copied from the repo root at deploy time, so it never drifts)
 - [x] `ci.yml` ignores `site/**` so page edits never restart the VPS gateway
 - [ ] Deploy `site/` on Cloudflare Pages (Git integration, root `site`, see docs/DEPLOY.md §3) + custom domain `lab.fuenzer.web.id` (maintainer, dashboard)
-- [ ] Real Telegram screenshot (maintainer sends it; the card shows a placeholder until then)
+- [x] Real Telegram screenshot
+- [x] Privacy policy (`/privacy`) and terms of service (`/tos`) pages, EN/ID; provider logos in the BYOM section
 - [x] Link the page from the README
 - [ ] GitHub repo "website" field (maintainer); demo video: set `data-youtube-id` on `#demo-video` in `site/src/index.html` once the YouTube link exists
 
