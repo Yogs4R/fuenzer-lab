@@ -13,6 +13,16 @@ Built for the **Archil Holiday Hackathon** (#ArchilHolidayHack). Part of the [Fu
 
 ---
 
+## Try it on Telegram
+
+No install needed: open [@fuenzer_lab_bot](https://t.me/fuenzer_lab_bot) and send
+
+```
+/lab join FZ-X4DR
+```
+
+This links your chat to a shared demo Lab that already holds sample data and a report. Try `/lab status`, `/refs`, `/report`, or ask something with `/ask …`. Everyone shares this Lab and its daily run limit, so please don't upload private data. The code is valid until Dec 20, 2026.
+
 ## Why
 
 Student group work is scattered across chat apps. Finding credible references takes hours, and AI chatbots often make up citations. Analyzing survey data needs Python or SPSS skills that not every member has. Generic AI assistants work for one person and do not remember what the group has done.
