@@ -52,4 +52,18 @@ writeFileSync(
 );
 writeFileSync(join(dist, '_redirects'), '/install /install.sh 302\n');
 
+const site = 'https://lab.fuenzer.web.id';
+writeFileSync(
+  join(dist, 'robots.txt'),
+  `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`,
+);
+writeFileSync(
+  join(dist, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${['/', '/privacy', '/tos'].map((p) => `  <url><loc>${site}${p}</loc></url>`).join('\n')}
+</urlset>
+`,
+);
+
 console.log('Built site/dist');
