@@ -73,6 +73,13 @@ export async function loadConfig(): Promise<Config> {
   if (env('FZ_LLM_SMART_MODEL')) smart.model = env('FZ_LLM_SMART_MODEL');
   llm.fast = fast;
   llm.smart = smart;
+  if (env('FZ_LLM_FALLBACK_PROVIDER') || env('FZ_LLM_FALLBACK_MODEL')) {
+    const fb: Record<string, unknown> = { ...((llm.fallback as object | null | undefined) ?? {}) };
+    if (env('FZ_LLM_FALLBACK_PROVIDER')) fb.provider = env('FZ_LLM_FALLBACK_PROVIDER');
+    if (env('FZ_LLM_FALLBACK_MODEL')) fb.model = env('FZ_LLM_FALLBACK_MODEL');
+    if (env('FZ_LLM_FALLBACK_BASE_URL')) fb.baseUrl = env('FZ_LLM_FALLBACK_BASE_URL');
+    llm.fallback = fb;
+  }
   if (env('ARCHIL_REGION')) archil.region = env('ARCHIL_REGION');
   if (env('CROSSREF_MAILTO')) research.mailto = env('CROSSREF_MAILTO');
   if (env('FZ_REPORT_LANGUAGE')) report.language = env('FZ_REPORT_LANGUAGE');
@@ -112,6 +119,9 @@ const CONFIG_ENV = [
   'FZ_LLM_SMART_MODEL',
   'FZ_LLM_BASE_URL',
   'FZ_LLM_SMART_BASE_URL',
+  'FZ_LLM_FALLBACK_PROVIDER',
+  'FZ_LLM_FALLBACK_MODEL',
+  'FZ_LLM_FALLBACK_BASE_URL',
   'ARCHIL_REGION',
   'CROSSREF_MAILTO',
   'FZ_REPORT_LANGUAGE',

@@ -21,6 +21,7 @@ describe('friendly errors', () => {
       'llmModel',
     );
     assert.equal(classifyError(api(503)), 'llmDown');
+    assert.equal(classifyError(api(400, 'fuenzer/x is not a valid model ID')), 'llmModel');
     const retry = Object.assign(new Error('Failed after 3 attempts'), {
       name: 'AI_RetryError',
       lastError: api(429),

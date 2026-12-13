@@ -30,12 +30,17 @@ export const ModelSlotSchema = z.object({
   baseUrl: z.url().nullable().default(null),
 });
 export type ModelSlot = z.infer<typeof ModelSlotSchema>;
-export type ModelRole = 'fast' | 'smart';
+export type ModelRole = 'fast' | 'smart' | 'fallback';
 
 export const ConfigSchema = z.object({
   /** Each role has its own provider, so they can come from different providers. */
   llm: z
-    .object({ fast: ModelSlotSchema.prefault({}), smart: ModelSlotSchema.prefault({}) })
+    .object({
+      fast: ModelSlotSchema.prefault({}),
+      smart: ModelSlotSchema.prefault({}),
+      /** Backup model for both roles when a provider fails (key, credit, rate limit, outage). */
+      fallback: ModelSlotSchema.nullable().default(null),
+    })
     .prefault({}),
   archil: z.object({ region: z.enum(ARCHIL_REGIONS).default('aws-us-east-1') }).prefault({}),
   research: z
@@ -89,6 +94,8 @@ export interface Secrets {
   llmApiKey?: string;
   /** Key for the smart model's provider; falls back to llmApiKey when both use the same provider. */
   llmSmartApiKey?: string;
+  /** Key for the fallback model's provider; reuses the fast or smart key on the same provider. */
+  llmFallbackApiKey?: string;
   openalexApiKey?: string;
   telegramBotToken?: string;
   discordToken?: string;
@@ -101,6 +108,7 @@ export const SECRET_ENV: Record<keyof Secrets, string> = {
   archilApiKey: 'ARCHIL_API_KEY',
   llmApiKey: 'FZ_LLM_API_KEY',
   llmSmartApiKey: 'FZ_LLM_SMART_API_KEY',
+  llmFallbackApiKey: 'FZ_LLM_FALLBACK_API_KEY',
   openalexApiKey: 'OPENALEX_API_KEY',
   telegramBotToken: 'TELEGRAM_BOT_TOKEN',
   discordToken: 'DISCORD_TOKEN',

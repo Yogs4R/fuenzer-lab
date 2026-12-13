@@ -118,7 +118,7 @@ Uploaded files (CSV, XLSX, PDF, DOCX, TXT, ≤ 20 MB) are saved to the Lab disk 
 
 OpenRouter · Google AI Studio (Gemini) · Anthropic (Claude) · OpenAI · Fireworks AI · AI/ML API · Groq · DeepSeek · Mistral · Together AI · xAI (Grok) · Ollama (local) · any OpenAI-compatible endpoint.
 
-The fast model (planning, literature search) and the smart model (data analysis, writing) can use different providers. The models you choose must support tool calling; `onboard` and `doctor` check it.
+The fast model (planning, literature search) and the smart model (data analysis, writing) can use different providers, and an optional backup model takes over when a provider fails (rejected key, no credit, rate limit, retired model, outage). The models you choose must support tool calling; `onboard` and `doctor` check it.
 
 ## Cost
 

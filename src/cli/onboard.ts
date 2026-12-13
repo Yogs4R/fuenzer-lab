@@ -68,7 +68,7 @@ async function askModel(
   currentKey: string | undefined,
   opts: { fixedProvider?: boolean; skipCheckIf?: (slot: ModelSlot) => boolean } = {},
 ): Promise<{ slot: ModelSlot; key: string | undefined }> {
-  const label = role === 'fast' ? 'Fast' : 'Smart';
+  const label = { fast: 'Fast', smart: 'Smart', fallback: 'Backup' }[role];
   let slot: ModelSlot = { ...current };
   let key = currentKey;
   for (;;) {
@@ -177,6 +177,34 @@ export async function runOnboard(): Promise<void> {
   config.llm.smart = smartKey.slot;
   // A separate smart key is stored only when it differs from the fast one.
   s.llmSmartApiKey = smartKey.key && smartKey.key !== s.llmApiKey ? smartKey.key : undefined;
+
+  // Optional backup model, used for both roles when a provider fails.
+  const wantBackup = bail(
+    await p.confirm({
+      message:
+        'Add a backup model from another provider? (used when a provider fails: key, credit, rate limit, outage)',
+      initialValue: config.llm.fallback !== null,
+    }),
+  );
+  if (wantBackup) {
+    const current = config.llm.fallback ?? {
+      provider: 'fireworks' as const,
+      model: PROVIDER_INFO.fireworks.suggested[1],
+      baseUrl: null,
+    };
+    const sameAs = (prov: string) =>
+      prov === config.llm.fast.provider
+        ? s.llmApiKey
+        : prov === config.llm.smart.provider
+          ? (s.llmSmartApiKey ?? s.llmApiKey)
+          : undefined;
+    const fb = await askModel('fallback', current, s.llmFallbackApiKey ?? sameAs(current.provider));
+    config.llm.fallback = fb.slot;
+    s.llmFallbackApiKey = fb.key && fb.key !== sameAs(fb.slot.provider) ? fb.key : undefined;
+  } else {
+    config.llm.fallback = null;
+    s.llmFallbackApiKey = undefined;
+  }
 
   // Research
   const mailto = bail(

@@ -65,6 +65,8 @@ export async function runDoctor(opts: { quick?: boolean } = {}): Promise<boolean
   ]);
   add('LLM (fast)', fast);
   if (smart !== 'skip') add('LLM (smart)', smart);
+  const fb = config.llm.fallback;
+  if (fb) add('LLM (backup)', await c.checkLlm(fb, llmKey(config, s, 'fallback'), 'fallback'));
   add('OpenAlex', openalex);
   add('Crossref', crossref);
 

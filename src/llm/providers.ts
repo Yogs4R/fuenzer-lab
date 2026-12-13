@@ -66,13 +66,22 @@ export const PROVIDER_INFO: Record<ProviderId, ProviderInfo> = {
 export const KEY_ENV: Record<ModelRole, string> = {
   fast: 'FZ_LLM_API_KEY',
   smart: 'FZ_LLM_SMART_API_KEY',
+  fallback: 'FZ_LLM_FALLBACK_API_KEY',
 };
 
 /** The API key for a role. The smart role reuses the fast key when both use one provider. */
 export function llmKey(config: Config, secrets: Secrets, role: ModelRole): string | undefined {
   if (role === 'fast') return secrets.llmApiKey;
-  const sameProvider = config.llm.smart.provider === config.llm.fast.provider;
-  return secrets.llmSmartApiKey ?? (sameProvider ? secrets.llmApiKey : undefined);
+  if (role === 'smart') {
+    const sameProvider = config.llm.smart.provider === config.llm.fast.provider;
+    return secrets.llmSmartApiKey ?? (sameProvider ? secrets.llmApiKey : undefined);
+  }
+  const fb = config.llm.fallback;
+  if (!fb) return undefined;
+  if (secrets.llmFallbackApiKey) return secrets.llmFallbackApiKey;
+  if (fb.provider === config.llm.fast.provider) return secrets.llmApiKey;
+  if (fb.provider === config.llm.smart.provider) return llmKey(config, secrets, 'smart');
+  return undefined;
 }
 
 /**

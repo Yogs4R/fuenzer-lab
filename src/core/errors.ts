@@ -103,6 +103,10 @@ function chain(err: unknown): ErrLike[] {
   return out;
 }
 
+/** Provider wording for an unknown or retired model id (OpenRouter answers 400, Fireworks 404). */
+const MODEL_MISSING =
+  /not a valid model|invalid model|unknown model|model.*(not found|does not exist|not deployed|inaccessible|deprecated|retired)/i;
+
 /** Map any error to a kind. Order matters: the most specific signals come first. */
 export function classifyError(err: unknown): ErrorKind {
   const all = chain(err);
@@ -124,12 +128,11 @@ export function classifyError(err: unknown): ErrorKind {
     if (s === 401 || s === 403) return 'llmAuth';
     if (s === 402) return 'llmCredit';
     if (s === 429) return has(/quota|credit|balance|insufficient/i) ? 'llmCredit' : 'llmRateLimit';
-    if (s === 404 || has(/model.*(not found|does not exist|not deployed|inaccessible)/i))
-      return 'llmModel';
+    if (s === 404 || has(MODEL_MISSING)) return 'llmModel';
     if (s === 400 && has(/context|too long|maximum.*tokens/i)) return 'llmTooLong';
     if (s >= 500) return 'llmDown';
   }
-  if (has(/NoSuchModelError|model.*(not found|does not exist|not deployed)/i)) return 'llmModel';
+  if (has(/NoSuchModelError/) || has(MODEL_MISSING)) return 'llmModel';
   if (has(/LoadAPIKeyError|FZ_LLM(_SMART)?_API_KEY is not set|API key.*invalid|invalid.*api key/i))
     return 'llmAuth';
   if (has(/RetryError|maxRetriesExceeded/i)) return 'llmDown';
