@@ -16,13 +16,26 @@ export const paths = {
 };
 
 let envLoaded = false;
+/** Variables that came from the .env file (not from the real environment). */
+const fromFile = new Set<string>();
 
 /** Load ~/.fuenzer-lab/.env once. Variables already set in the environment win. */
 export function loadEnvFile(): void {
   if (envLoaded) return;
   envLoaded = true;
   const file = paths.env();
-  if (existsSync(file)) process.loadEnvFile(file);
+  if (!existsSync(file)) return;
+  const before = new Set(Object.keys(process.env));
+  process.loadEnvFile(file);
+  for (const k of Object.keys(process.env)) if (!before.has(k)) fromFile.add(k);
+}
+
+/** Forget values read from the old .env and read the file again (after onboard saves it). */
+function reloadEnvFile(): void {
+  for (const k of fromFile) delete process.env[k];
+  fromFile.clear();
+  envLoaded = false;
+  loadEnvFile();
 }
 
 function env(name: string): string | undefined {
@@ -129,4 +142,6 @@ export async function saveSecrets(secrets: Secrets): Promise<void> {
   lines.push(...kept);
   await writeFile(paths.env(), lines.join('\n') + '\n', { mode: 0o600 });
   await chmod(paths.env(), 0o600);
+  // Commands run later in this process (doctor after onboard) must see the new values.
+  reloadEnvFile();
 }

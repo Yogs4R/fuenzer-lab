@@ -66,4 +66,14 @@ describe('config', () => {
     assert.doesNotMatch(text, /FZ_LLM_PROVIDER|old/);
     assert.equal(statSync(join(home, '.env')).mode & 0o777, 0o600);
   });
+
+  it('makes newly saved secrets visible in the same process (doctor after onboard)', async () => {
+    const { loadSecrets } = await import('../src/config/store.js');
+    writeFileSync(join(home, '.env'), 'FZ_LLM_API_KEY=old-key\nFZ_LLM_PROVIDER=openrouter\n');
+    await saveSecrets({ llmApiKey: 'old-key' }); // loads the file once
+    writeFileSync(join(home, '.env'), 'FZ_LLM_API_KEY=old-key\nFZ_LLM_PROVIDER=openrouter\n');
+    await saveSecrets({ llmApiKey: 'fireworks-key' });
+    assert.equal(loadSecrets().llmApiKey, 'fireworks-key');
+    assert.equal(process.env.FZ_LLM_PROVIDER, undefined);
+  });
 });
