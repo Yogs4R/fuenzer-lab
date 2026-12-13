@@ -14,6 +14,8 @@ node dist/cli.js service install    # systemd (or --pm2); starts now and on boot
 node dist/cli.js status
 ```
 
+Without the git checkout, `curl -fsSL https://raw.githubusercontent.com/Yogs4R/fuenzer-lab/main/install.sh | bash` installs the npm package and starts the same wizard (its service step replaces `service install`); `update` then upgrades from npm. Automatic deploys (section 2) need the git checkout.
+
 If the gateway already runs in the foreground (for example in tmux), stop it first: `tmux kill-session -t fz`. The service refuses to share the bot tokens with a second gateway.
 
 Day-to-day commands: `status`, `logs -f`, `restart`, `stop`, `update` (git pull, `npm ci`, build, restart).

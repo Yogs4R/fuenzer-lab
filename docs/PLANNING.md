@@ -76,7 +76,7 @@ Rule: **if a block runs > 2 h late, apply the cut list (§4) immediately.**
 - [x] Graceful shutdown (SIGINT/SIGTERM) in the gateway (P0)
 - [x] **P1, start only after Slack works:** service step in the wizard + `src/service/` (pm2 CLI, systemd unit), wrapper commands `status/logs/restart/stop/update` (ARCHITECTURE §13.3–13.5). pm2 lifecycle tested in a container Dec 13; systemd tested on the VPS Dec 13.
 - [x] CI/CD (`.github/workflows/ci.yml`): typecheck, lint, format, tests, build and `npm pack --dry-run` on every push/PR; on `main` a deploy job SSHes to the VPS and runs `fuenzer-lab update` (skipped until the `VPS_*` secrets are set; guide in [DEPLOY.md](./DEPLOY.md)).
-- [ ] **P1:** `install.sh` (Node check/install via fnm, user npm prefix, `npm i -g`, launch wizard), ≈ 1 h; test on a fresh VPS user
+- [x] **P1:** `install.sh` (Node check/install via fnm, user npm prefix, `npm i -g`, launch wizard). Tested Dec 13 in a clean HOME without Node (fnm → Node 22.24 → package from a local tarball → `doctor`), plus `--uninstall` and the root guard; the npm path is tested after the v0.1.0 release.
 - [x] Deploy the gateway to the VPS with the new flow (or manually if P1 was cut); confirm the bots survive a restart and a VPS reboot. Done Dec 13: systemd service, access control (admin + invite), GitHub Actions SSH deploy, reboot test all passed; test Lab 992ed4 deleted.
 - [ ] Record the demo video (script in §6) by **21:00**, using the VPS-hosted gateway; edit + upload as unlisted by **23:59**
 
