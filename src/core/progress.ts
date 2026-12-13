@@ -1,6 +1,7 @@
 import { EventEmitter } from 'node:events';
 
-export type AgentName = 'system' | 'orchestrator' | 'researcher' | 'analyst' | 'writer';
+export type AgentName =
+  'system' | 'orchestrator' | 'researcher' | 'analyst' | 'writer' | 'reviewer';
 
 export interface ProgressEvent {
   agent: AgentName;
@@ -14,6 +15,7 @@ export const AGENT_ICON: Record<AgentName, string> = {
   researcher: '🔎',
   analyst: '📊',
   writer: '📝',
+  reviewer: '🧐',
 };
 
 export const AGENT_LABEL: Record<AgentName, string> = {
@@ -22,6 +24,7 @@ export const AGENT_LABEL: Record<AgentName, string> = {
   researcher: 'Researcher',
   analyst: 'Analyst',
   writer: 'Writer',
+  reviewer: 'Reviewer',
 };
 
 export interface TraceEntry {

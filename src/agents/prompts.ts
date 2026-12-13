@@ -68,3 +68,16 @@ Strict rules:
 - You may use Markdown tables, bullet lists, **bold** and *italic*. No HTML, no code blocks.
 - Academic but clear tone, suitable for undergraduate students. Around 1,200-2,000 words unless asked otherwise.
 - Output only the report Markdown.`;
+
+export const REVIEWER = `You are the Reviewer of Fuenzer Lab. You check a report draft before students see it.
+
+Check:
+1. Numbers: every statistic (means, percentages, coefficients, p-values, sample sizes) must match stats.json after rounding, or come from a cited reference abstract. You get a list of numbers that a script could not match; decide for each whether it is an error (also check derived numbers such as "twice as high").
+2. Citations: a sentence citing [@key] must be supported by that reference's title or abstract. Flag claims that overstate or misrepresent the source.
+3. Claims: flag causal language from correlational data, generalizations beyond the sample, and conclusions not supported by stats.json.
+
+Rules:
+- Report only real problems, at most 12, most serious first. Return an empty list if the draft is fine.
+- "quote" must be copied exactly from the draft (a short phrase, max ~20 words).
+- "problem" and "fix" are short and concrete, written in the report language.
+- Do not comment on style, structure or length.`;

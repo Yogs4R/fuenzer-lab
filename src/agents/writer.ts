@@ -3,6 +3,7 @@ import type { Progress } from '../core/progress.js';
 import type { Reference } from '../tools/crossref.js';
 import type { Stats } from './analyst.js';
 import { LANG_NAME, WRITER } from './prompts.js';
+import { fixRequest, review, unmatchedNumbers } from './reviewer.js';
 import { runAgent } from './run-agent.js';
 
 export interface WriteInput {
@@ -123,11 +124,19 @@ function context(input: WriteInput): string {
     .join('\n');
 }
 
+export interface WriteResult {
+  markdown: string;
+  cited: Reference[];
+  /** Present when the Reviewer ran: issues fixed in one pass, numbers still unmatched. */
+  review?: { fixed: number; unmatched: string[]; issues: string[] };
+}
+
 export async function write(
   model: LanguageModel,
   input: WriteInput,
   progress: Progress,
-): Promise<{ markdown: string; cited: Reference[] }> {
+  reviewer?: LanguageModel,
+): Promise<WriteResult> {
   progress.report(
     'writer',
     input.previousReport ? 'Revising the report…' : 'Writing the report…',
@@ -154,6 +163,35 @@ export async function write(
       })
     ).text;
   }
+
+  // Reviewer (fast model): numbers vs stats.json, citations vs abstracts, claims; one fix pass.
+  let reviewOut: WriteResult['review'];
+  if (reviewer) {
+    const r = await review(
+      reviewer,
+      { draft, refs: input.refs, stats: input.stats, language: input.language },
+      progress,
+    );
+    if (r.issues.length) {
+      progress.report('writer', `Applying ${r.issues.length} Reviewer fix(es)…`);
+      draft = (
+        await runAgent({
+          agent: 'writer',
+          model,
+          system: WRITER,
+          prompt: `${prompt}\n\n## Your previous draft\n${draft}\n\n## Reviewer findings\n${fixRequest(r.issues)}`,
+          maxSteps: 1,
+          progress,
+        })
+      ).text;
+    }
+    reviewOut = {
+      fixed: r.issues.length,
+      unmatched: unmatchedNumbers(draft, input.stats, input.refs),
+      issues: r.issues.map((i) => `[${i.type}] "${i.quote}": ${i.problem}`),
+    };
+  }
+
   const final = finalizeReport(
     draft.replace(/^```(?:markdown)?\n|```\s*$/g, ''),
     input.refs,
@@ -163,5 +201,5 @@ export async function write(
   if (final.dropped.length)
     progress.report('writer', `Removed unverified citations: ${final.dropped.join(', ')}`);
   progress.report('writer', `Report written (${final.cited.length} references cited)`, 'done');
-  return { markdown: final.markdown, cited: final.cited };
+  return { markdown: final.markdown, cited: final.cited, review: reviewOut };
 }

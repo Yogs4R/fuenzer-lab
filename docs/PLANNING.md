@@ -23,7 +23,7 @@ Rule: **if a block runs > 2 h late, apply the cut list (§4) immediately.**
 ### D0 — Fri night: spike and skeleton (≈ 4 h)
 - [x] Create an Archil API key; region: `aws-us-east-1`.
 - [x] Join via the hackathon link (adds the $100 credits) and check whether the account moves to Developer limits (ARCHITECTURE §12, Q4). Credits confirmed Dec 12; plan limits still to verify.
-- [ ] Get a free OpenAlex API key; pick a Crossref `mailto`.
+- [x] Get a free OpenAlex API key; pick a Crossref `mailto`.
 - [x] Check npm name availability: `npm view fuenzer-lab` (fallback `@fuenzer/lab`). Free as of Dec 12.
 - [x] **Spike script** (`scripts/spike.ts`), answering ARCHITECTURE §12 (16/16 steps passed on Dec 12; results in ARCHITECTURE §8.1 and §12):
   - [x] `createDisk` → `exec("python3 -c 'import pandas, matplotlib, docx'", { baseImage: "python:3.13" })` (use an AWS region; exec is not available on GCP)
@@ -68,7 +68,7 @@ Rule: **if a block runs > 2 h late, apply the cut list (§4) immediately.**
 - [x] **Access control (P0 before sharing the bot):** invite codes for `/lab new`, admins via `/whoami`, `maxLabs`, runs per Lab per day, the bot leaves Telegram groups that do not create/join a Lab within 10 min, Discord server allowlist + Public Bot warning, `fuenzer-lab access` CLI. Done Dec 13.
 - [x] LLM fallback: when a provider fails (5xx, rate limit, retired model) retry the step on a configured backup provider/model; wizard + `doctor` support. Verified live Dec 13 (unknown model on OpenRouter → DeepSeek backup).
 - [ ] **Optional (P2), only after Slack and the LLM fallback work:** `/lab model <preset>` so chat users can pick a model per Lab from an operator-approved list in `config.json` (e.g. `hemat`, `kuat`; each checked by `doctor`). The choice is stored in `lab.json` on the Lab disk, so it applies on every platform; `/lab status` shows it. Users never see or enter keys. ≈ 1–2 h
-- [ ] Reviewer agent (P1), only if Slack is done by 13:00
+- [x] Reviewer agent (P1): number check against `stats.json` + one fast-model pass over citations and claims + one Writer fix pass; verified live Dec 13 (caught a wrong r, a causal claim and an overstated citation).
 - [x] `cli/labs.ts`: `list`, `pull`, `delete` (pull/delete never exec; a disk already gone is not an error). Test Labs f4a865 and 286dc2 deleted Dec 13.
 - [x] Error UX: friendly messages for missing keys, rate limits, exec failures (`core/errors.ts`; chat gets a short message, the gateway log gets the full error under a ref id)
 - [x] README (see §5), architecture diagram (`docs/img/architecture.svg` + PNG), `.env.example`, LICENSE (Apache-2.0)

@@ -27,7 +27,7 @@ Fuenzer Lab gives each group a **Lab**: a team of AI agents with a shared, durab
 | **Researcher** | Searches [OpenAlex](https://openalex.org) (Indonesian + English queries) and **verifies every DOI with [Crossref](https://www.crossref.org)** |
 | **Analyst** | Writes Python for your CSV/XLSX and runs it **inside Archil** to produce statistics and charts |
 | **Writer** | Writes `report.md` and renders `report.docx` inside Archil. It may cite only verified references |
-| **Reviewer** *(planned)* | Checks citations and numbers against `refs.json` and `stats.json` |
+| **Reviewer** | Checks every number against `stats.json`, every citation against its abstract, and flags causal or overgeneralized claims; the Writer fixes them in one pass |
 
 Every report ends with: *"AI-assisted draft. Review before submission."*
 
@@ -162,7 +162,8 @@ You bring your own keys. The main cost is LLM inference.
 - [x] Telegram, Discord and Slack adapters, `gateway`, join codes for cross-platform Labs (tested live on a VPS)
 - [x] Access control (invite codes, admins, daily limits), friendly errors, backup LLM
 - [x] Background service (systemd/pm2), `update`, CI and SSH deploy
-- [ ] Reviewer agent, `install.sh`, npm release
+- [x] Reviewer agent
+- [ ] `install.sh`, npm release
 - [ ] Demo video
 
 Later: full-text reading plugin, WhatsApp, web dashboard, SINTA/Garuda sources.

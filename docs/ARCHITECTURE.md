@@ -91,7 +91,7 @@ fuenzer-lab/
 │  │  ├─ researcher.ts
 │  │  ├─ analyst.ts
 │  │  ├─ writer.ts
-│  │  ├─ reviewer.ts       # P1
+│  │  ├─ reviewer.ts       # number check + claim/citation review
 │  │  ├─ run-agent.ts      # generateText loop + step cap + trace
 │  │  └─ prompts.ts        # system prompts (TS strings, so they ship in the bundle)
 │  ├─ tools/
@@ -196,7 +196,7 @@ user msg ─► Orchestrator
                                                              ▼
                                    Writer ──► reports/vN/report.md ─► disk.exec render_docx.py
                                                              ▼
-                                   Reviewer (P1) ──► one fix pass
+                                   Reviewer ──► one Writer fix pass ──► review.json
               ▼
           Orchestrator updates memory/*.md, posts summary + files
 ```
@@ -207,7 +207,7 @@ user msg ─► Orchestrator
 | Researcher | fast | `openalex_search`, `crossref_verify` | 20 |
 | Analyst | smart | `run_python` (the gateway runs `profile_data.py` first and passes the profile) | 14 (≤ 8 execs) |
 | Writer | smart | none: one generation; the gateway renders DOCX | 1 (+1 retry) |
-| Reviewer (P1) | fast | none | 1 |
+| Reviewer | fast | none: a script first lists numbers not found in `stats.json` or a reference abstract; the model returns zod-validated issues (number, citation, claim) that must quote the draft | 1 (+1 Writer fix pass) |
 
 The gateway, not the LLM, writes `refs.json`, `references.bib`, `notes.md`, `report.md`, and memory files. This keeps file writes deterministic and avoids extra disk tool calls. `createDiskTools` stays available for later agents that need to browse files.
 
@@ -222,7 +222,7 @@ Each agent is an AI SDK `generateText` loop with its own system prompt (`agents/
 ### 6.2 Anti-hallucination rules
 - The Writer receives `refs.json` and may cite **only** those keys, written as `[@key]`. A post-check finds unknown keys and asks the Writer for one rewrite; keys still unknown are removed. The gateway then converts `[@key]` to APA in-text citations and generates the reference list from the cited entries, so the LLM never writes a reference itself.
 - Chart images in the report must be files that exist in `analysis/charts/`; others are removed.
-- Numbers in the report must come from `stats.json`; the Reviewer flags mismatches.
+- Numbers in the report must come from `stats.json`; the Reviewer flags mismatches (rounding, decimal commas and percentages are matched by `agents/reviewer.ts`; thresholds like `p < 0.05` are skipped). After the fix pass, numbers still unmatched are listed in the chat reply and saved to `reports/vN/review.json`. Turn it off with `report.review: false`.
 - The report footer states it is an AI-assisted draft.
 
 ## 7. Configuration and onboarding

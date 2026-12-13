@@ -3,7 +3,8 @@ import type { LanguageModel } from 'ai';
 import { analyze, type AnalysisOutput, type Stats } from '../agents/analyst.js';
 import { plan, type Plan } from '../agents/orchestrator.js';
 import { research, type ResearchOutput } from '../agents/researcher.js';
-import { write } from '../agents/writer.js';
+import { reviewLine } from '../agents/reviewer.js';
+import { write, type WriteResult } from '../agents/writer.js';
 import type { Config } from '../config/schema.js';
 import { toBibtex, type Reference } from '../tools/crossref.js';
 import type { Lab } from './labs.js';
@@ -113,6 +114,7 @@ export async function runPipeline(
   let analysis: AnalysisOutput | null = null;
   const files: string[] = [];
   let reportVersion: number | null = null;
+  let reviewed: WriteResult['review'];
 
   try {
     if (p.intent === 'ask-memory') {
@@ -190,10 +192,13 @@ export async function runPipeline(
             previousReport: previous,
           },
           progress,
+          config.report.review ? models.fast : undefined,
         );
+        reviewed = report.review;
         reportVersion = version + 1;
         const dir = `reports/v${reportVersion}`;
         await lab.disk.putFile(`${dir}/report.md`, report.markdown);
+        if (report.review) await lab.disk.putJson(`${dir}/review.json`, report.review);
         progress.report('writer', 'Rendering DOCX in Archil…');
         const render = await lab.disk.exec(
           `python3 .fuenzer/render_docx.py ${dir}/report.md ${dir}/report.docx`,
@@ -217,6 +222,7 @@ export async function runPipeline(
 
       summary = buildSummary(p, refs.length, analysis, reportVersion, researchSummary, {
         missingData: dataFiles.length === 0 && wantsAnalysis(req.text, p),
+        review: reviewed,
       });
     }
 
@@ -262,7 +268,7 @@ export function buildSummary(
   analysis: AnalysisOutput | null,
   version: number | null,
   researchSummary: string,
-  opts: { missingData?: boolean } = {},
+  opts: { missingData?: boolean; review?: { fixed: number; unmatched: string[] } } = {},
 ): string {
   const id = p.language === 'id';
   const lines: string[] = [];
@@ -283,6 +289,7 @@ export function buildSummary(
         : `📊 ${analysis.charts.length} charts from the data analysis`,
     );
   }
+  if (version && opts.review) lines.push(reviewLine(opts.review, p.language));
   if (!version && p.needAnalysis && analysis?.summary) lines.push('', analysis.summary);
   if (!version && p.intent === 'research' && researchSummary) lines.push('', researchSummary);
   if (opts.missingData) {

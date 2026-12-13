@@ -63,6 +63,8 @@ export const ConfigSchema = z.object({
       language: z.enum(['id', 'en']).default('id'),
       citationStyle: z.literal('apa7').default('apa7'),
       formats: z.array(z.enum(['md', 'docx'])).default(['md', 'docx']),
+      /** Reviewer agent: checks numbers and citations, then one Writer fix pass. */
+      review: z.boolean().default(true),
     })
     .prefault({}),
   /** Who may create Labs (Archil disks on the operator's account) and how much they may run. */
