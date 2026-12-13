@@ -66,6 +66,7 @@ Rule: **if a block runs > 2 h late, apply the cut list (§4) immediately.**
 ### D3 — Mon: Slack, polish, docs, video (≈ 15 h)
 - [x] `channels/slack.ts` (Bolt Socket Mode, slash commands, `files.uploadV2`), written in D2; live test on the VPS
 - [ ] LLM fallback: when a provider fails (5xx, rate limit, retired model) retry the step on a configured backup provider/model; wizard + `doctor` support; ≈ 1–2 h
+- [ ] **Optional (P2), only after Slack and the LLM fallback work:** `/lab model <preset>` so chat users can pick a model per Lab from an operator-approved list in `config.json` (e.g. `hemat`, `kuat`; each checked by `doctor`). The choice is stored in `lab.json` on the Lab disk, so it applies on every platform; `/lab status` shows it. Users never see or enter keys. ≈ 1–2 h
 - [ ] Reviewer agent (P1), only if Slack is done by 13:00
 - [ ] `cli/labs.ts`: `list`, `pull`, `delete`
 - [ ] Error UX: friendly messages for missing keys, rate limits, exec failures
