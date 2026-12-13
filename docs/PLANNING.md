@@ -72,7 +72,7 @@ Rule: **if a block runs > 2 h late, apply the cut list (§4) immediately.**
 - [x] `cli/labs.ts`: `list`, `pull`, `delete` (pull/delete never exec; a disk already gone is not an error). Test Labs f4a865 and 286dc2 deleted Dec 13.
 - [x] Error UX: friendly messages for missing keys, rate limits, exec failures (`core/errors.ts`; chat gets a short message, the gateway log gets the full error under a ref id)
 - [x] README (see §5), architecture diagram (`docs/img/architecture.svg` + PNG), `.env.example`, LICENSE (Apache-2.0)
-- [ ] `npm publish --dry-run`; test `npx` from a clean folder/user. Dry run passes Dec 13 (31 files, 161 kB; the name `fuenzer-lab` is free); `npx` test waits for the real publish (D4).
+- [x] `npm publish --dry-run`; test `npx` from a clean folder/user. Dry run passes Dec 13 (31 files, 161 kB; the name `fuenzer-lab` is free); v0.1.0 published Dec 13 via Auto Release; `npx fuenzer-lab` and `curl … install.sh | bash` tested from npm in a clean HOME.
 - [x] Graceful shutdown (SIGINT/SIGTERM) in the gateway (P0)
 - [x] **P1, start only after Slack works:** service step in the wizard + `src/service/` (pm2 CLI, systemd unit), wrapper commands `status/logs/restart/stop/update` (ARCHITECTURE §13.3–13.5). pm2 lifecycle tested in a container Dec 13; systemd tested on the VPS Dec 13.
 - [x] CI/CD (`.github/workflows/ci.yml`): typecheck, lint, format, tests, build and `npm pack --dry-run` on every push/PR; on `main` a deploy job SSHes to the VPS and runs `fuenzer-lab update` (skipped until the `VPS_*` secrets are set; guide in [DEPLOY.md](./DEPLOY.md)).
@@ -81,7 +81,7 @@ Rule: **if a block runs > 2 h late, apply the cut list (§4) immediately.**
 - [ ] Record the demo video (script in §6) by **21:00**, using the VPS-hosted gateway; edit + upload as unlisted by **23:59**
 
 ### D4 — Tue morning: ship (by 12:00)
-- [ ] Tag `v0.1.0` (`npm version 0.1.0`, push with tags): `auto-release.yml` runs CI, publishes to npm (needs the `NPM_TOKEN` secret) and writes the GitHub release notes from Conventional Commits ([RELEASING.md](./RELEASING.md))
+- [x] Tag `v0.1.0` (`npm version 0.1.0`, push with tags): `auto-release.yml` runs CI, publishes to npm (needs the `NPM_TOKEN` secret) and writes the GitHub release notes from Conventional Commits ([RELEASING.md](./RELEASING.md))
 - [ ] YouTube link in the README
 - [ ] X post (template in §7), tagging @archildata + #ArchilHolidayHack, with repo + video links
 - [ ] Verify all 4 eligibility items in an incognito window
