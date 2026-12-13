@@ -98,6 +98,19 @@
     }
   }
 
+  // Demo Lab join line: set data-join-code on #demo-join (e.g. FZ-AB12) to show it
+  var join = document.getElementById('demo-join');
+  var joinCode = join && join.getAttribute('data-join-code');
+  if (joinCode && /^FZ-[A-Z0-9]{4}$/.test(joinCode)) {
+    var joinCmd = '/lab join ' + joinCode;
+    document.getElementById('demo-join-cmd').textContent = joinCmd;
+    var joinBtn = document.getElementById('demo-join-copy');
+    joinBtn.addEventListener('click', function () {
+      copy(joinCmd, joinBtn.querySelector('.material-symbols-outlined'));
+    });
+    join.hidden = false;
+  }
+
   // Install tabs
   var tabs = document.querySelectorAll('.install-tab');
   var panels = document.querySelectorAll('.install-panel');
@@ -216,13 +229,16 @@
     box.setAttribute('aria-live', 'polite');
     box.setAttribute('aria-label', t('consent.title'));
     box.className =
-      'fixed z-40 bottom-4 left-4 right-4 sm:left-auto sm:max-w-sm p-gutter-md rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shadow-lg flex flex-col gap-gutter-sm';
+      'fixed z-40 inset-x-0 bottom-0 border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-high/95 backdrop-blur text-light-on-surface dark:text-dark-on-surface shadow-[0_-4px_16px_rgba(0,0,0,0.08)]';
+    var inner = document.createElement('div');
+    inner.className =
+      'max-w-6xl mx-auto px-page-margin py-3 flex flex-col sm:flex-row sm:items-center gap-gutter-sm sm:gap-gutter-lg';
     var text = document.createElement('p');
     text.className =
-      'font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';
+      'flex-1 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';
     text.innerHTML = t('consent.text');
     var row = document.createElement('div');
-    row.className = 'flex gap-gutter-sm justify-end';
+    row.className = 'flex shrink-0 gap-gutter-sm justify-end';
     function button(label, primary, value) {
       var b = document.createElement('button');
       b.type = 'button';
@@ -242,8 +258,9 @@
     }
     row.appendChild(button(t('consent.decline'), false, 'denied'));
     row.appendChild(button(t('consent.accept'), true, 'granted'));
-    box.appendChild(text);
-    box.appendChild(row);
+    inner.appendChild(text);
+    inner.appendChild(row);
+    box.appendChild(inner);
     document.body.appendChild(box);
   }
   var cookieLink = document.getElementById('cookie-settings');

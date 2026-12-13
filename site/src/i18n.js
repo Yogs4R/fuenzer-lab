@@ -11,7 +11,9 @@ window.FZ_I18N = {
     hero_pitch:
       'A multi-agent research team for student groups that lives in your chat and your terminal, with a shared memory on an Archil disk.',
     cta_github: 'View on GitHub',
-    cta_demo: 'Watch the demo',
+    cta_telegram: 'Try it on Telegram',
+    demo_join: 'Then join the shared demo Lab:',
+    demo_note: "Everyone shares this Lab, so please don't upload private data.",
     problem_heading: 'Why student group research breaks down',
     problem_sub:
       "Generic AI assistants work for one person on a web page—with no access to the group's data and no shared memory.",
@@ -218,6 +220,7 @@ window.FZ_I18N = {
       'A multi-agent research team for student groups that lives in your chat (Telegram, Discord, Slack) and your terminal, with a shared memory on an Archil disk. Open source, Apache-2.0.',
     'aria.theme': 'Toggle color theme',
     'aria.copy': 'Copy install command',
+    'aria.copy_join': 'Copy join command',
     'aria.star': 'Star fuenzer-lab on GitHub',
     copied: 'Copied',
     nav_faq: 'FAQ',
@@ -240,6 +243,7 @@ window.FZ_I18N = {
       'Tim riset multi-agen untuk kelompok mahasiswa yang hadir di chat (Telegram, Discord, Slack) dan terminal, dengan memori bersama di disk Archil. Open source, Apache-2.0.',
     'aria.theme': 'Ganti tema warna',
     'aria.copy': 'Salin perintah instalasi',
+    'aria.copy_join': 'Salin perintah gabung',
     'aria.star': 'Beri bintang fuenzer-lab di GitHub',
     copied: 'Tersalin',
     nav_how: 'Cara kerja',
@@ -252,7 +256,9 @@ window.FZ_I18N = {
     hero_pitch:
       'Tim riset multi-agen untuk kelompok mahasiswa yang hadir di chat dan terminal kalian, dengan memori bersama di disk Archil.',
     cta_github: 'Lihat di GitHub',
-    cta_demo: 'Tonton demo',
+    cta_telegram: 'Coba di Telegram',
+    demo_join: 'Lalu gabung ke Lab demo bersama:',
+    demo_note: 'Lab ini dipakai bersama, jadi jangan unggah data pribadi.',
     problem_heading: 'Kenapa riset kelompok sering tersendat',
     problem_sub:
       'Asisten AI biasa bekerja untuk satu orang di satu halaman web, tanpa akses ke data kelompok dan tanpa memori bersama.',
