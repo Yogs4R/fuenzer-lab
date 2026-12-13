@@ -91,6 +91,7 @@ In Claude Code cloud sessions, keys are injected by the network proxy, so set pl
 ## Git
 
 - Work on `main` unless asked otherwise; small commits with clear messages in English.
+- Use [Conventional Commits](https://www.conventionalcommits.org): `type(scope): summary`, imperative, lower case after the colon, no period. Types: `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`. Scopes are optional and name the area (`cli`, `gateway`, `telegram`, `discord`, `slack`, `access`, `llm`, `archil`, `service`, `deps`). Mark breaking changes with `!` (`feat(config)!: …`) and a `BREAKING CHANGE:` footer. Release notes are built from these prefixes.
 - Do **not** add AI attribution to commits or PRs (no `Co-Authored-By` trailers for AI tools, no session links). Commits are authored by the maintainer.
 - Never commit `.env`, `state.db`, real API keys, or files from Lab disks.
 
