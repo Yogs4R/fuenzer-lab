@@ -68,7 +68,7 @@ Set it up once in the Cloudflare dashboard:
 
 1. **Workers & Pages → Create → Pages → Connect to Git**, pick `Yogs4R/fuenzer-lab`, production branch `main`.
 2. Build settings: framework preset **None**, root directory `site`, build command `npm ci && npm run build`, output directory `dist`. Environment variable `NODE_VERSION` = `22`.
-3. After the first deploy: **Settings → Build → Build watch paths**, include `site/*` and `install.sh`, so other commits do not rebuild the page.
+3. After the first deploy: **Settings → Build → Build watch paths**, include `site/*` and `install.sh` (press Enter after each so it becomes a chip), exclude `*.md`. Use a desktop browser: on mobile the form saved an empty include list, which skips every build. Check afterwards that the setting shows the paths, and that the next push gets a "Cloudflare Pages" check on GitHub.
 4. **Custom domains → Set up a custom domain** → `lab.fuenzer.web.id`. If the `fuenzer.web.id` zone is on Cloudflare, the record is added for you; otherwise add `CNAME lab <project>.pages.dev` at your DNS provider.
 
 No token or GitHub secret is needed. Branches other than `main` get preview URLs.

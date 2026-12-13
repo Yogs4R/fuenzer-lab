@@ -72,7 +72,8 @@ npm install -g fuenzer-lab
 fuenzer-lab
 
 # Or install on a Linux/macOS server (installs Node 22 with fnm if needed, no sudo)
-curl -fsSL https://raw.githubusercontent.com/Yogs4R/fuenzer-lab/main/install.sh | bash
+curl -fsSL https://lab.fuenzer.web.id/install.sh | bash
+# (same file: https://raw.githubusercontent.com/Yogs4R/fuenzer-lab/main/install.sh)
 
 # Or from source
 git clone https://github.com/Yogs4R/fuenzer-lab.git && cd fuenzer-lab

@@ -88,7 +88,7 @@ Design: one-page mockup from Stitch (`code.html`, Tailwind, light/dark, EN/ID to
 - [x] SEO and sharing: title/description, Open Graph image, favicon from the logo
 - [x] Serve `install.sh` at `https://lab.fuenzer.web.id/install.sh` (copied from the repo root at deploy time, so it never drifts)
 - [x] `ci.yml` ignores `site/**` so page edits never restart the VPS gateway
-- [ ] Deploy `site/` on Cloudflare Pages (Git integration, root `site`, see docs/DEPLOY.md §3) + custom domain `lab.fuenzer.web.id` (maintainer, dashboard)
+- [x] Deploy `site/` on Cloudflare Pages (Git integration, root `site`, see docs/DEPLOY.md §3) + custom domain `lab.fuenzer.web.id` (maintainer, dashboard)
 - [x] Real Telegram screenshot
 - [x] Privacy policy (`/privacy`) and terms of service (`/tos`) pages, EN/ID; provider logos in the BYOM section
 - [x] Link the page from the README
