@@ -5,6 +5,8 @@ import {
   ARCHIL_REGIONS,
   PROVIDERS,
   type Config,
+  type ModelRole,
+  type ModelSlot,
   type ProviderId,
   type Secrets,
 } from '../config/schema.js';
@@ -56,6 +58,64 @@ async function verify(label: string, run: () => Promise<c.CheckResult>): Promise
   );
 }
 
+/**
+ * Ask for one model slot (provider, base URL, model ID, key) and check it with a tool call.
+ * On failure everything is asked again with the values just entered as defaults.
+ */
+async function askModel(
+  role: ModelRole,
+  current: ModelSlot,
+  currentKey: string | undefined,
+  opts: { fixedProvider?: boolean; skipCheckIf?: (slot: ModelSlot) => boolean } = {},
+): Promise<{ slot: ModelSlot; key: string | undefined }> {
+  const label = role === 'fast' ? 'Fast' : 'Smart';
+  let slot: ModelSlot = { ...current };
+  let key = currentKey;
+  for (;;) {
+    if (!opts.fixedProvider) {
+      const provider = bail(
+        await p.select<ProviderId>({
+          message: `${label} model: provider`,
+          options: PROVIDERS.map((id) => ({ value: id, label: PROVIDER_INFO[id].label })),
+          initialValue: slot.provider,
+        }),
+      );
+      if (provider !== slot.provider) {
+        const info = PROVIDER_INFO[provider];
+        slot = {
+          provider,
+          model: info.suggested[role === 'fast' ? 0 : 1],
+          baseUrl: null,
+        };
+        key = undefined; // a key belongs to one provider
+      }
+    }
+    const info = PROVIDER_INFO[slot.provider];
+    if (!opts.fixedProvider) {
+      if (slot.provider === 'custom' || slot.provider === 'ollama') {
+        slot.baseUrl = bail(
+          await p.text({
+            message: 'Base URL (OpenAI-compatible)',
+            initialValue: slot.baseUrl ?? info.baseUrl ?? '',
+            validate: (x) =>
+              /^https?:\/\//.test(x ?? '') ? undefined : 'Must start with http(s)://',
+          }),
+        );
+      } else slot.baseUrl = null;
+    }
+    slot.model = bail(
+      await p.text({
+        message: `${label} model ID (${info.label})`,
+        initialValue: slot.model,
+        validate: (x) => (x?.trim() ? undefined : 'Required'),
+      }),
+    ).trim();
+    if (info.needsKey && !opts.fixedProvider) key = await secret(`${info.label} API key`, key);
+    if (opts.skipCheckIf?.(slot)) return { slot, key };
+    if (await verify(`${label} model`, () => c.checkLlm(slot, key, role))) return { slot, key };
+  }
+}
+
 export async function runOnboard(): Promise<void> {
   p.intro(pc.bgCyan(pc.black(' Fuenzer Lab setup ')));
   let config: Config;
@@ -81,50 +141,42 @@ export async function runOnboard(): Promise<void> {
   do s.archilApiKey = await secret('Archil API key', s.archilApiKey);
   while (!(await verify('Archil', () => c.checkArchil(s.archilApiKey, config.archil.region))));
 
-  // LLM
-  const provider = bail(
-    await p.select<ProviderId>({
-      message: 'LLM provider',
-      options: PROVIDERS.map((id) => ({ value: id, label: PROVIDER_INFO[id].label })),
-      initialValue: config.llm.provider,
+  // LLM: the fast model (Orchestrator, Researcher) and the smart model (Analyst, Writer)
+  // each have a provider, so they can come from different providers.
+  p.log.info(
+    'Fast model: planning and literature search. Smart model: data analysis and report writing.',
+  );
+  const fastKey = await askModel('fast', config.llm.fast, s.llmApiKey);
+  config.llm.fast = fastKey.slot;
+  s.llmApiKey = fastKey.key;
+
+  const sameProvider = bail(
+    await p.confirm({
+      message: `Use ${PROVIDER_INFO[config.llm.fast.provider].label} for the smart model too?`,
+      initialValue: config.llm.smart.provider === config.llm.fast.provider,
     }),
   );
-  const info = PROVIDER_INFO[provider];
-  const changed = provider !== config.llm.provider;
-  config.llm.provider = provider;
-  if (provider === 'custom' || provider === 'ollama') {
-    config.llm.baseUrl = bail(
-      await p.text({
-        message: 'Base URL (OpenAI-compatible)',
-        initialValue: config.llm.baseUrl ?? info.baseUrl ?? '',
-        validate: (x) => (/^https?:\/\//.test(x ?? '') ? undefined : 'Must start with http(s)://'),
-      }),
-    );
-  } else config.llm.baseUrl = null;
-  // Models and key are asked again together, so a wrong model ID can be fixed too.
-  let keyForProvider = changed ? undefined : s.llmApiKey;
-  let first = true;
-  for (;;) {
-    for (const role of ['fast', 'smart'] as const) {
-      const key = role === 'fast' ? 'fastModel' : 'smartModel';
-      const suggested = info.suggested[role === 'fast' ? 0 : 1];
-      config.llm[key] = bail(
-        await p.text({
-          message: `${role === 'fast' ? 'Fast' : 'Smart'} model ID`,
-          initialValue: first && changed ? suggested : config.llm[key],
-          validate: (x) => (x?.trim() ? undefined : 'Required'),
-        }),
-      ).trim();
-    }
-    first = false;
-    if (info.needsKey) keyForProvider = await secret(`${info.label} API key`, keyForProvider);
-    s.llmApiKey = keyForProvider;
-    const ok =
-      (await verify('LLM fast model', () => c.checkLlm(config, s.llmApiKey, 'fast'))) &&
-      (config.llm.smartModel === config.llm.fastModel ||
-        (await verify('LLM smart model', () => c.checkLlm(config, s.llmApiKey, 'smart'))));
-    if (ok) break;
-  }
+  const smartCurrent: ModelSlot = sameProvider
+    ? {
+        ...config.llm.fast,
+        model:
+          config.llm.smart.provider === config.llm.fast.provider
+            ? config.llm.smart.model
+            : PROVIDER_INFO[config.llm.fast.provider].suggested[1] || config.llm.fast.model,
+      }
+    : config.llm.smart;
+  const smartKey = await askModel(
+    'smart',
+    smartCurrent,
+    sameProvider ? s.llmApiKey : s.llmSmartApiKey,
+    {
+      fixedProvider: sameProvider,
+      skipCheckIf: (slot) => JSON.stringify(slot) === JSON.stringify(config.llm.fast),
+    },
+  );
+  config.llm.smart = smartKey.slot;
+  // A separate smart key is stored only when it differs from the fast one.
+  s.llmSmartApiKey = smartKey.key && smartKey.key !== s.llmApiKey ? smartKey.key : undefined;
 
   // Research
   const mailto = bail(

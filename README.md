@@ -71,7 +71,7 @@ curl -fsSL https://raw.githubusercontent.com/Yogs4R/fuenzer-lab/main/install.sh 
 The onboarding wizard asks for:
 
 - an **Archil API key** and region (`aws-us-east-1`, `aws-us-west-2`, `aws-eu-west-1`; serverless exec is available only in AWS regions)
-- an **LLM provider** and API key (BYOK) with a *fast* and a *smart* model
+- a *fast* and a *smart* **LLM** (BYOK), each from any supported provider, e.g. a cheap model for search and a stronger one for analysis and writing
 - an optional **OpenAlex API key** and an email for the Crossref polite pool
 - the **channels** to enable (CLI, Telegram, Discord, Slack) and their tokens
 
@@ -113,7 +113,7 @@ Uploaded files (CSV, XLSX, PDF, DOCX, TXT, ≤ 20 MB) are saved to the Lab disk 
 
 OpenRouter · Google AI Studio (Gemini) · Anthropic (Claude) · OpenAI · Fireworks AI · AI/ML API · Groq · DeepSeek · Mistral · Together AI · xAI (Grok) · Ollama (local) · any OpenAI-compatible endpoint.
 
-The models you choose must support tool calling.
+The fast model (planning, literature search) and the smart model (data analysis, writing) can use different providers. The models you choose must support tool calling; `onboard` and `doctor` check it.
 
 ## Cost
 

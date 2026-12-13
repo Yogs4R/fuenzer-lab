@@ -231,17 +231,15 @@ Each agent is an AI SDK `generateText` loop with its own system prompt (`agents/
 ```
 .env           # secrets only, chmod 600
 config.json    # non-secret settings
-state.db       # channel ↔ lab bindings, join codes
+state.db       # Lab registry, channel ↔ lab bindings, join codes
 ```
 
 ### 7.2 `config.json` (zod-validated)
 ```json
 {
   "llm": {
-    "provider": "openrouter",
-    "fastModel": "deepseek/deepseek-v4.1-flash-1017",
-    "smartModel": "deepseek/deepseek-v4.1-flash-1017",
-    "baseUrl": null
+    "fast":  { "provider": "openrouter", "model": "deepseek/deepseek-v4.1-flash-1017", "baseUrl": null },
+    "smart": { "provider": "openrouter", "model": "deepseek/deepseek-v4.1-flash-1017", "baseUrl": null }
   },
   "archil": { "region": "aws-us-east-1" },
   "research": { "mailto": "you@example.com", "defaultFromYear": 2019, "maxRefs": 10 },
@@ -249,6 +247,8 @@ state.db       # channel ↔ lab bindings, join codes
   "report": { "language": "id", "citationStyle": "apa7", "formats": ["md", "docx"] }
 }
 ```
+Each role has its own provider: **fast** (Orchestrator, Researcher) and **smart** (Analyst, Writer), e.g. OpenRouter for fast and Anthropic for smart. Keys: `FZ_LLM_API_KEY` for the fast provider and `FZ_LLM_SMART_API_KEY` for the smart one, which falls back to `FZ_LLM_API_KEY` when both roles use the same provider. A pre-Dec-13 `llm` block (`provider`, `fastModel`, `smartModel`) is migrated on load. Fallback to a second provider when one fails is planned for D3 (PLANNING).
+
 Model IDs are examples. The default for development and the demo is DeepSeek V4.1 Flash for both roles (≈ $0.026 / $0.26 per M input/output tokens on OpenRouter, tool calling verified Dec 12, 2026) to stay within the $5 LLM budget; a stronger smart model can be set later. IDs get retired (e.g. `google/gemini-2.5-flash` already was); onboarding fetches or suggests current IDs per provider. `archil.region` must be one of the exec-capable regions: `aws-us-east-1`, `aws-us-west-2`, `aws-eu-west-1`.
 
 ### 7.3 Onboarding wizard (`npx fuenzer-lab` / `fuenzer-lab onboard`)

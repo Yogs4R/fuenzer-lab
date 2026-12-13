@@ -22,14 +22,20 @@ export const ARCHIL_REGIONS = ['aws-us-east-1', 'aws-us-west-2', 'aws-eu-west-1'
 
 export const DEFAULT_MODEL = 'deepseek/deepseek-v4.1-flash-1017';
 
+/** One model: the fast role (Orchestrator, Researcher) or the smart role (Analyst, Writer). */
+export const ModelSlotSchema = z.object({
+  provider: z.enum(PROVIDERS).default('openrouter'),
+  model: z.string().min(1).default(DEFAULT_MODEL),
+  /** Only for OpenAI-compatible providers (custom, Ollama, AI/ML API presets). */
+  baseUrl: z.url().nullable().default(null),
+});
+export type ModelSlot = z.infer<typeof ModelSlotSchema>;
+export type ModelRole = 'fast' | 'smart';
+
 export const ConfigSchema = z.object({
+  /** Each role has its own provider, so they can come from different providers. */
   llm: z
-    .object({
-      provider: z.enum(PROVIDERS).default('openrouter'),
-      fastModel: z.string().min(1).default(DEFAULT_MODEL),
-      smartModel: z.string().min(1).default(DEFAULT_MODEL),
-      baseUrl: z.url().nullable().default(null),
-    })
+    .object({ fast: ModelSlotSchema.prefault({}), smart: ModelSlotSchema.prefault({}) })
     .prefault({}),
   archil: z.object({ region: z.enum(ARCHIL_REGIONS).default('aws-us-east-1') }).prefault({}),
   research: z
@@ -62,7 +68,10 @@ export type Config = z.infer<typeof ConfigSchema>;
 /** Secrets come only from the environment or ~/.fuenzer-lab/.env, never from config.json. */
 export interface Secrets {
   archilApiKey?: string;
+  /** Key for the fast model's provider. */
   llmApiKey?: string;
+  /** Key for the smart model's provider; falls back to llmApiKey when both use the same provider. */
+  llmSmartApiKey?: string;
   openalexApiKey?: string;
   telegramBotToken?: string;
   discordToken?: string;
@@ -74,6 +83,7 @@ export interface Secrets {
 export const SECRET_ENV: Record<keyof Secrets, string> = {
   archilApiKey: 'ARCHIL_API_KEY',
   llmApiKey: 'FZ_LLM_API_KEY',
+  llmSmartApiKey: 'FZ_LLM_SMART_API_KEY',
   openalexApiKey: 'OPENALEX_API_KEY',
   telegramBotToken: 'TELEGRAM_BOT_TOKEN',
   discordToken: 'DISCORD_TOKEN',

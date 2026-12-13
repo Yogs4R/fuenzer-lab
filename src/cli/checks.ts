@@ -2,9 +2,9 @@ import { randomBytes } from 'node:crypto';
 import { generateText, isStepCount, tool } from 'ai';
 import * as archil from 'disk';
 import { z } from 'zod';
-import type { Config } from '../config/schema.js';
+import type { ModelRole, ModelSlot } from '../config/schema.js';
 import { configureArchil, listDiskIds, PY_IMAGE } from '../core/archil.js';
-import { createModel } from '../llm/providers.js';
+import { createModel, PROVIDER_INFO } from '../llm/providers.js';
 import { fetchCrossref } from '../tools/crossref.js';
 
 /** Result of one check. Messages never contain secrets. */
@@ -70,12 +70,12 @@ export function checkArchilExec(): Promise<CheckResult> {
 
 /** One short call that must use a tool: the agents depend on tool calling. */
 export function checkLlm(
-  config: Config,
+  slot: ModelSlot,
   apiKey: string | undefined,
-  role: 'fast' | 'smart',
+  role: ModelRole = 'fast',
 ): Promise<CheckResult> {
   return guard(async () => {
-    const model = await createModel(config, role, apiKey);
+    const model = await createModel(slot, apiKey, role);
     let called = false;
     const res = await generateText({
       model,
@@ -94,7 +94,7 @@ export function checkLlm(
       maxOutputTokens: 200,
       maxRetries: 1,
     });
-    const id = role === 'fast' ? config.llm.fastModel : config.llm.smartModel;
+    const id = `${PROVIDER_INFO[slot.provider].label} ${slot.model}`;
     if (!called) return fail(`${id}: no tool call (agents need tool calling)`);
     return ok(`${id}: tool call ok${res.text.includes('42') ? '' : ' (answer unclear)'}`);
   });

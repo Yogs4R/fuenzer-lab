@@ -124,7 +124,7 @@ Because everything lives on the Lab's disk, **any member can continue the work f
 | F-MEM-4 | Reports are versioned (`reports/v1`, `v2`, …) | P1 |
 
 ### 6.5 LLM providers (BYOK)
-Selectable in `onboard` with separate model choices for **fast** (orchestration, query generation) and **smart** (writing, analysis) roles:
+Selectable in `onboard` with separate provider and model choices for **fast** (orchestration, literature search) and **smart** (analysis, writing) roles; the two roles may use different providers:
 
 OpenRouter · Google AI Studio (Gemini) · Anthropic (Claude) · OpenAI · Fireworks AI · AI/ML API · Groq · DeepSeek · Mistral · Together AI · xAI (Grok) · Ollama (local) · Custom OpenAI-compatible endpoint.
 

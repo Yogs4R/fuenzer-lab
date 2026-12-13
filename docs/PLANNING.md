@@ -59,11 +59,13 @@ Rule: **if a block runs > 2 h late, apply the cut list (§4) immediately.**
 - [x] `cli/gateway.ts`: start the enabled channels; graceful shutdown
 - [x] Memory updates after each task (`facts.md`, `decisions.md`, `conversation.jsonl`)
 - [x] "revise" intent: the Writer edits an existing report → `reports/v2`
+- [x] Per-role LLM providers: fast and smart can each use a different provider and key (`llm.fast` / `llm.smart`, `FZ_LLM_SMART_*`); old config migrated.
 - [x] Tests (`npm test`): state, router with a fake chat (Telegram → Discord join, upload, ask, busy lock), citations, upload names.
 - [ ] ✅ **Milestone:** create a Lab in Telegram, upload a CSV, get the report → `/lab join` in Discord → "revise section 2 in English" → v2 delivered. Code done and simulated in tests; live test runs on the maintainer's VPS (bot tokens cannot be used from the cloud dev session).
 
 ### D3 — Mon: Slack, polish, docs, video (≈ 15 h)
 - [x] `channels/slack.ts` (Bolt Socket Mode, slash commands, `files.uploadV2`), written in D2; live test on the VPS
+- [ ] LLM fallback: when a provider fails (5xx, rate limit, retired model) retry the step on a configured backup provider/model; wizard + `doctor` support; ≈ 1–2 h
 - [ ] Reviewer agent (P1), only if Slack is done by 13:00
 - [ ] `cli/labs.ts`: `list`, `pull`, `delete`
 - [ ] Error UX: friendly messages for missing keys, rate limits, exec failures

@@ -43,10 +43,23 @@ export async function loadConfig(): Promise<Config> {
   const research: Record<string, unknown> = section('research');
   const report: Record<string, unknown> = section('report');
 
-  if (env('FZ_LLM_PROVIDER')) llm.provider = env('FZ_LLM_PROVIDER');
-  if (env('FZ_LLM_FAST_MODEL')) llm.fastModel = env('FZ_LLM_FAST_MODEL');
-  if (env('FZ_LLM_SMART_MODEL')) llm.smartModel = env('FZ_LLM_SMART_MODEL');
-  if (env('FZ_LLM_BASE_URL')) llm.baseUrl = env('FZ_LLM_BASE_URL');
+  // Before Dec 13 one provider served both roles: { provider, fastModel, smartModel, baseUrl }.
+  if ('provider' in llm || 'fastModel' in llm || 'smartModel' in llm) {
+    const { provider, fastModel, smartModel, baseUrl } = llm;
+    llm.fast = { provider, model: fastModel, baseUrl };
+    llm.smart = { provider, model: smartModel, baseUrl };
+    for (const k of ['provider', 'fastModel', 'smartModel', 'baseUrl']) delete llm[k];
+  }
+  const fast: Record<string, unknown> = { ...((llm.fast as object | undefined) ?? {}) };
+  const smart: Record<string, unknown> = { ...((llm.smart as object | undefined) ?? {}) };
+  if (env('FZ_LLM_PROVIDER')) fast.provider = smart.provider = env('FZ_LLM_PROVIDER');
+  if (env('FZ_LLM_BASE_URL')) fast.baseUrl = smart.baseUrl = env('FZ_LLM_BASE_URL');
+  if (env('FZ_LLM_SMART_PROVIDER')) smart.provider = env('FZ_LLM_SMART_PROVIDER');
+  if (env('FZ_LLM_SMART_BASE_URL')) smart.baseUrl = env('FZ_LLM_SMART_BASE_URL');
+  if (env('FZ_LLM_FAST_MODEL')) fast.model = env('FZ_LLM_FAST_MODEL');
+  if (env('FZ_LLM_SMART_MODEL')) smart.model = env('FZ_LLM_SMART_MODEL');
+  llm.fast = fast;
+  llm.smart = smart;
   if (env('ARCHIL_REGION')) archil.region = env('ARCHIL_REGION');
   if (env('CROSSREF_MAILTO')) research.mailto = env('CROSSREF_MAILTO');
   if (env('FZ_REPORT_LANGUAGE')) report.language = env('FZ_REPORT_LANGUAGE');
@@ -78,12 +91,42 @@ export async function saveConfig(config: Config): Promise<void> {
   await writeFile(paths.config(), JSON.stringify(config, null, 2) + '\n');
 }
 
-/** Write secrets to ~/.fuenzer-lab/.env with mode 600. Empty values are dropped. */
+/** Settings that onboarding writes to config.json; an old value in .env would override it. */
+const CONFIG_ENV = [
+  'FZ_LLM_PROVIDER',
+  'FZ_LLM_SMART_PROVIDER',
+  'FZ_LLM_FAST_MODEL',
+  'FZ_LLM_SMART_MODEL',
+  'FZ_LLM_BASE_URL',
+  'FZ_LLM_SMART_BASE_URL',
+  'ARCHIL_REGION',
+  'CROSSREF_MAILTO',
+  'FZ_REPORT_LANGUAGE',
+];
+
+/**
+ * Write secrets to ~/.fuenzer-lab/.env with mode 600. Empty values are dropped. Other lines
+ * the user added are kept, except settings that config.json now holds.
+ */
 export async function saveSecrets(secrets: Secrets): Promise<void> {
   await ensureDir();
+  const managed = new Set([...Object.values(SECRET_ENV), ...CONFIG_ENV]);
+  const kept = existsSync(paths.env())
+    ? (await readFile(paths.env(), 'utf8')).split('\n').filter(
+        (l) =>
+          l.trim() &&
+          !managed.has(
+            l
+              .split('=')[0]!
+              .replace(/^export\s+/, '')
+              .trim(),
+          ),
+      )
+    : [];
   const lines = (Object.entries(secrets) as [keyof Secrets, string | undefined][])
     .filter(([, v]) => v)
     .map(([k, v]) => `${SECRET_ENV[k]}=${JSON.stringify(v)}`);
+  lines.push(...kept);
   await writeFile(paths.env(), lines.join('\n') + '\n', { mode: 0o600 });
   await chmod(paths.env(), 0o600);
 }

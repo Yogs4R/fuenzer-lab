@@ -3,7 +3,10 @@ import type { Command } from 'commander';
 import pc from 'picocolors';
 import type { Config, Secrets } from '../config/schema.js';
 import { loadConfig, loadSecrets, paths } from '../config/store.js';
+import { llmKey } from '../llm/providers.js';
 import * as c from './checks.js';
+
+const sameSlot = (cfg: Config) => JSON.stringify(cfg.llm.fast) === JSON.stringify(cfg.llm.smart);
 
 interface Row {
   name: string;
@@ -43,10 +46,10 @@ export async function runDoctor(opts: { quick?: boolean } = {}): Promise<boolean
   if (archil.ok && !opts.quick) add('Archil exec', await c.checkArchilExec());
 
   const [fast, smart, openalex, crossref] = await Promise.all([
-    c.checkLlm(config, s.llmApiKey, 'fast'),
-    config.llm.smartModel === config.llm.fastModel || opts.quick
+    c.checkLlm(config.llm.fast, llmKey(config, s, 'fast'), 'fast'),
+    sameSlot(config) && llmKey(config, s, 'smart') === llmKey(config, s, 'fast')
       ? Promise.resolve<'skip'>('skip')
-      : c.checkLlm(config, s.llmApiKey, 'smart'),
+      : c.checkLlm(config.llm.smart, llmKey(config, s, 'smart'), 'smart'),
     c.checkOpenAlex(config.research.mailto, s.openalexApiKey),
     c.checkCrossref(config.research.mailto),
   ]);
@@ -71,7 +74,7 @@ export function registerDoctor(program: Command): void {
     .description(
       'Check Node, config, Archil (create → exec → delete a test disk), LLM, research APIs, bots',
     )
-    .option('--quick', 'skip the Archil exec test and the second model check')
+    .option('--quick', 'skip the Archil test disk (create → exec → delete)')
     .action(async (opts: { quick?: boolean }) => {
       process.exitCode = (await runDoctor(opts)) ? 0 : 1;
     });

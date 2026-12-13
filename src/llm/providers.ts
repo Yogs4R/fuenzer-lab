@@ -1,5 +1,5 @@
 import type { LanguageModel } from 'ai';
-import type { Config, ProviderId } from '../config/schema.js';
+import type { Config, ModelRole, ModelSlot, ProviderId, Secrets } from '../config/schema.js';
 
 export interface ProviderInfo {
   label: string;
@@ -63,22 +63,31 @@ export const PROVIDER_INFO: Record<ProviderId, ProviderInfo> = {
   custom: { label: 'Custom OpenAI-compatible', needsKey: false, suggested: ['', ''] },
 };
 
-export type ModelRole = 'fast' | 'smart';
+export const KEY_ENV: Record<ModelRole, string> = {
+  fast: 'FZ_LLM_API_KEY',
+  smart: 'FZ_LLM_SMART_API_KEY',
+};
+
+/** The API key for a role. The smart role reuses the fast key when both use one provider. */
+export function llmKey(config: Config, secrets: Secrets, role: ModelRole): string | undefined {
+  if (role === 'fast') return secrets.llmApiKey;
+  const sameProvider = config.llm.smart.provider === config.llm.fast.provider;
+  return secrets.llmSmartApiKey ?? (sameProvider ? secrets.llmApiKey : undefined);
+}
 
 /**
- * Create the AI SDK model for a role. Provider packages are imported lazily so the CLI
- * starts fast and only the chosen provider is loaded.
+ * Create the AI SDK model for one slot. Provider packages are imported lazily so the CLI
+ * starts fast and only the chosen providers are loaded.
  */
 export async function createModel(
-  config: Config,
-  role: ModelRole,
+  slot: ModelSlot,
   apiKey: string | undefined,
+  role: ModelRole = 'fast',
 ): Promise<LanguageModel> {
-  const { provider, baseUrl } = config.llm;
-  const modelId = role === 'fast' ? config.llm.fastModel : config.llm.smartModel;
+  const { provider, baseUrl, model: modelId } = slot;
   const info = PROVIDER_INFO[provider];
   if (info.needsKey && !apiKey) {
-    throw new Error(`FZ_LLM_API_KEY is not set (needed for ${info.label}).`);
+    throw new Error(`${KEY_ENV[role]} is not set (needed for ${info.label}, ${role} model).`);
   }
   const key = apiKey ?? '';
 
