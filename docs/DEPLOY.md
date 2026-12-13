@@ -58,6 +58,25 @@ Without `VPS_KNOWN_HOSTS` the job trusts whatever host key it sees at deploy tim
 
 Push a commit to `main` (or open **Actions → CI → Run workflow**). The deploy log shows `Deploying <sha>`, the update steps and the service status.
 
+## 3. Landing page (Cloudflare Pages)
+
+The website [lab.fuenzer.web.id](https://lab.fuenzer.web.id) is the static page in `site/`. Cloudflare Pages builds it from this repository on every push; the gateway workflow ignores `site/**`, so page edits never restart the VPS.
+
+`npm run build` in `site/` compiles Tailwind and writes `site/dist/` with the page, its assets, `install.sh` (copied from the repo root, so `curl -fsSL https://lab.fuenzer.web.id/install.sh | bash` always matches `main`), `_headers` and `_redirects` (`/install` → `/install.sh`).
+
+Set it up once in the Cloudflare dashboard:
+
+1. **Workers & Pages → Create → Pages → Connect to Git**, pick `Yogs4R/fuenzer-lab`, production branch `main`.
+2. Build settings: framework preset **None**, root directory `site`, build command `npm ci && npm run build`, output directory `dist`. Environment variable `NODE_VERSION` = `22`.
+3. After the first deploy: **Settings → Build → Build watch paths**, include `site/*` and `install.sh`, so other commits do not rebuild the page.
+4. **Custom domains → Set up a custom domain** → `lab.fuenzer.web.id`. If the `fuenzer.web.id` zone is on Cloudflare, the record is added for you; otherwise add `CNAME lab <project>.pages.dev` at your DNS provider.
+
+No token or GitHub secret is needed. Branches other than `main` get preview URLs.
+
+Local preview: `cd site && npm ci && npm run build && npx serve dist`.
+
+To embed the demo video, put the YouTube video id in `data-youtube-id` on `#demo-video` in `site/src/index.html`.
+
 ## Notes
 
 - The VPS pulls from GitHub over HTTPS, so the repository must be public, or the checkout needs its own read-only deploy key.

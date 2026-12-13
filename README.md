@@ -7,7 +7,7 @@
 ![Node](https://img.shields.io/badge/node-%3E%3D22.19-brightgreen)
 ![Status](https://img.shields.io/badge/status-beta-yellow)
 
-Built for the **Archil Holiday Hackathon** (#ArchilHolidayHack). Part of the [Fuenzer](https://fuenzer.web.id) ecosystem.
+Built for the **Archil Holiday Hackathon** (#ArchilHolidayHack). Part of the [Fuenzer](https://fuenzer.web.id) ecosystem. Website: **[lab.fuenzer.web.id](https://lab.fuenzer.web.id)** (source in [`site/`](./site)).
 
 > **Beta.** Built during the hackathon (Dec 11–15, 2026). The CLI, the three chat bots, access control and the background service work and run on a VPS; see the [roadmap](#status--roadmap).
 
@@ -174,7 +174,8 @@ You bring your own keys. The main cost is LLM inference.
 - [x] Access control (invite codes, admins, daily limits), friendly errors, backup LLM
 - [x] Background service (systemd/pm2), `update`, CI and SSH deploy
 - [x] Reviewer agent
-- [ ] `install.sh`, npm release
+- [x] `install.sh`, npm release
+- [x] Landing page ([lab.fuenzer.web.id](https://lab.fuenzer.web.id))
 - [ ] Demo video
 
 Later: full-text reading plugin, WhatsApp, web dashboard, SINTA/Garuda sources.

@@ -82,13 +82,16 @@ Rule: **if a block runs > 2 h late, apply the cut list (§4) immediately.**
 
 ### Landing page `lab.fuenzer.web.id` (P2, added Dec 13; never at the expense of the video)
 Design: one-page mockup from Stitch (`code.html`, Tailwind, light/dark, EN/ID toggle). Code lives in `site/` in this repo (open source), deployed separately from the gateway.
-- [ ] Import the mockup into `site/`: compiled Tailwind instead of the CDN script, embedded base64 images extracted to `site/assets/` (WebP/PNG), no external image hosts
-- [ ] Fix content: real Telegram screenshot (the mockup links to an external placeholder), live GitHub star count or none (no hard-coded number), footer links to Security / Code of conduct / npm instead of non-existent Privacy and Terms pages, the footer logo, the `doctor` screenshot cropped to the passing run
-- [ ] EN/ID toggle that translates all copy, not only headings
-- [ ] SEO and sharing: title/description, Open Graph image, favicon from the logo
-- [ ] Serve `install.sh` at `https://lab.fuenzer.web.id/install.sh` (copied from the repo root at deploy time, so it never drifts)
-- [ ] Deploy workflow for `site/` (GitHub Pages + custom domain; DNS `CNAME lab` by the maintainer); `ci.yml` ignores `site/**` so page edits never restart the VPS gateway
-- [ ] Link the page from the README and the GitHub repo "website" field; demo video embed once the YouTube link exists
+- [x] Import the mockup into `site/`: compiled Tailwind instead of the CDN script, embedded base64 images extracted to `site/assets/` (WebP/PNG), no external image hosts
+- [x] Fix content: real Telegram screenshot (the mockup links to an external placeholder), live GitHub star count or none (no hard-coded number), footer links to Security / Code of conduct / npm instead of non-existent Privacy and Terms pages, the footer logo, the `doctor` screenshot cropped to the passing run
+- [x] EN/ID toggle that translates all copy, not only headings
+- [x] SEO and sharing: title/description, Open Graph image, favicon from the logo
+- [x] Serve `install.sh` at `https://lab.fuenzer.web.id/install.sh` (copied from the repo root at deploy time, so it never drifts)
+- [x] `ci.yml` ignores `site/**` so page edits never restart the VPS gateway
+- [ ] Deploy `site/` on Cloudflare Pages (Git integration, root `site`, see docs/DEPLOY.md §3) + custom domain `lab.fuenzer.web.id` (maintainer, dashboard)
+- [ ] Real Telegram screenshot (maintainer sends it; the card shows a placeholder until then)
+- [x] Link the page from the README
+- [ ] GitHub repo "website" field (maintainer); demo video: set `data-youtube-id` on `#demo-video` in `site/src/index.html` once the YouTube link exists
 
 ### D4 — Tue morning: ship (by 12:00)
 - [x] Tag `v0.1.0` (`npm version 0.1.0`, push with tags): `auto-release.yml` runs CI, publishes to npm (needs the `NPM_TOKEN` secret) and writes the GitHub release notes from Conventional Commits ([RELEASING.md](./RELEASING.md))
