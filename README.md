@@ -54,7 +54,7 @@ reports/           # v1/report.md, v1/report.docx, ...
 runs/<runId>/      # plan.json, trace.jsonl
 ```
 
-See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for details.
+See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for details, and [docs/CHANNELS.md](./docs/CHANNELS.md) to set up the Telegram, Discord, and Slack bots.
 
 ## Quick start (target)
 
