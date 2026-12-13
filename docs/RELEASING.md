@@ -27,6 +27,14 @@ Watch **Actions → Auto Release**. Pre-releases work the same way: `npm version
 
 Without `NPM_TOKEN` the npm step is skipped with a warning and the GitHub Release is still created.
 
+## Staged publishing (approve on npm)
+
+The v0.1.0 publish from Actions went to npm's **staging area** instead of going live: npm put up a public placeholder `0.0.0-stage` and waits for a maintainer to approve the real version with 2FA. When that happens:
+
+1. npmjs.com → your avatar → **Account settings → Staged Packages** → review the version → **Approve** (2FA prompt). Or from a terminal: `npm stage list fuenzer-lab`, then `npm stage approve <stage-id>` (npm 11.15+).
+2. Check: `npm view fuenzer-lab dist-tags` must show `latest: '<version>'`. If `latest` still points at `0.0.0-stage`: `npm dist-tag add fuenzer-lab@<version> latest`.
+3. Optional, once: `npm deprecate fuenzer-lab@0.0.0-stage "Placeholder; use the latest version"`.
+
 ## If something fails
 
 - **Tag does not match package.json:** delete the tag (`git tag -d v0.1.0 && git push origin :refs/tags/v0.1.0`), fix the version, tag again.
