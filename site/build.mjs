@@ -27,7 +27,7 @@ execFileSync(
   { stdio: 'inherit', cwd: root },
 );
 
-for (const file of ['index.html', 'privacy.html', 'tos.html', 'main.js', 'i18n.js'])
+for (const file of ['index.html', 'privacy.html', 'tos.html', 'main.js', 'i18n.js', 'favicon.ico'])
   cpSync(join(src, file), join(dist, file));
 cpSync(join(src, 'assets'), join(dist, 'assets'), { recursive: true });
 

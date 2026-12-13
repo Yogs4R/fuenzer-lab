@@ -34,6 +34,28 @@
     syncThemeIcon();
   });
 
+  // Reveal sections the first time they scroll into view
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        });
+      },
+      { rootMargin: '0px 0px -10% 0px' },
+    );
+    reveals.forEach(function (el) {
+      io.observe(el);
+    });
+  } else {
+    reveals.forEach(function (el) {
+      el.classList.add('is-visible');
+    });
+  }
+
   // Mobile menu
   var menuBtn = document.getElementById('menu-toggle');
   var menu = document.getElementById('mobile-menu');

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Fuenzer Lab — Multi-agent research team for student groups</title>
+    <title>Fuenzer Lab | Multi-Agent Research Team</title>
     <meta
       content="A multi-agent research team for student groups that lives in your chat (Telegram, Discord, Slack) and your terminal, with a shared memory on an Archil disk. Open source, Apache-2.0."
       name="description"
@@ -13,10 +13,7 @@
     <meta content="website" property="og:type" />
     <meta content="Fuenzer Lab" property="og:site_name" />
     <meta content="https://lab.fuenzer.web.id/" property="og:url" />
-    <meta
-      content="Fuenzer Lab — Multi-agent research team for student groups"
-      property="og:title"
-    />
+    <meta content="Fuenzer Lab | Multi-Agent Research Team" property="og:title" />
     <meta
       content="A multi-agent research team for student groups that lives in your chat (Telegram, Discord, Slack) and your terminal, with a shared memory on an Archil disk. Open source, Apache-2.0."
       property="og:description"
@@ -24,11 +21,27 @@
     <meta content="https://lab.fuenzer.web.id/assets/og.png" property="og:image" />
     <meta content="1200" property="og:image:width" />
     <meta content="630" property="og:image:height" />
+    <meta
+      content="Fuenzer Lab: your study group's research team, with the npx fuenzer-lab install command"
+      property="og:image:alt"
+    />
+    <meta content="en_US" property="og:locale" />
+    <meta content="id_ID" property="og:locale:alternate" />
     <meta content="summary_large_image" name="twitter:card" />
-    <link href="assets/favicon-32.png" rel="icon" sizes="32x32" type="image/png" />
+    <meta content="Fuenzer Lab | Multi-Agent Research Team" name="twitter:title" />
+    <meta
+      content="A multi-agent research team for student groups that lives in your chat (Telegram, Discord, Slack) and your terminal, with a shared memory on an Archil disk. Open source, Apache-2.0."
+      name="twitter:description"
+    />
+    <meta content="https://lab.fuenzer.web.id/assets/og.png" name="twitter:image" />
+
+    <link href="/favicon.ico" rel="icon" sizes="any" />
+    <link href="assets/icon-48.png" rel="icon" sizes="48x48" type="image/png" />
+    <link href="assets/icon-192.png" rel="icon" sizes="192x192" type="image/png" />
     <link href="assets/apple-touch-icon.png" rel="apple-touch-icon" />
     <script>
       (function () {
+        document.documentElement.classList.add('js');
         try {
           if (localStorage.getItem('fz-theme') === 'dark')
             document.documentElement.classList.add('dark');
@@ -46,6 +59,41 @@
       rel="stylesheet"
     />
     <link href="styles.css" rel="stylesheet" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": "Fuenzer Lab",
+          "url": "https://lab.fuenzer.web.id/",
+          "inLanguage": ["en", "id"]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "name": "Fuenzer Lab",
+          "description": "A multi-agent research team for student groups that lives in your chat (Telegram, Discord, Slack) and your terminal, with a shared memory on an Archil disk. Open source, Apache-2.0.",
+          "url": "https://lab.fuenzer.web.id/",
+          "applicationCategory": "EducationalApplication",
+          "applicationSubCategory": "Research assistant",
+          "operatingSystem": "Linux, macOS, Windows",
+          "softwareRequirements": "Node.js 22.19 or newer",
+          "license": "https://www.apache.org/licenses/LICENSE-2.0",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "downloadUrl": "https://www.npmjs.com/package/fuenzer-lab",
+          "image": "https://lab.fuenzer.web.id/assets/og.png",
+          "sameAs": [
+            "https://github.com/Yogs4R/fuenzer-lab",
+            "https://www.npmjs.com/package/fuenzer-lab"
+          ]
+        }
+      ]
+    </script>
   </head>
   <body
     class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-surface-enter"
@@ -409,7 +457,7 @@
             </div>
             <div class="flex flex-wrap items-center justify-center gap-gutter-md">
               <a
-                class="inline-flex items-center justify-center gap-gutter-sm h-11 px-5 rounded border border-light-inverse-surface dark:border-dark-outline-variant bg-light-inverse-surface dark:bg-dark-surface-container-high text-light-inverse-on-surface dark:text-dark-on-surface font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary press hover:opacity-90"
+                class="inline-flex items-center justify-center gap-gutter-sm h-11 px-5 rounded border border-light-inverse-surface dark:border-dark-outline-variant bg-light-inverse-surface dark:bg-dark-surface-container-high text-light-inverse-on-surface dark:text-dark-on-surface font-label text-label-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary press"
                 href="https://github.com/Yogs4R/fuenzer-lab"
                 rel="noopener noreferrer"
                 target="_blank"
@@ -438,7 +486,7 @@
         <section
           class="py-section bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant"
         >
-          <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl reveal">
             <div class="max-w-2xl flex flex-col gap-gutter-sm">
               <h2
                 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance"
@@ -550,7 +598,7 @@
           class="py-section border-b border-light-outline-variant dark:border-dark-outline-variant"
           id="demo"
         >
-          <div class="max-w-4xl mx-auto px-page-margin flex flex-col gap-gutter-lg">
+          <div class="max-w-4xl mx-auto px-page-margin flex flex-col gap-gutter-lg reveal">
             <div class="flex flex-col gap-gutter-sm">
               <h2
                 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface"
@@ -610,7 +658,7 @@
           class="py-section bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant"
           id="how-it-works"
         >
-          <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl reveal">
             <div class="max-w-2xl flex flex-col gap-gutter-sm">
               <h2
                 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance"
@@ -774,7 +822,7 @@
           class="py-section border-b border-light-outline-variant dark:border-dark-outline-variant"
           id="features"
         >
-          <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl reveal">
             <div class="max-w-2xl flex flex-col gap-gutter-sm">
               <h2
                 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance"
@@ -955,7 +1003,7 @@
           class="py-section border-b border-light-outline-variant dark:border-dark-outline-variant"
           id="platforms"
         >
-          <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl reveal">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
               <div class="max-w-2xl flex flex-col gap-gutter-sm">
                 <h2
@@ -1375,7 +1423,7 @@
           class="py-section bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant"
         >
           <div
-            class="max-w-6xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center"
+            class="max-w-6xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center reveal"
           >
             <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
               <div class="flex flex-col gap-gutter-sm">
@@ -1541,7 +1589,7 @@
           id="archil"
         >
           <div
-            class="max-w-6xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center"
+            class="max-w-6xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center reveal"
           >
             <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
               <div class="flex flex-col gap-gutter-sm">
@@ -1642,7 +1690,7 @@
           class="py-section bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant"
           id="lecturers"
         >
-          <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl reveal">
             <div class="max-w-2xl flex flex-col gap-gutter-sm">
               <h2
                 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface"
@@ -1754,7 +1802,7 @@
           class="py-section border-b border-light-outline-variant dark:border-dark-outline-variant"
           id="quickstart"
         >
-          <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl reveal">
             <div class="max-w-2xl flex flex-col gap-gutter-sm">
               <h2
                 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface"
@@ -2077,7 +2125,7 @@
         <section
           class="py-section bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant"
         >
-          <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl reveal">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
               <div class="max-w-2xl flex flex-col gap-gutter-sm">
                 <h2
@@ -3277,7 +3325,7 @@
         <section
           class="py-section border-b border-light-outline-variant dark:border-dark-outline-variant"
         >
-          <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl reveal">
             <div class="max-w-2xl flex flex-col gap-gutter-sm">
               <h2
                 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface"
@@ -3366,7 +3414,7 @@
           class="py-section bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant"
           id="faq"
         >
-          <div class="max-w-3xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="max-w-3xl mx-auto px-page-margin flex flex-col gap-gutter-xl reveal">
             <h2
               class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface"
               data-i18n="faq_heading"
@@ -3514,7 +3562,7 @@
         <section
           class="py-section border-b border-light-outline-variant dark:border-dark-outline-variant"
         >
-          <div class="max-w-6xl mx-auto px-page-margin">
+          <div class="max-w-6xl mx-auto px-page-margin reveal">
             <div
               class="p-gutter-xl rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-xl"
             >

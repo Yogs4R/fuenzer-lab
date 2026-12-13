@@ -213,7 +213,7 @@ window.FZ_I18N = {
     'cta.4': 'View on GitHub',
     'footer.docs': 'Docs',
     'footer.1': 'Open source · Apache-2.0',
-    'meta.title': 'Fuenzer Lab — Multi-agent research team for student groups',
+    'meta.title': 'Fuenzer Lab | Multi-Agent Research Team',
     'meta.description':
       'A multi-agent research team for student groups that lives in your chat (Telegram, Discord, Slack) and your terminal, with a shared memory on an Archil disk. Open source, Apache-2.0.',
     'aria.theme': 'Toggle color theme',
@@ -229,7 +229,7 @@ window.FZ_I18N = {
     'aria.menu': 'Open menu',
   },
   id: {
-    'meta.title': 'Fuenzer Lab — Tim riset multi-agen untuk kelompok mahasiswa',
+    'meta.title': 'Fuenzer Lab | Multi-Agent Research Team',
     'meta.description':
       'Tim riset multi-agen untuk kelompok mahasiswa yang hadir di chat (Telegram, Discord, Slack) dan terminal, dengan memori bersama di disk Archil. Open source, Apache-2.0.',
     'aria.theme': 'Ganti tema warna',

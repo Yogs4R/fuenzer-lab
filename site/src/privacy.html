@@ -1,13 +1,9 @@
 <!doctype html>
-<html
-  lang="en"
-  data-title-en="Privacy policy · Fuenzer Lab"
-  data-title-id="Kebijakan privasi · Fuenzer Lab"
->
+<html lang="en" data-title-en="Fuenzer Lab | Privacy" data-title-id="Fuenzer Lab | Privacy">
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Privacy policy · Fuenzer Lab</title>
+    <title>Fuenzer Lab | Privacy</title>
     <meta
       content="How the Fuenzer Lab website and the self-hosted Fuenzer Lab software handle data."
       name="description"
@@ -15,10 +11,13 @@
     <meta content="#FAF9F6" name="theme-color" />
     <link href="https://lab.fuenzer.web.id/privacy" rel="canonical" />
 
-    <link href="assets/favicon-32.png" rel="icon" sizes="32x32" type="image/png" />
+    <link href="/favicon.ico" rel="icon" sizes="any" />
+    <link href="assets/icon-48.png" rel="icon" sizes="48x48" type="image/png" />
+    <link href="assets/icon-192.png" rel="icon" sizes="192x192" type="image/png" />
     <link href="assets/apple-touch-icon.png" rel="apple-touch-icon" />
     <script>
       (function () {
+        document.documentElement.classList.add('js');
         try {
           if (localStorage.getItem('fz-theme') === 'dark')
             document.documentElement.classList.add('dark');
