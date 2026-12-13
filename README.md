@@ -2,13 +2,14 @@
 
 > A multi-agent research team for student groups that lives in your chat (Telegram, Discord, Slack) and your terminal, with a shared memory on an [Archil](https://archil.com) disk.
 
+[![CI](https://github.com/Yogs4R/fuenzer-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/Yogs4R/fuenzer-lab/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 ![Node](https://img.shields.io/badge/node-%3E%3D22.19-brightgreen)
-![Status](https://img.shields.io/badge/status-work%20in%20progress-orange)
+![Status](https://img.shields.io/badge/status-beta-yellow)
 
 Built for the **Archil Holiday Hackathon** (#ArchilHolidayHack). Part of the [Fuenzer](https://fuenzer.web.id) ecosystem.
 
-> ⚠️ **Work in progress.** This repository is being built during the hackathon (Dec 11–15, 2026). The commands below describe the target behavior; check the [roadmap](#status--roadmap) for what already works.
+> **Beta.** Built during the hackathon (Dec 11–15, 2026). The CLI, the three chat bots, access control and the background service work and run on a VPS; see the [roadmap](#status--roadmap).
 
 ---
 
@@ -26,7 +27,7 @@ Fuenzer Lab gives each group a **Lab**: a team of AI agents with a shared, durab
 | **Researcher** | Searches [OpenAlex](https://openalex.org) (Indonesian + English queries) and **verifies every DOI with [Crossref](https://www.crossref.org)** |
 | **Analyst** | Writes Python for your CSV/XLSX and runs it **inside Archil** to produce statistics and charts |
 | **Writer** | Writes `report.md` and renders `report.docx` inside Archil. It may cite only verified references |
-| **Reviewer** *(stretch)* | Checks citations and numbers against `refs.json` and `stats.json` |
+| **Reviewer** *(planned)* | Checks citations and numbers against `refs.json` and `stats.json` |
 
 Every report ends with: *"AI-assisted draft. Review before submission."*
 
@@ -54,34 +55,43 @@ reports/           # v1/report.md, v1/report.docx, ...
 runs/<runId>/      # plan.json, trace.jsonl
 ```
 
+![Fuenzer Lab architecture: chat platforms and the terminal talk to one gateway process; its agents keep every Lab file on an Archil disk and run Python with disk.exec](./docs/img/architecture.png)
+
 See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for details, and [docs/CHANNELS.md](./docs/CHANNELS.md) to set up the Telegram, Discord, and Slack bots.
 
-## Quick start (target)
+## Quick start
 
 Requires **Node.js 22.19 or later** (needed by Archil's `disk` SDK).
 
 ```bash
-# Try it on your machine
-npx fuenzer-lab
-
-# Or install on a Linux/macOS VPS (ends with a running pm2/systemd service)
-curl -fsSL https://raw.githubusercontent.com/Yogs4R/fuenzer-lab/main/install.sh | bash
+git clone https://github.com/Yogs4R/fuenzer-lab.git && cd fuenzer-lab
+npm ci && npm run build
+node dist/cli.js onboard      # the setup wizard
 ```
+
+Once the package is on npm, `npx fuenzer-lab` does the same without a clone.
 
 The onboarding wizard asks for:
 
 - an **Archil API key** and region (`aws-us-east-1`, `aws-us-west-2`, `aws-eu-west-1`; serverless exec is available only in AWS regions)
-- a *fast* and a *smart* **LLM** (BYOK), each from any supported provider, e.g. a cheap model for search and a stronger one for analysis and writing
+- a *fast* and a *smart* **LLM** (BYOK), each from any supported provider, e.g. a cheap model for search and a stronger one for analysis and writing, plus an optional *backup* model
 - an optional **OpenAlex API key** and an email for the Crossref polite pool
-- the **channels** to enable (CLI, Telegram, Discord, Slack) and their tokens
+- the **channels** to enable (CLI, Telegram, Discord, Slack) and their tokens ([setup guide](./docs/CHANNELS.md))
+- whether to run the gateway as a background service (systemd or pm2)
 
-Then:
+Keys are saved to `~/.fuenzer-lab/.env` (mode 600). Then:
 
 ```bash
 fuenzer-lab doctor     # check keys, the LLM, and Archil
-fuenzer-lab gateway    # start all enabled chat channels
+fuenzer-lab gateway    # start all enabled chat channels in the foreground
 fuenzer-lab run "Social media use and student GPA" --data examples/survey.csv
 ```
+
+(From a clone, use `node dist/cli.js` in place of `fuenzer-lab`, or run `npm link` once.)
+
+### Run it on a VPS
+
+`fuenzer-lab service install` runs the gateway as a systemd (or pm2) service that restarts on failure and starts on boot; `status`, `logs -f`, `restart` and `update` manage it. With the GitHub Actions workflow in [`.github/workflows/ci.yml`](./.github/workflows/ci.yml), every push to `main` that passes CI is deployed to the VPS over SSH. See [docs/DEPLOY.md](./docs/DEPLOY.md).
 
 ## Commands
 
@@ -129,6 +139,13 @@ You bring your own keys. The main cost is LLM inference.
 - **OpenAlex:** free API key. **Crossref:** free.
 - **Hosting:** the gateway is one lightweight Node process. It runs on a laptop or a small VPS (1 vCPU / 1 GB RAM) and needs no public IP or open inbound port.
 
+## Limitations
+
+- Analysis covers descriptive statistics, correlations, group comparisons and charts on tabular data (CSV/XLSX). PDF, DOCX and TXT uploads are stored on the Lab disk but not analyzed yet.
+- Literature comes from OpenAlex metadata and abstracts, not full texts.
+- One gateway serves one operator's Archil account and LLM key; it is meant for the operator's own classes, not as a public bot.
+- The Archil Free plan allows 5 disks, so a free instance holds at most 5 Labs.
+
 ## Security and academic integrity
 
 - Secrets stay in `~/.fuenzer-lab/.env` (mode 600) or environment variables. They are never written to a Lab disk or logs.
@@ -143,7 +160,9 @@ You bring your own keys. The main cost is LLM inference.
 - [x] Core engine + `fuenzer-lab run`
 - [x] Onboarding wizard + `doctor`
 - [x] Telegram, Discord and Slack adapters, `gateway`, join codes for cross-platform Labs (tested live on a VPS)
-- [ ] Reviewer agent, service install (pm2/systemd), `install.sh`
+- [x] Access control (invite codes, admins, daily limits), friendly errors, backup LLM
+- [x] Background service (systemd/pm2), `update`, CI and SSH deploy
+- [ ] Reviewer agent, `install.sh`, npm release
 - [ ] Demo video
 
 Later: full-text reading plugin, WhatsApp, web dashboard, SINTA/Garuda sources.

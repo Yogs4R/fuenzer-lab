@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5b6472"/>
+    </marker>
+    <style>
+      .t{font-size:15px;fill:#1f2933;font-weight:600}
+      .s{font-size:12.5px;fill:#52606d}
+      .h{font-size:13px;fill:#52606d;font-weight:700;letter-spacing:.08em}
+      .l{stroke:#5b6472;stroke-width:1.6;fill:none;marker-end:url(#a)}
+      .lab{font-size:11.5px;fill:#52606d}
+      .mono{white-space:pre;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;fill:#1f2933}
+    </style>
+  </defs>
+  <rect width="1200" height="680" fill="#ffffff"/>
+
+  <!-- Users -->
+  <text x="40" y="48" class="h">STUDENTS</text>
+  <g>
+    <rect x="30" y="70" width="170" height="54" rx="10" fill="#e8f4fd" stroke="#2a9fd6"/>
+    <text x="115" y="96" text-anchor="middle" class="t">Telegram</text>
+    <text x="115" y="113" text-anchor="middle" class="s">group chat</text>
+    <rect x="30" y="140" width="170" height="54" rx="10" fill="#eef0fe" stroke="#5865f2"/>
+    <text x="115" y="166" text-anchor="middle" class="t">Discord</text>
+    <text x="115" y="183" text-anchor="middle" class="s">server channel</text>
+    <rect x="30" y="210" width="170" height="54" rx="10" fill="#f6eef6" stroke="#8a3d88"/>
+    <text x="115" y="236" text-anchor="middle" class="t">Slack</text>
+    <text x="115" y="253" text-anchor="middle" class="s">Socket Mode</text>
+    <rect x="30" y="280" width="170" height="54" rx="10" fill="#f1f3f5" stroke="#52606d"/>
+    <text x="115" y="306" text-anchor="middle" class="t">Terminal</text>
+    <text x="115" y="323" text-anchor="middle" class="s">fuenzer-lab run · labs</text>
+  </g>
+
+  <!-- Gateway -->
+  <rect x="250" y="30" width="520" height="620" rx="16" fill="#fafbfc" stroke="#9aa5b1" stroke-dasharray="6 5"/>
+  <text x="270" y="58" class="h">GATEWAY · one Node.js process (VPS or laptop)</text>
+
+  <rect x="275" y="78" width="200" height="100" rx="10" fill="#fff" stroke="#9aa5b1"/>
+  <text x="375" y="104" text-anchor="middle" class="t">Channel adapters</text>
+  <text x="375" y="124" text-anchor="middle" class="s">grammY · discord.js</text>
+  <text x="375" y="141" text-anchor="middle" class="s">Bolt · CLI</text>
+  <text x="375" y="162" text-anchor="middle" class="lab">uploads ≤ 20 MB, replies, files</text>
+
+  <rect x="545" y="78" width="200" height="100" rx="10" fill="#fff" stroke="#9aa5b1"/>
+  <text x="645" y="104" text-anchor="middle" class="t">Router</text>
+  <text x="645" y="124" text-anchor="middle" class="s">/lab new · join · /ask</text>
+  <text x="645" y="141" text-anchor="middle" class="s">access: invites, admins,</text>
+  <text x="645" y="158" text-anchor="middle" class="s">limits per day</text>
+
+  <rect x="275" y="200" width="200" height="56" rx="10" fill="#fff" stroke="#9aa5b1"/>
+  <text x="375" y="224" text-anchor="middle" class="t">state.db (SQLite)</text>
+  <text x="375" y="243" text-anchor="middle" class="s">Lab ↔ disk · channel bindings</text>
+
+  <rect x="275" y="290" width="470" height="200" rx="12" fill="#fff8ec" stroke="#e0a23b"/>
+  <text x="510" y="316" text-anchor="middle" class="t">Orchestrator</text>
+  <text x="510" y="334" text-anchor="middle" class="s">reads Lab memory · plans · updates memory</text>
+  <rect x="295" y="352" width="135" height="118" rx="9" fill="#fff" stroke="#e0a23b"/>
+  <text x="362" y="376" text-anchor="middle" class="t">Researcher</text>
+  <text x="362" y="396" text-anchor="middle" class="s">OpenAlex search</text>
+  <text x="362" y="413" text-anchor="middle" class="s">DOI check with</text>
+  <text x="362" y="430" text-anchor="middle" class="s">Crossref</text>
+  <text x="362" y="455" text-anchor="middle" class="lab">fast model</text>
+  <rect x="443" y="352" width="135" height="118" rx="9" fill="#fff" stroke="#e0a23b"/>
+  <text x="510" y="376" text-anchor="middle" class="t">Analyst</text>
+  <text x="510" y="396" text-anchor="middle" class="s">writes Python</text>
+  <text x="510" y="413" text-anchor="middle" class="s">stats + charts</text>
+  <text x="510" y="430" text-anchor="middle" class="s">run_python</text>
+  <text x="510" y="455" text-anchor="middle" class="lab">smart model</text>
+  <rect x="591" y="352" width="135" height="118" rx="9" fill="#fff" stroke="#e0a23b"/>
+  <text x="658" y="376" text-anchor="middle" class="t">Writer</text>
+  <text x="658" y="396" text-anchor="middle" class="s">report.md/.docx</text>
+  <text x="658" y="413" text-anchor="middle" class="s">cites only keys in</text>
+  <text x="658" y="430" text-anchor="middle" class="s">refs.json</text>
+  <text x="658" y="455" text-anchor="middle" class="lab">smart model</text>
+
+  <rect x="275" y="515" width="470" height="110" rx="12" fill="#fff" stroke="#9aa5b1"/>
+  <text x="510" y="540" text-anchor="middle" class="t">External APIs (called only by the gateway)</text>
+  <rect x="292" y="556" width="140" height="52" rx="8" fill="#f1f3f5" stroke="#cbd2d9"/>
+  <text x="362" y="578" text-anchor="middle" class="t">LLM (BYOK)</text>
+  <text x="362" y="596" text-anchor="middle" class="lab">fast · smart · backup</text>
+  <rect x="442" y="556" width="140" height="52" rx="8" fill="#f1f3f5" stroke="#cbd2d9"/>
+  <text x="512" y="578" text-anchor="middle" class="t">OpenAlex</text>
+  <text x="512" y="596" text-anchor="middle" class="lab">literature search</text>
+  <rect x="592" y="556" width="140" height="52" rx="8" fill="#f1f3f5" stroke="#cbd2d9"/>
+  <text x="662" y="578" text-anchor="middle" class="t">Crossref</text>
+  <text x="662" y="596" text-anchor="middle" class="lab">DOI verification</text>
+
+  <!-- Archil -->
+  <rect x="830" y="30" width="345" height="620" rx="16" fill="#eefaf3" stroke="#2f9e62"/>
+  <text x="850" y="58" class="h" style="fill:#1e6b43">ARCHIL (aws-us-east-1)</text>
+
+  <rect x="850" y="78" width="305" height="330" rx="12" fill="#fff" stroke="#2f9e62"/>
+  <text x="1002" y="104" text-anchor="middle" class="t">Lab disk · one per group</text>
+  <text x="1002" y="122" text-anchor="middle" class="s">shared memory, plain files</text>
+  <text x="872" y="152" class="mono">lab.json</text>
+  <text x="872" y="176" class="mono">inputs/     uploaded CSV, XLSX…</text>
+  <text x="872" y="200" class="mono">memory/     facts, decisions,</text>
+  <text x="872" y="218" class="mono">            conversation</text>
+  <text x="872" y="242" class="mono">research/   refs.json, .bib</text>
+  <text x="872" y="266" class="mono">analysis/   scripts, charts,</text>
+  <text x="872" y="284" class="mono">            stats.json</text>
+  <text x="872" y="308" class="mono">reports/    v1/, v2/ (md, docx)</text>
+  <text x="872" y="332" class="mono">runs/       plan, trace</text>
+  <text x="872" y="356" class="mono">.pylib/     pandas, matplotlib…</text>
+  <text x="1002" y="390" text-anchor="middle" class="lab">createDiskTools: read · write · list · grep</text>
+
+  <rect x="850" y="440" width="305" height="120" rx="12" fill="#fff" stroke="#2f9e62"/>
+  <text x="1002" y="468" text-anchor="middle" class="t">disk.exec · serverless microVM</text>
+  <text x="1002" y="490" text-anchor="middle" class="s">python:3.13 mounted on the Lab disk</text>
+  <text x="1002" y="510" text-anchor="middle" class="s">analysis, charts, DOCX rendering</text>
+  <text x="1002" y="530" text-anchor="middle" class="s">no outbound network needed</text>
+
+  <text x="1002" y="600" text-anchor="middle" class="s">Any member, any platform:</text>
+  <text x="1002" y="618" text-anchor="middle" class="s">same disk, same memory</text>
+
+  <!-- Arrows -->
+  <path class="l" d="M200 97 H240 V128 H270"/>
+  <path class="l" style="marker-end:none" d="M200 167 H240 V128"/>
+  <path class="l" style="marker-end:none" d="M200 237 H240 V128"/>
+  <path class="l" style="marker-end:none" d="M200 307 H240 V128"/>
+  <path class="l" d="M475 128 H540"/>
+  <path class="l" d="M590 178 V228 H480"/>
+  <path class="l" d="M690 178 V285"/>
+  <text x="700" y="240" class="lab">task +</text><text x="700" y="255" class="lab">Lab id</text>
+  <path class="l" d="M510 490 V510"/>
+  <path class="l" d="M745 320 H790 V200 H845"/>
+  <text x="800" y="192" class="lab">files</text>
+  <path class="l" d="M745 410 H800 V500 H845"/>
+  <text x="752" y="403" class="lab">exec</text>
+</svg>
