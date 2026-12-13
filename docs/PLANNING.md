@@ -87,7 +87,7 @@ Rule: **if a block runs > 2 h late, apply the cut list (§4) immediately.**
 - [ ] Verify all 4 eligibility items in an incognito window
 
 ## 3. Definition of done (submission)
-- [ ] `npx fuenzer-lab` → onboarding → `doctor` all green on a clean machine
+- [x] `npx fuenzer-lab` → onboarding → `doctor` all green on a clean machine (Windows 11 laptop, Node 24.22, Dec 13: Archil exec, Fireworks tool call, OpenAlex, Crossref all ✔)
 - [ ] Works on CLI, Telegram, Discord, Slack
 - [ ] Demo report: every citation is a verified DOI; charts embedded in DOCX
 - [ ] README states exactly how Archil is used (disks, `disk.exec`, `createDiskTools`)
