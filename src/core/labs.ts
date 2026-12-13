@@ -1,48 +1,24 @@
 import { randomBytes } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { basename, dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { configDir } from '../config/store.js';
-import { createLabDisk, getLabDisk, type LabDisk } from './archil.js';
+import { getLabDisk, createLabDisk, type LabDisk } from './archil.js';
 import type { Progress } from './progress.js';
+import { getState, type LabRow } from './state.js';
 
 /** Bump when python/ scripts change so existing Labs get the new copies. */
 const SCRIPTS_VERSION = 1;
 
-export interface LabInfo {
-  id: string;
-  title: string;
-  diskId: string;
-  created: string;
-  scriptsVersion: number;
-}
+export type LabInfo = LabRow;
 
 export interface Lab {
   info: LabInfo;
   disk: LabDisk;
 }
 
-// Local registry of Labs known to this gateway. D2 moves this into state.db together with
-// channel bindings and join codes (docs/ARCHITECTURE.md §5.1).
-interface Registry {
-  labs: LabInfo[];
-}
-
-const registryPath = () => join(configDir(), 'labs.json');
-
-async function readRegistry(): Promise<Registry> {
-  if (!existsSync(registryPath())) return { labs: [] };
-  return JSON.parse(await readFile(registryPath(), 'utf8')) as Registry;
-}
-
-async function writeRegistry(reg: Registry): Promise<void> {
-  await mkdir(configDir(), { recursive: true, mode: 0o700 });
-  await writeFile(registryPath(), JSON.stringify(reg, null, 2) + '\n');
-}
-
 export async function listLabs(): Promise<LabInfo[]> {
-  return (await readRegistry()).labs;
+  return getState().listLabs();
 }
 
 /** Find the python/ folder both from src/ (tsx) and from dist/ (published bundle). */
@@ -84,28 +60,58 @@ export async function createLab(title: string, progress?: Progress): Promise<Lab
   };
   await bootstrap(disk, progress);
   await disk.putJson('lab.json', { ...info, members: [], channels: [] });
-  const reg = await readRegistry();
-  reg.labs.push(info);
-  await writeRegistry(reg);
+  getState().addLab(info);
   return { info, disk };
 }
 
-/** Open a Lab by its short id, disk id, or (case-insensitive) title. */
-export async function openLab(ref: string, progress?: Progress): Promise<Lab> {
-  const reg = await readRegistry();
-  const needle = ref.toLowerCase();
-  const info = reg.labs.find(
-    (l) =>
-      l.id === ref || l.diskId === ref || `lab-${l.id}` === ref || l.title.toLowerCase() === needle,
-  );
-  if (!info) throw new Error(`No Lab named "${ref}". See \`fuenzer-lab labs list\`.`);
+async function open(info: LabInfo, progress?: Progress): Promise<Lab> {
   const disk = await getLabDisk(info.diskId);
   if (info.scriptsVersion !== SCRIPTS_VERSION) {
     await bootstrap(disk, progress);
     info.scriptsVersion = SCRIPTS_VERSION;
-    await writeRegistry(reg);
+    getState().updateLab(info.id, { scriptsVersion: SCRIPTS_VERSION });
   }
   return { info, disk };
+}
+
+/** Open a Lab by its id (chat path: the id comes from a channel binding). */
+export async function openLabById(id: string, progress?: Progress): Promise<Lab> {
+  const info = getState().getLab(id);
+  if (!info) throw new Error(`Lab ${id} not found`);
+  return open(info, progress);
+}
+
+/** Open a Lab by its short id, disk id, or (case-insensitive) title. CLI use only. */
+export async function openLab(ref: string, progress?: Progress): Promise<Lab> {
+  const info = getState().findLab(ref);
+  if (!info) throw new Error(`No Lab named "${ref}". See \`fuenzer-lab labs list\`.`);
+  return open(info, progress);
+}
+
+/** Delete the Lab's Archil disk and forget it locally. */
+export async function deleteLab(lab: Lab): Promise<void> {
+  await lab.disk.disk.delete();
+  getState().deleteLab(lab.info.id);
+}
+
+/** Record a linked chat in lab.json (human-readable; the binding itself lives in state.db). */
+export async function recordChannel(
+  lab: Lab,
+  platform: string,
+  channelId: string,
+  by: string,
+): Promise<void> {
+  const meta = (await lab.disk.getJson<Record<string, unknown>>('lab.json')) ?? {};
+  const channels = (meta.channels as { platform: string; channelId: string }[] | undefined) ?? [];
+  if (!channels.some((c) => c.platform === platform && c.channelId === channelId)) {
+    channels.push({
+      platform,
+      channelId,
+      linkedBy: by,
+      linkedAt: new Date().toISOString(),
+    } as never);
+  }
+  await lab.disk.putJson('lab.json', { ...meta, channels });
 }
 
 export const UPLOAD_EXTENSIONS = [
@@ -148,10 +154,7 @@ export async function saveUpload(lab: Lab, name: string, data: Buffer): Promise<
 
 /** Rename a Lab (registry and lab.json), e.g. to the report title after the first run. */
 export async function renameLab(lab: Lab, title: string): Promise<void> {
-  const reg = await readRegistry();
-  const entry = reg.labs.find((l) => l.id === lab.info.id);
-  if (entry) entry.title = title;
-  await writeRegistry(reg);
+  getState().updateLab(lab.info.id, { title });
   lab.info.title = title;
   const meta = (await lab.disk.getJson<Record<string, unknown>>('lab.json')) ?? {};
   await lab.disk.putJson('lab.json', { ...meta, title });

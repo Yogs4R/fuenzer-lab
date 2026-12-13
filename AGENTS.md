@@ -19,7 +19,7 @@ If code and docs disagree, update the docs in the same change, or ask.
 - TypeScript, ESM, Node **≥ 22.19** (required by `disk`). Bun is not a target.
 - `disk@1.20.0` (exact) + `@archildata/ai-sdk@0.0.37` + `ai@^7`. Upgrade `disk` and `@archildata/ai-sdk` together.
 - CLI: `commander`, `@clack/prompts`, `picocolors`. Channels: `grammY`, `discord.js` v14, `@slack/bolt` (Socket Mode).
-- `better-sqlite3` for local state, `zod` for config and tool schemas, `tsup` for the bundle.
+- Built-in `node:sqlite` for local state (no native build), `zod` for config and tool schemas, `tsup` for the bundle.
 - Python inside Archil only: exec with `baseImage: "python:3.13"` and `PYTHONPATH=.pylib`; pandas, matplotlib, scipy, python-docx, openpyxl are pip-installed into `.pylib/` on the Lab disk once (`bootstrap.sh`).
 
 ## Layout
@@ -33,6 +33,7 @@ npm install
 npm run typecheck      # tsc --noEmit
 npm run lint           # eslint
 npm run format         # prettier --write (format:check in CI)
+npm test               # node:test + tsx (state, router with a fake chat, citations)
 npm run build          # tsup → dist/cli.js
 npm run dev -- --help  # run the CLI from source with tsx
 npm run dev:cloud -- run "<question>" --data examples/survey.csv   # same, behind HTTPS_PROXY
@@ -42,7 +43,9 @@ npm run spike:cloud    # same, routed through HTTPS_PROXY (Claude Code cloud ses
 
 Default LLM for development: OpenRouter `deepseek/deepseek-v4.1-flash-1017` (budget: $5 total). Do not switch to pricier models without asking.
 
-No test runner yet. Keep this section updated when scripts change.
+Tests never call Archil, LLMs or chat platforms; they use in-memory fakes. Keep this section updated when scripts change.
+
+Chat bots cannot be tested from a cloud session (bot tokens cannot be proxy-injected); the maintainer runs `fuenzer-lab gateway` on a VPS. `doctor --quick` checks Archil, the LLM and the research APIs without creating a disk.
 
 In Claude Code cloud sessions, keys are injected by the network proxy, so set placeholders for the run: `ARCHIL_API_KEY=key-proxy-injected FZ_LLM_API_KEY=proxy-injected`. The `disk` SDK ignores `HTTPS_PROXY`; `scripts/dev/proxy.mjs` (used by `spike:cloud`) fixes that and is never part of the published CLI.
 
@@ -51,7 +54,7 @@ In Claude Code cloud sessions, keys are injected by the network proxy, so set pl
 **Architecture**
 - The gateway makes every external API call (LLM, OpenAlex, Crossref, chat platforms). Code running in Archil must not need outbound network access.
 - All generated code runs in Archil via `disk.exec`, never on the gateway host.
-- All Lab state lives as plain files on the Lab disk (ARCHITECTURE §5.2). Local `~/.fuenzer-lab/state.db` holds only channel bindings and join codes.
+- All Lab state lives as plain files on the Lab disk (ARCHITECTURE §5.2). Local `~/.fuenzer-lab/state.db` holds only the Lab registry (id → disk id), channel bindings, and join codes.
 - Resolve a Lab only from the server-side channel binding, never from user input.
 - Everything above `channels/` is platform-agnostic; platform limits belong inside each adapter.
 - Do not give agents `run_bash` or `delete_file` from `createDiskTools`; exec goes through `run_python` (timeout, truncation, logging).

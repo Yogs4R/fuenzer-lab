@@ -3,7 +3,7 @@
 display_information:
   name: Fuenzer Lab
   description: Your study group's research team (references, data analysis, reports)
-  background_color: "#1f2937"
+  background_color: '#1f2937'
 features:
   app_home:
     home_tab_enabled: false
@@ -19,7 +19,7 @@ features:
       should_escape: false
     - command: /ask
       description: Ask the research team
-      usage_hint: "find 10 references since 2019 about …"
+      usage_hint: 'find 10 references since 2019 about …'
       should_escape: false
     - command: /report
       description: Get the latest report

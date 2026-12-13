@@ -135,9 +135,8 @@ You bring your own keys. The main cost is LLM inference.
 - [x] Product, architecture, and planning docs ([PRD](./docs/PRD.md), [Architecture](./docs/ARCHITECTURE.md), [Planning](./docs/PLANNING.md))
 - [x] Day-0 spike: Archil disk, exec, file API, `createDiskTools`
 - [x] Core engine + `fuenzer-lab run`
-- [ ] Onboarding wizard + `doctor`
-- [ ] Telegram and Discord channels, cross-platform Labs
-- [ ] Slack channel
+- [x] Onboarding wizard + `doctor`
+- [x] Telegram, Discord and Slack adapters, `gateway`, join codes for cross-platform Labs (live test on a VPS pending)
 - [ ] Reviewer agent, service install (pm2/systemd), `install.sh`
 - [ ] Demo video
 

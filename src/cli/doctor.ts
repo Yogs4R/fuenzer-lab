@@ -1,0 +1,78 @@
+import { existsSync } from 'node:fs';
+import type { Command } from 'commander';
+import pc from 'picocolors';
+import type { Config, Secrets } from '../config/schema.js';
+import { loadConfig, loadSecrets, paths } from '../config/store.js';
+import * as c from './checks.js';
+
+interface Row {
+  name: string;
+  result: c.CheckResult | 'skip';
+}
+
+/** Run every check and print a ✔/✖ table. Returns true when nothing failed. */
+export async function runDoctor(opts: { quick?: boolean } = {}): Promise<boolean> {
+  const rows: Row[] = [];
+  const print = (r: Row) => {
+    const mark = r.result === 'skip' ? pc.dim('–') : r.result.ok ? pc.green('✔') : pc.red('✖');
+    const detail = r.result === 'skip' ? pc.dim('not enabled') : r.result.detail;
+    console.log(`${mark} ${r.name.padEnd(14)} ${detail}`);
+  };
+  const add = (name: string, result: c.CheckResult | 'skip') => {
+    const r = { name, result };
+    rows.push(r);
+    print(r);
+  };
+
+  add('Node', c.checkNode());
+  let config: Config;
+  try {
+    config = await loadConfig();
+    add('Config', {
+      ok: true,
+      detail: existsSync(paths.config()) ? paths.config() : 'defaults + env (no config.json)',
+    });
+  } catch (e) {
+    add('Config', { ok: false, detail: (e as Error).message });
+    return false;
+  }
+  const s: Secrets = loadSecrets();
+
+  const archil = await c.checkArchil(s.archilApiKey, config.archil.region);
+  add('Archil', archil);
+  if (archil.ok && !opts.quick) add('Archil exec', await c.checkArchilExec());
+
+  const [fast, smart, openalex, crossref] = await Promise.all([
+    c.checkLlm(config, s.llmApiKey, 'fast'),
+    config.llm.smartModel === config.llm.fastModel || opts.quick
+      ? Promise.resolve<'skip'>('skip')
+      : c.checkLlm(config, s.llmApiKey, 'smart'),
+    c.checkOpenAlex(config.research.mailto, s.openalexApiKey),
+    c.checkCrossref(config.research.mailto),
+  ]);
+  add('LLM (fast)', fast);
+  if (smart !== 'skip') add('LLM (smart)', smart);
+  add('OpenAlex', openalex);
+  add('Crossref', crossref);
+
+  const ch = config.channels;
+  add('Telegram', ch.telegram ? await c.checkTelegram(s.telegramBotToken) : 'skip');
+  add('Discord', ch.discord ? await c.checkDiscord(s.discordToken) : 'skip');
+  add('Slack', ch.slack ? await c.checkSlack(s.slackBotToken, s.slackAppToken) : 'skip');
+
+  const failed = rows.filter((r) => r.result !== 'skip' && !r.result.ok).length;
+  console.log(failed ? pc.red(`\n${failed} check(s) failed.`) : pc.green('\nAll checks passed.'));
+  return failed === 0;
+}
+
+export function registerDoctor(program: Command): void {
+  program
+    .command('doctor')
+    .description(
+      'Check Node, config, Archil (create → exec → delete a test disk), LLM, research APIs, bots',
+    )
+    .option('--quick', 'skip the Archil exec test and the second model check')
+    .action(async (opts: { quick?: boolean }) => {
+      process.exitCode = (await runDoctor(opts)) ? 0 : 1;
+    });
+}

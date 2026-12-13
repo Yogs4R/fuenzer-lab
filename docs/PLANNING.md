@@ -22,7 +22,7 @@ Rule: **if a block runs > 2 h late, apply the cut list (§4) immediately.**
 
 ### D0 — Fri night: spike and skeleton (≈ 4 h)
 - [x] Create an Archil API key; region: `aws-us-east-1`.
-- [ ] Join via the hackathon link (adds the $100 credits) and check whether the account moves to Developer limits (ARCHITECTURE §12, Q4).
+- [x] Join via the hackathon link (adds the $100 credits) and check whether the account moves to Developer limits (ARCHITECTURE §12, Q4). Credits confirmed Dec 12; plan limits still to verify.
 - [ ] Get a free OpenAlex API key; pick a Crossref `mailto`.
 - [x] Check npm name availability: `npm view fuenzer-lab` (fallback `@fuenzer/lab`). Free as of Dec 12.
 - [x] **Spike script** (`scripts/spike.ts`), answering ARCHITECTURE §12 (16/16 steps passed on Dec 12; results in ARCHITECTURE §8.1 and §12):
@@ -50,25 +50,26 @@ Rule: **if a block runs > 2 h late, apply the cut list (§4) immediately.**
 - [x] ✅ **Milestone:** a full run on `examples/survey.csv` → `reports/v1/report.docx`, 8–10 verified refs, 3+ charts. Commit + push. Passed Dec 12: 8/8 verified refs, 5 charts, ≈ 4 min; revise → `reports/v2` and memory questions also work from the CLI.
 
 ### D2 — Sun: onboarding and first two chat channels (≈ 12 h)
-- [ ] `cli/onboard.ts`: full wizard from ARCHITECTURE §7.3 (select, multiselect, password, live validation spinners)
-- [ ] `cli/doctor.ts`: checks with ✔/✖ table; test disk created and deleted
-- [ ] `core/state.ts` (SQLite: labs, bindings, join codes) + `core/labs.ts`
-- [ ] `core/router.ts`: `/lab new|join|status`, `/ask`, `/report`, `/refs`, `/files`, `/help`, mention = ask
-- [ ] `channels/telegram.ts` (grammY: commands, document upload, edit progress, sendDocument)
-- [ ] `channels/discord.ts` (slash command registration, attachments, deferred replies + edits)
-- [ ] `cli/gateway.ts`: start the enabled channels; graceful shutdown
-- [ ] Memory updates after each task (`facts.md`, `decisions.md`, `conversation.jsonl`)
-- [ ] "revise" intent: the Writer edits an existing report → `reports/v2`
-- [ ] ✅ **Milestone:** create a Lab in Telegram, upload a CSV, get the report → `/lab join` in Discord → "revise section 2 in English" → v2 delivered.
+- [x] `cli/onboard.ts`: full wizard from ARCHITECTURE §7.3 (select, multiselect, password, live validation spinners)
+- [x] `cli/doctor.ts`: checks with ✔/✖ table; test disk created and deleted (`--quick` skips the disk; passed Dec 13)
+- [x] `core/state.ts` (built-in `node:sqlite`: labs, bindings, join codes) + `core/labs.ts`
+- [x] `core/router.ts`: `/lab new|join|status`, `/ask`, `/report`, `/refs`, `/files`, `/help`, mention = ask
+- [x] `channels/telegram.ts` (grammY: commands, document upload, edit progress, sendDocument)
+- [x] `channels/discord.ts` (slash command registration, attachments, deferred replies + edits)
+- [x] `cli/gateway.ts`: start the enabled channels; graceful shutdown
+- [x] Memory updates after each task (`facts.md`, `decisions.md`, `conversation.jsonl`)
+- [x] "revise" intent: the Writer edits an existing report → `reports/v2`
+- [x] Tests (`npm test`): state, router with a fake chat (Telegram → Discord join, upload, ask, busy lock), citations, upload names.
+- [ ] ✅ **Milestone:** create a Lab in Telegram, upload a CSV, get the report → `/lab join` in Discord → "revise section 2 in English" → v2 delivered. Code done and simulated in tests; live test runs on the maintainer's VPS (bot tokens cannot be used from the cloud dev session).
 
 ### D3 — Mon: Slack, polish, docs, video (≈ 15 h)
-- [ ] `channels/slack.ts` (Bolt Socket Mode, slash commands, `files.uploadV2`)
+- [x] `channels/slack.ts` (Bolt Socket Mode, slash commands, `files.uploadV2`), written in D2; live test on the VPS
 - [ ] Reviewer agent (P1), only if Slack is done by 13:00
 - [ ] `cli/labs.ts`: `list`, `pull`, `delete`
 - [ ] Error UX: friendly messages for missing keys, rate limits, exec failures
 - [ ] README (see §5), architecture diagram PNG, `.env.example`, LICENSE (Apache-2.0)
 - [ ] `npm publish --dry-run`; test `npx` from a clean folder/user
-- [ ] Graceful shutdown (SIGINT/SIGTERM) in the gateway (P0)
+- [x] Graceful shutdown (SIGINT/SIGTERM) in the gateway (P0)
 - [ ] **P1, start only after Slack works:** service step in the wizard + `src/service/` (pm2 via programmatic API, systemd unit), wrapper commands `status/logs/restart/stop/update` (ARCHITECTURE §13.3–13.5), ≈ 2–3 h
 - [ ] **P1:** `install.sh` (Node check/install via fnm, user npm prefix, `npm i -g`, launch wizard), ≈ 1 h; test on a fresh VPS user
 - [ ] Deploy the gateway to the VPS with the new flow (or manually if P1 was cut); confirm the bots survive a restart and a VPS reboot

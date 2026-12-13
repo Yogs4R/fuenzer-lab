@@ -1,14 +1,35 @@
+import './warnings.js';
 import { Command } from 'commander';
+import pc from 'picocolors';
 import pkg from '../../package.json' with { type: 'json' };
+import { existsSync } from 'node:fs';
+import { paths } from '../config/store.js';
+import { registerDoctor } from './doctor.js';
+import { registerGateway } from './gateway.js';
 import { registerLabs } from './labs.js';
+import { registerOnboard, runOnboard } from './onboard.js';
 import { registerRun } from './run.js';
 
 const program = new Command();
 
 program.name('fuenzer-lab').description(pkg.description).version(pkg.version, '-v, --version');
 
+registerOnboard(program);
+registerDoctor(program);
 registerRun(program);
 registerLabs(program);
-// onboard, doctor, gateway, service: D2–D3 (docs/PLANNING.md §2).
+registerGateway(program);
 
-await program.parseAsync(process.argv);
+// No command: first run → wizard, otherwise help.
+program.action(async () => {
+  if (!existsSync(paths.config()) && process.stdin.isTTY) await runOnboard();
+  else program.help();
+});
+
+try {
+  await program.parseAsync(process.argv);
+} catch (e) {
+  console.error(pc.red(`✖ ${(e as Error).message}`));
+  if (process.env.FZ_DEBUG) console.error(e);
+  process.exit(1);
+}

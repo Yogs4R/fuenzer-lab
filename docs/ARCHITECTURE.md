@@ -48,7 +48,7 @@
 | Telegram | `grammY` | Light, typed, long-polling (no public URL needed) |
 | Discord | `discord.js` v14 | Slash commands, attachments, message edits |
 | Slack | `@slack/bolt` (Socket Mode) | No public URL needed |
-| Local state | `better-sqlite3` | Channel ↔ Lab bindings, join codes (tiny, embedded) |
+| Local state | Built-in `node:sqlite` | Lab registry, channel ↔ Lab bindings, join codes (tiny, embedded, no native build) |
 | Validation | `zod` | Config, tool inputs, agent outputs |
 | Build | `tsup` → single ESM bundle, `bin: fuenzer-lab` | Fast `npx` start |
 | Python (inside Archil) | `baseImage: "python:3.13"` + pandas, matplotlib, scipy, python-docx | Analysis, charts, report rendering (the default exec image does not document Python) |
@@ -73,7 +73,7 @@ fuenzer-lab/
 │  │  ├─ pm2.ts
 │  │  └─ systemd.ts
 │  ├─ channels/
-│  │  ├─ types.ts          # Channel interface, IncomingMessage, OutgoingMessage
+│  │  ├─ types.ts          # Channel, IncomingMessage, Responder
 │  │  ├─ telegram.ts
 │  │  ├─ discord.ts
 │  │  ├─ slack.ts
@@ -119,24 +119,30 @@ fuenzer-lab/
 ```ts
 interface IncomingMessage {
   platform: 'cli' | 'telegram' | 'discord' | 'slack';
-  channelId: string;          // chat/group/channel id
+  channelId: string;          // chat/group/channel id (the binding key)
   userId: string; userName: string;
   text: string;
   command?: { name: string; args: string };
   files: { name: string; mime: string; size: number; fetch(): Promise<Buffer> }[];
-  replyToBot: boolean;
+  addressedToBot: boolean;    // mention, reply to the bot, or DM
+  respond: Responder;         // built per message by the adapter
+}
+
+interface Responder {
+  reply(text: string): Promise<MessageHandle>;
+  edit(handle: MessageHandle, text: string): Promise<void>;   // live progress
+  sendFile(file: { name: string; data: Buffer }): Promise<void>;
 }
 
 interface Channel {
   start(onMessage: (m: IncomingMessage) => Promise<void>): Promise<void>;
-  reply(channelId: string, text: string): Promise<MessageHandle>;
-  edit(handle: MessageHandle, text: string): Promise<void>;   // live progress
-  sendFile(channelId: string, file: { name: string; data: Buffer }): Promise<void>;
   stop(): Promise<void>;
 }
 ```
 
-All four adapters implement `Channel`; everything above this line is platform-agnostic. Platform limits (message length, edit rate) are handled inside each adapter, e.g. progress edits throttled to 1 per 1.5 s.
+The `Responder` travels with each message, so platform reply mechanics stay inside the adapter: Discord slash commands answer through the deferred interaction (`editReply`, then `followUp`), Slack replies in the thread of the mention, Telegram replies to the message. `core/router.ts` (platform-agnostic) turns messages into Lab operations; adapters split long text (Telegram 4096, Discord 2000, Slack 3500 chars) and the router throttles progress edits to 1 per 1.5 s. The gateway hands each message to the router without awaiting it, so a 4-minute run never blocks other chats; one request runs per Lab at a time.
+
+Ordinary group messages are ignored unless they carry a file (saved to `inputs/` when the chat is bound) or address the bot. Telegram needs privacy mode off to see uploads in groups; Discord needs the Message Content intent; Slack handles mentions, DMs and uploads in one `message` handler (no separate `app_mention` handler, to avoid duplicates).
 
 ## 5. Lab = one Archil disk
 
@@ -144,6 +150,8 @@ All four adapters implement `Channel`; everything above this line is platform-ag
 1. `/lab new "<title>"` → `const { disk } = await archil.createDisk({ name: "lab-<shortid>" })` → run `python/bootstrap.sh` via `disk.exec` → write `lab.json` → bind the current channel in SQLite → return a **join code** (e.g. `FZ-7K3Q`).
 2. `/lab join FZ-7K3Q` on another platform/channel → binds that channel to the same Lab.
 3. Every message in a bound channel resolves to `labId → disk` via SQLite, then `archil.getDisk(diskId)` (disk IDs look like `dsk-…`).
+
+`~/.fuenzer-lab/state.db` (`core/state.ts`) has three tables: `labs` (id, title, disk id, created, scripts version), `bindings` (platform + channel id → lab id), and `join_codes` (`FZ-` + 4 characters without look-alikes such as 0/O/1/I/L; valid 7 days; `/lab code reset` revokes the old code). An old `labs.json` registry is migrated on first start.
 
 ### 5.2 Disk layout (`/mnt/archil/`, the working directory of `disk.exec`)
 ```
@@ -367,8 +375,7 @@ Both end in the same wizard (`fuenzer-lab onboard`) and the same result: a perma
 2. Check Node ≥ 22.19. If missing or older, offer to install the latest Node 22 LTS (or newer LTS) user-locally via `fnm`; no sudo.
 3. Set a user-level npm prefix (`~/.local`) if the global prefix is not writable, and add `~/.local/bin` to PATH in the shell rc.
 4. `npm i -g fuenzer-lab@latest` (permanent path, not the npx cache).
-5. If `better-sqlite3` has no prebuilt binary, print the exact command for `build-essential` + `python3`.
-6. `exec fuenzer-lab onboard </dev/tty` (keeps the wizard interactive under `curl | bash`).
+5. `exec fuenzer-lab onboard </dev/tty` (keeps the wizard interactive under `curl | bash`).
 
 Flags: `--version <x>`, `--skip-onboard`, `--uninstall`. Script size target: < 200 lines, `set -euo pipefail`, every step echoed.
 
@@ -453,7 +460,6 @@ WantedBy=multi-user.target
 ### 13.6 VPS requirements
 - Linux VPS (e.g. Ubuntu 22.04+); **1 vCPU / 1 GB RAM** is enough.
 - **Node 22.19 or later** (installed by `install.sh` if missing).
-- `build-essential` + `python3` only if `better-sqlite3` must compile.
 - **No domain, public IP, or open inbound port**: Telegram long polling, Slack Socket Mode, and the Discord gateway are all outbound. The firewall can block everything inbound except SSH.
 - Run as a non-root user; config/state live in `~/.fuenzer-lab/`.
 
