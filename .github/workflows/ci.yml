@@ -9,6 +9,7 @@ on:
   pull_request:
     paths-ignore: ['**.md', 'docs/**', 'LICENSE']
   workflow_dispatch:
+  workflow_call: # used by auto-release.yml before publishing
 
 permissions:
   contents: read

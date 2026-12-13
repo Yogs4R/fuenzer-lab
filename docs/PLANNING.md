@@ -81,7 +81,7 @@ Rule: **if a block runs > 2 h late, apply the cut list (§4) immediately.**
 - [ ] Record the demo video (script in §6) by **21:00**, using the VPS-hosted gateway; edit + upload as unlisted by **23:59**
 
 ### D4 — Tue morning: ship (by 12:00)
-- [ ] Final `npm publish`; tag `v0.1.0`; GitHub release notes
+- [ ] Tag `v0.1.0` (`npm version 0.1.0`, push with tags): `auto-release.yml` runs CI, publishes to npm (needs the `NPM_TOKEN` secret) and writes the GitHub release notes from Conventional Commits ([RELEASING.md](./RELEASING.md))
 - [ ] YouTube link in the README
 - [ ] X post (template in §7), tagging @archildata + #ArchilHolidayHack, with repo + video links
 - [ ] Verify all 4 eligibility items in an incognito window
