@@ -144,6 +144,19 @@ describe('access control', () => {
     assert.equal(admin.replies.at(-1), 'done');
   });
 
+  it("does not count admin requests against the group's daily limit", async () => {
+    const inv = state.createInvite({ maxUses: 5, days: 14 });
+    const g = chat('telegram', 'g1', 'u1');
+    await router.handle(g.send(`/lab new Lab ${inv.code}`));
+    const admin = chat('telegram', 'g1', 'admin');
+    for (let i = 0; i < 3; i++) await router.handle(admin.send(`/ask check ${i}`));
+    await router.handle(g.send('/ask one'));
+    await router.handle(g.send('/ask two'));
+    assert.equal(g.replies.at(-1), 'done');
+    await router.handle(g.send('/ask three'));
+    assert.match(g.replies.at(-1)!, /used its 2 requests/);
+  });
+
   it('leaves a group that added the bot but never created or joined a Lab', async () => {
     mock.timers.enable({ apis: ['setTimeout'] });
     try {

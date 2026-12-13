@@ -43,15 +43,15 @@ export class Access {
     return new Intl.DateTimeFormat('en-CA', { timeZone: this.cfg.timezone }).format(now);
   }
 
-  /** Count a run if the Lab is under its daily limit. Admins are not limited. */
+  /**
+   * Count a run if the Lab is under its daily limit. Admins are neither limited nor counted,
+   * so checking a group's Lab does not use up the group's requests. Labs are still capped
+   * for admins (maxLabs), since that limit protects the Archil disk quota.
+   */
   takeRun(labId: string, platform: string, userId: string, now = new Date()): boolean {
+    if (this.isAdmin(platform, userId)) return true;
     const day = this.today(now);
-    if (
-      !this.isAdmin(platform, userId) &&
-      this.state.runsOn(labId, day) >= this.cfg.maxRunsPerLabPerDay
-    ) {
-      return false;
-    }
+    if (this.state.runsOn(labId, day) >= this.cfg.maxRunsPerLabPerDay) return false;
     this.state.addRun(labId, day);
     return true;
   }
