@@ -64,8 +64,12 @@ See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for details, and [docs/CHANNE
 Requires **Node.js 22.19 or later** (needed by Archil's `disk` SDK).
 
 ```bash
-# Try it on a machine that has Node.js
+# Try it without installing (prefix every command with npx: npx fuenzer-lab doctor)
 npx fuenzer-lab
+
+# Or install it to use the fuenzer-lab command directly
+npm install -g fuenzer-lab
+fuenzer-lab
 
 # Or install on a Linux/macOS server (installs Node 22 with fnm if needed, no sudo)
 curl -fsSL https://raw.githubusercontent.com/Yogs4R/fuenzer-lab/main/install.sh | bash
