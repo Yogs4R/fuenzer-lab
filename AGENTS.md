@@ -43,6 +43,8 @@ npm run spike:cloud    # same, routed through HTTPS_PROXY (Claude Code cloud ses
 
 Default LLM for development: OpenRouter `deepseek/deepseek-v4.1-flash-1017` (budget: $5 total). Do not switch to pricier models without asking.
 
+CI (`.github/workflows/ci.yml`) runs typecheck, lint, format:check, test, build and `npm pack --dry-run`; on `main` it then deploys to the VPS over SSH (`fuenzer-lab update`, see docs/DEPLOY.md). Keep the workflow in step when scripts change.
+
 Tests never call Archil, LLMs or chat platforms; they use in-memory fakes. Keep this section updated when scripts change.
 
 Chat bots cannot be tested from a cloud session (bot tokens cannot be proxy-injected); the maintainer runs `fuenzer-lab gateway` on a VPS. `doctor --quick` checks Archil, the LLM and the research APIs without creating a disk.

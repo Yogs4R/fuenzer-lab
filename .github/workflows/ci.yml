@@ -1,0 +1,106 @@
+name: CI
+
+# CI runs on every push and pull request. On a push to main, once CI passes,
+# the deploy job updates the gateway on the VPS over SSH (docs/DEPLOY.md).
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**', 'LICENSE']
+  pull_request:
+    paths-ignore: ['**.md', 'docs/**', 'LICENSE']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Typecheck, lint, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+      - run: npm run build
+      - name: CLI starts
+        run: node dist/cli.js --help
+      - name: Package contents
+        run: npm pack --dry-run
+
+  deploy:
+    name: Deploy to the VPS
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # One deploy at a time; a newer push waits instead of cancelling a running update.
+    concurrency:
+      group: deploy-vps
+      cancel-in-progress: false
+    env:
+      VPS_HOST: ${{ secrets.VPS_HOST }}
+      VPS_USER: ${{ secrets.VPS_USER }}
+      VPS_PORT: ${{ secrets.VPS_PORT }}
+      VPS_APP_DIR: ${{ secrets.VPS_APP_DIR }}
+    steps:
+      - name: Check deploy secrets
+        id: cfg
+        env:
+          HAS_KEY: ${{ secrets.VPS_SSH_KEY != '' }}
+        run: |
+          if [ -z "$VPS_HOST" ] || [ -z "$VPS_USER" ] || [ "$HAS_KEY" != "true" ]; then
+            echo "::notice::Deploy skipped: set VPS_HOST, VPS_USER and VPS_SSH_KEY (docs/DEPLOY.md)."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up SSH
+        if: steps.cfg.outputs.ok == 'true'
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          if [ -n "$KNOWN_HOSTS" ]; then
+            printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else
+            echo "::warning::VPS_KNOWN_HOSTS is not set; trusting the host key found now (ssh-keyscan)."
+            ssh-keyscan -p "${VPS_PORT:-22}" -H "$VPS_HOST" > ~/.ssh/known_hosts 2>/dev/null
+          fi
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Update and restart the gateway
+        if: steps.cfg.outputs.ok == 'true'
+        run: |
+          ssh -i ~/.ssh/deploy_key -p "${VPS_PORT:-22}" \
+            -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20 \
+            "$VPS_USER@$VPS_HOST" \
+            "APP_DIR='${VPS_APP_DIR:-~/fuenzer-lab}' SHA='${GITHUB_SHA}' bash -ls" <<'REMOTE'
+          set -euo pipefail
+          cd "$(eval echo "$APP_DIR")"
+          echo "Deploying ${SHA:0:7} in $(pwd)"
+          node dist/cli.js update
+          test "$(git rev-parse HEAD)" = "$SHA" || echo "Note: HEAD is $(git rev-parse --short HEAD) (a newer commit was pulled)"
+          sleep 10
+          node dist/cli.js status | tee /tmp/fz-status.txt
+          grep -q running /tmp/fz-status.txt || { node dist/cli.js logs -n 40 || true; exit 1; }
+          REMOTE
+
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

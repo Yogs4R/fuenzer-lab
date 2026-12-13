@@ -75,6 +75,7 @@ Rule: **if a block runs > 2 h late, apply the cut list (§4) immediately.**
 - [ ] `npm publish --dry-run`; test `npx` from a clean folder/user
 - [x] Graceful shutdown (SIGINT/SIGTERM) in the gateway (P0)
 - [x] **P1, start only after Slack works:** service step in the wizard + `src/service/` (pm2 CLI, systemd unit), wrapper commands `status/logs/restart/stop/update` (ARCHITECTURE §13.3–13.5). pm2 lifecycle tested in a container Dec 13; systemd needs a real VPS.
+- [x] CI/CD (`.github/workflows/ci.yml`): typecheck, lint, format, tests, build and `npm pack --dry-run` on every push/PR; on `main` a deploy job SSHes to the VPS and runs `fuenzer-lab update` (skipped until the `VPS_*` secrets are set; guide in [DEPLOY.md](./DEPLOY.md)).
 - [ ] **P1:** `install.sh` (Node check/install via fnm, user npm prefix, `npm i -g`, launch wizard), ≈ 1 h; test on a fresh VPS user
 - [ ] Deploy the gateway to the VPS with the new flow (or manually if P1 was cut); confirm the bots survive a restart and a VPS reboot
 - [ ] Record the demo video (script in §6) by **21:00**, using the VPS-hosted gateway; edit + upload as unlisted by **23:59**

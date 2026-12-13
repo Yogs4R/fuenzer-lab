@@ -474,3 +474,7 @@ WantedBy=multi-user.target
 npm i -g fuenzer-lab && fuenzer-lab onboard   # choose "Later" at the service step
 fuenzer-lab gateway                           # foreground
 ```
+
+### 13.9 Continuous deploy
+
+`.github/workflows/ci.yml` runs the checks on every push and pull request. On `main`, after they pass, a deploy job connects to the VPS over SSH with a dedicated key from the repository secrets and runs `fuenzer-lab update` (13.5), then fails if the service is not running. Nothing but the SSH key crosses GitHub; bot and API keys stay in `~/.fuenzer-lab/.env`. Setup: [DEPLOY.md](./DEPLOY.md).
