@@ -27,7 +27,7 @@ This Code of Conduct applies in all project spaces (issues, pull requests, discu
 
 ## Reporting
 
-Report unacceptable behavior privately to the maintainer listed in [CONTRIBUTORS.md](./CONTRIBUTORS.md), through the contact on their GitHub profile. Reports are handled confidentially. Security problems go through [SECURITY.md](./SECURITY.md) instead.
+Report unacceptable behavior privately by email to **fuenzerofficial@gmail.com**. Reports are handled confidentially. Security problems go through [SECURITY.md](./SECURITY.md) instead.
 
 ## Enforcement
 
