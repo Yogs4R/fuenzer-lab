@@ -43,7 +43,7 @@ const T = {
       '/lab new "Judul" — buat Lab baru (disk Archil) untuk chat ini',
       '/lab join FZ-XXXX — sambungkan chat ini ke Lab yang sudah ada',
       '/lab status — ringkasan Lab dan kode gabung',
-      '/lab code reset — buat kode gabung baru',
+      '/lab code reset — buat kode gabung baru (admin)',
       '/lab model — lihat/ganti model AI Lab ini',
       '/whoami — ID kamu (untuk admin)',
       '/ask <pertanyaan> — atau mention/balas bot',
@@ -89,6 +89,8 @@ const T = {
     noReport: 'Belum ada laporan. Minta dulu, mis.: /ask tulis laporan.',
     noRefs: 'Belum ada referensi terverifikasi.',
     emptyAsk: 'Tulis pertanyaannya, mis.: /ask cari 10 referensi tentang media sosial dan IPK.',
+    currentCode: (c: string) =>
+      `Kode gabung Lab ini: ${c}. Admin dapat membuat kode baru dengan /lab code reset.`,
     newCode: (c: string) =>
       `Kode gabung baru: ${c} (berlaku 7 hari). Kode lama tidak berlaku lagi.`,
     noPresets: 'Admin belum menyediakan pilihan model. Lab ini memakai model bawaan.',
@@ -107,7 +109,7 @@ const T = {
       '/lab new "Title" — create a Lab (an Archil disk) for this chat',
       '/lab join FZ-XXXX — link this chat to an existing Lab',
       '/lab status — Lab summary and join code',
-      '/lab code reset — new join code',
+      '/lab code reset — new join code (admins)',
       '/lab model — show or change the AI model of this Lab',
       '/whoami — your user id (for admins)',
       '/ask <question> — or mention / reply to the bot',
@@ -153,6 +155,8 @@ const T = {
     noReport: 'No report yet. Ask for one first, e.g. /ask write the report.',
     noRefs: 'No verified references yet.',
     emptyAsk: 'Add your question, e.g. /ask find 10 references about social media and GPA.',
+    currentCode: (c: string) =>
+      `This Lab's join code: ${c}. Admins can make a new one with /lab code reset.`,
     newCode: (c: string) => `New join code: ${c} (valid 7 days). The old code no longer works.`,
     noPresets: 'The admin has not set up model choices. This Lab uses the default models.',
     modelList: (cur: string, list: string) =>
@@ -377,6 +381,15 @@ export class Router {
           await r.reply(this.t.needLab);
           return;
         }
+        const current = state.activeJoinCode(row.id);
+        if (rest[0]?.toLowerCase() !== 'reset' && current) {
+          await r.reply(this.t.currentCode(current.code));
+          return;
+        }
+        if (!this.mayManage(m)) {
+          await r.reply(this.t.adminOnly);
+          return;
+        }
         await r.reply(this.t.newCode(state.newJoinCode(row.id)));
         return;
       }
@@ -402,7 +415,12 @@ export class Router {
           await r.reply(this.t.needLab);
           return;
         }
-        await r.reply(await this.model(row.id, (rest[0] ?? '').toLowerCase()));
+        const choice = (rest[0] ?? '').toLowerCase();
+        if (choice && !this.mayManage(m)) {
+          await r.reply(this.t.adminOnly);
+          return;
+        }
+        await r.reply(await this.model(row.id, choice));
         return;
       }
       case 'status': {
@@ -427,6 +445,13 @@ export class Router {
       err instanceof Error ? (err.stack ?? err.message) : err,
     );
     return friendlyError(err, this.deps.language, ref);
+  }
+
+  /** Resetting a join code or changing the model affects everyone in a Lab (possibly a public
+   * demo Lab), so with access control on only admins may do it. */
+  private mayManage(m: IncomingMessage): boolean {
+    const access = this.deps.access;
+    return !access || access.limits.mode === 'open' || access.isAdmin(m.platform, m.userId);
   }
 
   private key(m: IncomingMessage): string {

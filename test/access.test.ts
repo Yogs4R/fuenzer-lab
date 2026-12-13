@@ -122,6 +122,28 @@ describe('access control', () => {
     assert.equal(state.getInvite(code!)?.label, 'Kelas B');
   });
 
+  it('lets only admins reset the join code or change the model of a Lab', async () => {
+    const admin = chat('telegram', 'g1', 'admin');
+    await router.handle(admin.send('/lab new "Demo Lab"'));
+    const lab = state.labFor('telegram', 'g1')!;
+    const code = state.activeJoinCode(lab.id)!.code;
+
+    const student = chat('telegram', 'g1', 'u1');
+    await router.handle(student.send('/lab code'));
+    assert.match(student.replies.at(-1)!, new RegExp(code));
+    await router.handle(student.send('/lab code reset'));
+    assert.match(student.replies.at(-1)!, /admins only/);
+    assert.equal(state.activeJoinCode(lab.id)!.code, code);
+    await router.handle(student.send('/lab model kuat'));
+    assert.match(student.replies.at(-1)!, /admins only/);
+    await router.handle(student.send('/lab model'));
+    assert.doesNotMatch(student.replies.at(-1)!, /admins only/);
+
+    await router.handle(admin.send('/lab code reset'));
+    assert.match(admin.replies.at(-1)!, /New join code/);
+    assert.notEqual(state.activeJoinCode(lab.id)!.code, code);
+  });
+
   it('enforces the Lab limit', async () => {
     const admin = chat('telegram', 'g1', 'admin');
     await router.handle(admin.send('/lab new A'));
