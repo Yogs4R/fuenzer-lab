@@ -82,9 +82,8 @@ window.FZ_I18N = {
     'platforms.1':
       'Start in Telegram, link Discord or Slack with a join code (<code>/lab join FZ-XXXX</code>), and pull files from the terminal. Same disk, same memory.',
     'platforms.2': 'group chat',
-    'platforms.3': 'Screenshot coming soon',
     'platforms.4':
-      'Upload <code>survey.csv</code> and receive <code>report.docx</code> plus the generated PNG charts.',
+      'Upload <code>survey.csv</code> and receive <code>report.docx</code> plus 5 generated PNG charts.',
     'platforms.5': 'server channel',
     'platforms.6':
       'Check <code>/lab status</code>, share join code <code>FZ-XXXX</code>, and download <code>report-v2.docx</code>.',
@@ -213,9 +212,6 @@ window.FZ_I18N = {
     'cta.3': 'Quick start',
     'cta.4': 'View on GitHub',
     'footer.docs': 'Docs',
-    'footer.security': 'Security',
-    'footer.conduct': 'Code of conduct',
-    'footer.copy': '© 2026 Fuenzer Lab · built for #ArchilHolidayHack',
     'footer.1': 'Open source · Apache-2.0',
     'meta.title': 'Fuenzer Lab — Multi-agent research team for student groups',
     'meta.description':
@@ -225,6 +221,11 @@ window.FZ_I18N = {
     'aria.star': 'Star fuenzer-lab on GitHub',
     copied: 'Copied',
     nav_faq: 'FAQ',
+    'byom.note':
+      'Logos are trademarks of their owners and show compatibility only; no endorsement is implied.',
+    'footer.privacy': 'Privacy policy',
+    'footer.tos': 'Terms of service',
+    'legal.back': 'Back to home',
   },
   id: {
     'meta.title': 'Fuenzer Lab — Tim riset multi-agen untuk kelompok mahasiswa',
@@ -315,9 +316,8 @@ window.FZ_I18N = {
     'platforms.1':
       'Mulai di Telegram, hubungkan Discord atau Slack dengan kode gabung (<code>/lab join FZ-XXXX</code>), lalu tarik file dari terminal. Disk yang sama, memori yang sama.',
     'platforms.2': 'grup chat',
-    'platforms.3': 'Screenshot segera hadir',
     'platforms.4':
-      'Unggah <code>survey.csv</code> lalu terima <code>report.docx</code> beserta grafik PNG yang dihasilkan.',
+      'Unggah <code>survey.csv</code> lalu terima <code>report.docx</code> beserta 5 grafik PNG yang dihasilkan.',
     'platforms.5': 'channel server',
     'platforms.6':
       'Cek <code>/lab status</code>, bagikan kode gabung <code>FZ-XXXX</code>, dan unduh <code>report-v2.docx</code>.',
@@ -446,9 +446,11 @@ window.FZ_I18N = {
     'cta.3': 'Mulai cepat',
     'cta.4': 'Lihat di GitHub',
     'footer.docs': 'Dokumentasi',
-    'footer.security': 'Keamanan',
-    'footer.conduct': 'Kode etik',
-    'footer.copy': '© 2026 Fuenzer Lab · dibuat untuk #ArchilHolidayHack',
     'footer.1': 'Open source · Apache-2.0',
+    'byom.note':
+      'Logo adalah merek dagang milik pemiliknya masing-masing dan hanya menunjukkan kompatibilitas, bukan dukungan resmi.',
+    'footer.privacy': 'Kebijakan privasi',
+    'footer.tos': 'Ketentuan layanan',
+    'legal.back': 'Kembali ke beranda',
   },
 };
