@@ -10,6 +10,7 @@ const BOT_COMMANDS = [
   { command: 'report', description: 'Latest report (DOCX)' },
   { command: 'refs', description: 'DOI-verified references' },
   { command: 'files', description: 'Files in this Lab' },
+  { command: 'whoami', description: 'Your user id (for admins)' },
   { command: 'help', description: 'How to use Fuenzer Lab' },
 ];
 
@@ -36,9 +37,28 @@ export class TelegramChannel implements Channel {
       const m = this.toIncoming(ctx, me.id, me.username ?? '');
       if (m) await onMessage(m);
     });
+    // The bot was added to a group: the router decides whether it may stay (core/access.ts).
+    bot.on('my_chat_member', async (ctx) => {
+      const u = ctx.myChatMember;
+      const joined =
+        ['member', 'administrator'].includes(u.new_chat_member.status) &&
+        ['left', 'kicked'].includes(u.old_chat_member.status);
+      if (!joined || u.chat.type === 'private') return;
+      await onMessage({
+        platform: 'telegram',
+        channelId: String(u.chat.id),
+        userId: String(u.from.id),
+        userName: u.from.username ?? u.from.first_name,
+        text: '',
+        files: [],
+        addressedToBot: false,
+        event: 'added',
+        respond: this.responder(u.chat.id, true),
+      });
+    });
     bot.catch((err) => console.error('[telegram]', err.message));
 
-    void bot.start({ drop_pending_updates: true, allowed_updates: ['message'] });
+    void bot.start({ drop_pending_updates: true, allowed_updates: ['message', 'my_chat_member'] });
     console.log(`[telegram] connected as @${me.username}`);
   }
 
@@ -82,15 +102,32 @@ export class TelegramChannel implements Channel {
     }
 
     const chatId = ctx.chat.id;
+    const respond = this.responder(chatId, ctx.chat.type !== 'private', msg.message_id);
+
+    return {
+      platform: 'telegram',
+      channelId: String(chatId),
+      userId: String(msg.from?.id ?? ''),
+      userName: msg.from?.username ?? msg.from?.first_name ?? 'user',
+      text: command ? '' : text,
+      command,
+      files,
+      addressedToBot,
+      respond,
+    };
+  }
+
+  private responder(chatId: number, group: boolean, replyTo?: number): Responder {
     const api = this.bot.api;
-    const respond: Responder = {
+    return {
       reply: async (t) => {
         let first: MessageHandle | null = null;
         for (const part of chunkText(t, MAX_TEXT)) {
           const sent = await api.sendMessage(chatId, part, {
-            reply_parameters: first
-              ? undefined
-              : { message_id: msg.message_id, allow_sending_without_reply: true },
+            reply_parameters:
+              first || replyTo === undefined
+                ? undefined
+                : { message_id: replyTo, allow_sending_without_reply: true },
             link_preview_options: { is_disabled: true },
           });
           first ??= { channelId: String(chatId), messageId: String(sent.message_id) };
@@ -109,18 +146,7 @@ export class TelegramChannel implements Channel {
       sendFile: async (f) => {
         await api.sendDocument(chatId, new InputFile(f.data, f.name));
       },
-    };
-
-    return {
-      platform: 'telegram',
-      channelId: String(chatId),
-      userId: String(msg.from?.id ?? ''),
-      userName: msg.from?.username ?? msg.from?.first_name ?? 'user',
-      text: command ? '' : text,
-      command,
-      files,
-      addressedToBot,
-      respond,
+      ...(group ? { leave: async () => void (await api.leaveChat(chatId)) } : {}),
     };
   }
 }

@@ -30,6 +30,9 @@ features:
     - command: /files
       description: List files in the Lab
       should_escape: false
+    - command: /whoami
+      description: Show your user id (for admins)
+      should_escape: false
 oauth_config:
   scopes:
     bot:

@@ -3,6 +3,7 @@ import pc from 'picocolors';
 import type { Channel, IncomingMessage } from '../channels/types.js';
 import { createLab, openLabById, recordChannel, saveUpload } from '../core/labs.js';
 import { runPipeline } from '../core/pipeline.js';
+import { Access } from '../core/access.js';
 import { Router } from '../core/router.js';
 import { closeState, getState } from '../core/state.js';
 import { loadContext } from './context.js';
@@ -11,7 +12,8 @@ import { loadContext } from './context.js';
 async function buildChannels(
   enabled: { telegram: boolean; discord: boolean; slack: boolean },
   s: Awaited<ReturnType<typeof loadContext>>['secrets'],
-  only?: string[],
+  only: string[] | undefined,
+  guilds: string[],
 ): Promise<{ channels: Channel[]; skipped: string[] }> {
   const want = (p: keyof typeof enabled) => (only ? only.includes(p) : enabled[p]);
   const channels: Channel[] = [];
@@ -25,7 +27,7 @@ async function buildChannels(
   if (want('discord')) {
     if (s.discordToken) {
       const { DiscordChannel } = await import('../channels/discord.js');
-      channels.push(new DiscordChannel(s.discordToken));
+      channels.push(new DiscordChannel(s.discordToken, guilds));
     } else skipped.push('discord (DISCORD_TOKEN missing)');
   }
   if (want('slack')) {
@@ -47,7 +49,12 @@ export function registerGateway(program: Command): void {
       if (!ctx.secrets.archilApiKey)
         throw new Error('ARCHIL_API_KEY is missing. Run `fuenzer-lab onboard`.');
       const only = opts.only?.split(',').map((p) => p.trim().toLowerCase());
-      const { channels, skipped } = await buildChannels(ctx.config.channels, ctx.secrets, only);
+      const { channels, skipped } = await buildChannels(
+        ctx.config.channels,
+        ctx.secrets,
+        only,
+        ctx.config.access.discordGuilds,
+      );
       for (const s of skipped) console.warn(pc.yellow(`! skipped ${s}`));
       if (!channels.length) {
         throw new Error(
@@ -64,7 +71,19 @@ export function registerGateway(program: Command): void {
         run: (lab, req, progress) => runPipeline(lab, req, ctx.deps, progress),
         saveUpload,
         recordChannel,
+        access: new Access(ctx.config.access, state),
       });
+      const acc = ctx.config.access;
+      console.log(
+        `Access: ${acc.mode} mode, ${acc.admins.length} admin(s), ${state.listLabs().length}/${acc.maxLabs} Labs, ${acc.maxRunsPerLabPerDay} runs per Lab per day`,
+      );
+      if (acc.mode === 'invite' && !acc.admins.length) {
+        console.warn(
+          pc.yellow(
+            '! No admins yet: send /whoami to the bot, then run `fuenzer-lab access admin add <id>`.',
+          ),
+        );
+      }
       // Fire and forget: adapters must not block on long pipeline runs.
       const onMessage = async (m: IncomingMessage) => {
         console.log(

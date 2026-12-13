@@ -56,6 +56,7 @@ In Claude Code cloud sessions, keys are injected by the network proxy, so set pl
 - All generated code runs in Archil via `disk.exec`, never on the gateway host.
 - All Lab state lives as plain files on the Lab disk (ARCHITECTURE §5.2). Local `~/.fuenzer-lab/state.db` holds only the Lab registry (id → disk id), channel bindings, and join codes.
 - Resolve a Lab only from the server-side channel binding, never from user input.
+- Anything that creates a Lab (an Archil disk) or runs the pipeline goes through `core/access.ts` (invite codes, admins, limits). Do not add a path around it.
 - Everything above `channels/` is platform-agnostic; platform limits belong inside each adapter.
 - Do not give agents `run_bash` or `delete_file` from `createDiskTools`; exec goes through `run_python` (timeout, truncation, logging).
 

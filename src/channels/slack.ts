@@ -3,7 +3,7 @@ import type { Channel, IncomingFile, IncomingMessage, MessageHandle, Responder }
 import { chunkText } from './types.js';
 
 const MAX_TEXT = 3500;
-const SLASH = ['lab', 'ask', 'report', 'refs', 'files', 'help'];
+const SLASH = ['lab', 'ask', 'report', 'refs', 'files', 'help', 'whoami'];
 
 interface SlackFile {
   name?: string;

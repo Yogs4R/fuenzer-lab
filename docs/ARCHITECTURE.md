@@ -151,7 +151,7 @@ Ordinary group messages are ignored unless they carry a file (saved to `inputs/`
 2. `/lab join FZ-7K3Q` on another platform/channel → binds that channel to the same Lab.
 3. Every message in a bound channel resolves to `labId → disk` via SQLite, then `archil.getDisk(diskId)` (disk IDs look like `dsk-…`).
 
-`~/.fuenzer-lab/state.db` (`core/state.ts`) has three tables: `labs` (id, title, disk id, created, scripts version), `bindings` (platform + channel id → lab id), and `join_codes` (`FZ-` + 4 characters without look-alikes such as 0/O/1/I/L; valid 7 days; `/lab code reset` revokes the old code). An old `labs.json` registry is migrated on first start.
+`~/.fuenzer-lab/state.db` (`core/state.ts`) has five tables: `labs` (id, title, disk id, created, scripts version), `bindings` (platform + channel id → lab id), `invites` and `usage` (runs per Lab per day; see §10), and `join_codes` (`FZ-` + 4 characters without look-alikes such as 0/O/1/I/L; valid 7 days; `/lab code reset` revokes the old code). An old `labs.json` registry is migrated on first start.
 
 ### 5.2 Disk layout (`/mnt/archil/`, the working directory of `disk.exec`)
 ```
@@ -341,7 +341,8 @@ Other costs: **LLM** (the main cost; BYOK). **OpenAlex**: free key, $1/day budge
 ## 10. Security
 - Secrets live only in `~/.fuenzer-lab/.env` (600) or env vars; they never touch Lab disks or logs.
 - One disk per Lab gives isolation; the Lab ID is resolved only from the server-side channel binding, never from user input.
-- Join codes are 6 characters, expire after 7 days, and can be revoked with `/lab code reset`.
+- Join codes (`FZ-XXXX`) expire after 7 days and can be revoked with `/lab code reset`.
+- **Access control** (`core/access.ts`, `config.access`). The instance is self-hosted and shared by the operator's classes: every Lab is an Archil disk on the operator's account and every run spends the operator's LLM credit. In the default `invite` mode, `/lab new` needs an admin (`platform:id`, shown by `/whoami`) or an invite code (`FZI-XXXXXX`, N uses, expiry; `fuenzer-lab access invite` or `/lab invite` by an admin). Invites are redeemed atomically and refunded if Lab creation fails. Limits: `maxLabs` per instance and `maxRunsPerLabPerDay` (time zone `Asia/Jakarta` by default; admins are exempt). When a non-admin adds the bot to a Telegram group, the bot explains the instance is private and leaves after `graceMinutes` (10) unless the group creates or joins a Lab; three wrong invite codes in an unlinked chat also make it leave. Discord: the bot leaves servers not in `discordGuilds` (when the list is set), and `doctor` warns while "Public Bot" is on. Slack apps are workspace-only unless distributed. `/lab join` stays open: a join code only reaches an existing Lab and creates no disk.
 - Generated Python runs in Archil microVMs, not on the gateway host.
 - Uploads: extension + size whitelist; filenames are sanitized (no path traversal).
 

@@ -15,6 +15,24 @@ export interface LabRow {
   scriptsVersion: number;
 }
 
+export interface Invite {
+  code: string;
+  label: string;
+  maxUses: number;
+  uses: number;
+  expiresAt: string;
+  created: string;
+  revoked: boolean;
+}
+
+/** Accept `fzi-abc234`, `FZIABC234` or `ABC234`. */
+export function normalizeInvite(input: string): string {
+  return `FZI-${input
+    .trim()
+    .toUpperCase()
+    .replace(/^FZI-?/, '')}`;
+}
+
 export interface Binding {
   platform: string;
   channelId: string;
@@ -50,6 +68,15 @@ export class State {
       CREATE TABLE IF NOT EXISTS join_codes (
         code TEXT PRIMARY KEY, lab_id TEXT NOT NULL REFERENCES labs(id),
         expires_at TEXT NOT NULL, revoked INTEGER NOT NULL DEFAULT 0
+      );
+      CREATE TABLE IF NOT EXISTS invites (
+        code TEXT PRIMARY KEY, label TEXT NOT NULL DEFAULT '', max_uses INTEGER NOT NULL,
+        uses INTEGER NOT NULL DEFAULT 0, expires_at TEXT NOT NULL, created TEXT NOT NULL,
+        revoked INTEGER NOT NULL DEFAULT 0
+      );
+      CREATE TABLE IF NOT EXISTS usage (
+        lab_id TEXT NOT NULL, day TEXT NOT NULL, runs INTEGER NOT NULL DEFAULT 0,
+        PRIMARY KEY (lab_id, day)
       );
     `);
     if (path !== ':memory:') this.migrateRegistry();
@@ -123,6 +150,7 @@ export class State {
   }
 
   deleteLab(id: string): void {
+    this.db.prepare('DELETE FROM usage WHERE lab_id = ?').run(id);
     this.db.prepare('DELETE FROM bindings WHERE lab_id = ?').run(id);
     this.db.prepare('DELETE FROM join_codes WHERE lab_id = ?').run(id);
     this.db.prepare('DELETE FROM labs WHERE id = ?').run(id);
@@ -199,6 +227,91 @@ export class State {
       .prepare('SELECT lab_id FROM join_codes WHERE code = ? AND revoked = 0 AND expires_at > ?')
       .get(`FZ-${raw}`, now.toISOString());
     return r ? String(r.lab_id) : null;
+  }
+  // Invites: let a group create a Lab (and an Archil disk) without an admin (see core/access.ts).
+
+  /** New invite code, format FZI-XXXXXX. */
+  createInvite(opts: { maxUses: number; days: number; label?: string }, now = new Date()): Invite {
+    let code: string;
+    do {
+      code =
+        'FZI-' +
+        Array.from({ length: 6 }, () => CODE_ALPHABET[randomInt(CODE_ALPHABET.length)]).join('');
+    } while (this.db.prepare('SELECT 1 FROM invites WHERE code = ?').get(code));
+    const expires = new Date(now.getTime() + opts.days * 86_400_000).toISOString();
+    this.db
+      .prepare(
+        'INSERT INTO invites (code, label, max_uses, expires_at, created) VALUES (?, ?, ?, ?, ?)',
+      )
+      .run(code, opts.label ?? '', opts.maxUses, expires, now.toISOString());
+    return this.getInvite(code)!;
+  }
+
+  getInvite(code: string): Invite | null {
+    const r = this.db.prepare('SELECT * FROM invites WHERE code = ?').get(normalizeInvite(code));
+    return r ? State.toInvite(r) : null;
+  }
+
+  listInvites(): Invite[] {
+    return this.db
+      .prepare('SELECT * FROM invites ORDER BY created DESC')
+      .all()
+      .map((r) => State.toInvite(r));
+  }
+
+  revokeInvite(code: string): boolean {
+    const r = this.db
+      .prepare('UPDATE invites SET revoked = 1 WHERE code = ?')
+      .run(normalizeInvite(code));
+    return Number(r.changes) > 0;
+  }
+
+  /** Use one slot of an invite. Atomic: two groups cannot both take the last use. */
+  redeemInvite(code: string, now = new Date()): boolean {
+    const r = this.db
+      .prepare(
+        'UPDATE invites SET uses = uses + 1 WHERE code = ? AND revoked = 0 AND uses < max_uses AND expires_at > ?',
+      )
+      .run(normalizeInvite(code), now.toISOString());
+    return Number(r.changes) > 0;
+  }
+
+  /** Give a use back (Lab creation failed after the invite was redeemed). */
+  refundInvite(code: string): void {
+    this.db
+      .prepare('UPDATE invites SET uses = max(uses - 1, 0) WHERE code = ?')
+      .run(normalizeInvite(code));
+  }
+
+  private static toInvite(r: Record<string, unknown>): Invite {
+    return {
+      code: String(r.code),
+      label: String(r.label),
+      maxUses: Number(r.max_uses),
+      uses: Number(r.uses),
+      expiresAt: String(r.expires_at),
+      created: String(r.created),
+      revoked: Number(r.revoked) === 1,
+    };
+  }
+
+  // Usage: pipeline runs per Lab per day (the day is computed by the caller's time zone).
+
+  runsOn(labId: string, day: string): number {
+    const r = this.db
+      .prepare('SELECT runs FROM usage WHERE lab_id = ? AND day = ?')
+      .get(labId, day);
+    return r ? Number(r.runs) : 0;
+  }
+
+  addRun(labId: string, day: string): number {
+    this.db
+      .prepare(
+        `INSERT INTO usage (lab_id, day, runs) VALUES (?, ?, 1)
+         ON CONFLICT(lab_id, day) DO UPDATE SET runs = runs + 1`,
+      )
+      .run(labId, day);
+    return this.runsOn(labId, day);
   }
 }
 

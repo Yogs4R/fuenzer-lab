@@ -4,6 +4,7 @@ import pc from 'picocolors';
 import pkg from '../../package.json' with { type: 'json' };
 import { existsSync } from 'node:fs';
 import { paths } from '../config/store.js';
+import { registerAccess } from './access.js';
 import { registerDoctor } from './doctor.js';
 import { registerGateway } from './gateway.js';
 import { registerLabs } from './labs.js';
@@ -19,6 +20,7 @@ registerDoctor(program);
 registerRun(program);
 registerLabs(program);
 registerGateway(program);
+registerAccess(program);
 
 // No command: first run → wizard, otherwise help.
 program.action(async () => {

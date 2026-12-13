@@ -150,9 +150,11 @@ export function checkDiscord(token: string | undefined): Promise<CheckResult> {
     // flags: GATEWAY_MESSAGE_CONTENT (1<<19) or _LIMITED (1<<18)
     const flags = Number(app.body?.flags ?? 0);
     const content = (flags & ((1 << 19) | (1 << 18))) !== 0;
-    return ok(
-      `${me.body.username}${content ? '' : ' (enable Message Content Intent in the Developer Portal)'}`,
-    );
+    const notes = [
+      content ? '' : 'enable Message Content Intent',
+      app.body?.bot_public ? 'Public Bot is ON: anyone can add it (Developer Portal → Bot)' : '',
+    ].filter(Boolean);
+    return ok(`${me.body.username}${notes.length ? ` (${notes.join('; ')})` : ''}`);
   });
 }
 

@@ -31,6 +31,7 @@ const SLASH = [
   new SlashCommandBuilder().setName('report').setDescription('Latest report (DOCX)'),
   new SlashCommandBuilder().setName('refs').setDescription('DOI-verified references'),
   new SlashCommandBuilder().setName('files').setDescription('Files in this Lab'),
+  new SlashCommandBuilder().setName('whoami').setDescription('Your user id (for admins)'),
   new SlashCommandBuilder().setName('help').setDescription('How to use Fuenzer Lab'),
 ].map((c) => c.toJSON());
 
@@ -59,7 +60,11 @@ export class DiscordChannel implements Channel {
     rest: { makeRequest: fetch as unknown as RESTOptions['makeRequest'] },
   });
 
-  constructor(private token: string) {}
+  /** @param guilds Discord servers the bot may stay in (empty: any). */
+  constructor(
+    private token: string,
+    private guilds: string[] = [],
+  ) {}
 
   async start(onMessage: (m: IncomingMessage) => Promise<void>): Promise<void> {
     const client = this.client;
@@ -69,11 +74,25 @@ export class DiscordChannel implements Channel {
         .set(SLASH)
         .catch((e) => console.error(`[discord] commands in ${g.name}:`, e.message));
 
+    // Leave servers that are not on the allowlist: every Lab costs the operator money.
+    const allowed = async (g: Guild) => {
+      if (!this.guilds.length || this.guilds.includes(g.id)) return true;
+      console.warn(`[discord] leaving server ${g.name} (${g.id}): not in access.discordGuilds`);
+      await g.systemChannel
+        ?.send('This Fuenzer Lab instance is private, so the bot is leaving this server.')
+        .catch(() => undefined);
+      await g.leave().catch(() => undefined);
+      return false;
+    };
+    const join = async (g: Guild) => {
+      if (await allowed(g)) await register(g);
+    };
+
     client.once(Events.ClientReady, async (c) => {
       console.log(`[discord] connected as ${c.user.tag} in ${c.guilds.cache.size} server(s)`);
-      await Promise.all(c.guilds.cache.map(register));
+      await Promise.all(c.guilds.cache.map(join));
     });
-    client.on(Events.GuildCreate, register);
+    client.on(Events.GuildCreate, join);
     client.on(Events.InteractionCreate, async (i) => {
       if (!i.isChatInputCommand()) return;
       try {

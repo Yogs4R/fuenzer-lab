@@ -41,6 +41,16 @@ export async function runDoctor(opts: { quick?: boolean } = {}): Promise<boolean
   }
   const s: Secrets = loadSecrets();
 
+  const acc = config.access;
+  add('Access', {
+    ok: true,
+    detail:
+      acc.mode === 'open'
+        ? pc.yellow('open: anyone who reaches the bot can create Labs on your Archil account')
+        : `invite mode, ${acc.admins.length} admin(s), ≤ ${acc.maxLabs} Labs, ${acc.maxRunsPerLabPerDay} runs/Lab/day` +
+          (acc.admins.length ? '' : pc.yellow(' (no admins: see `fuenzer-lab access`)')),
+  });
+
   const archil = await c.checkArchil(s.archilApiKey, config.archil.region);
   add('Archil', archil);
   if (archil.ok && !opts.quick) add('Archil exec', await c.checkArchilExec());

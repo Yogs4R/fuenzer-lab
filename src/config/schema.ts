@@ -60,6 +60,23 @@ export const ConfigSchema = z.object({
       formats: z.array(z.enum(['md', 'docx'])).default(['md', 'docx']),
     })
     .prefault({}),
+  /** Who may create Labs (Archil disks on the operator's account) and how much they may run. */
+  access: z
+    .object({
+      /** invite: only admins or holders of an invite code may run /lab new. open: anyone. */
+      mode: z.enum(['invite', 'open']).default('invite'),
+      /** Admin user ids as `platform:id`, e.g. `telegram:12345` (find yours with /whoami). */
+      admins: z.array(z.string().regex(/^(telegram|discord|slack):\S+$/)).default([]),
+      /** Discord servers the bot may stay in; empty = any server it was added to. */
+      discordGuilds: z.array(z.string()).default([]),
+      maxLabs: z.number().int().min(1).default(20),
+      maxRunsPerLabPerDay: z.number().int().min(1).default(15),
+      /** Time zone for the daily run limit. */
+      timezone: z.string().default('Asia/Jakarta'),
+      /** Minutes a chat that added the bot has to run /lab new or /lab join before it leaves. */
+      graceMinutes: z.number().min(1).default(10),
+    })
+    .prefault({}),
   service: z.enum(['pm2', 'systemd']).nullable().default(null),
 });
 

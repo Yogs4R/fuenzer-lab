@@ -22,8 +22,10 @@ Keep every token secret. Do not paste tokens into chats, issues, or commits. `fu
    report - Get the latest report
    refs - List verified references
    files - List files in the Lab
+   whoami - Your user id (for admins)
    help - Show help
    ```
+   The gateway also sets this list itself when it starts.
 5. Optional: `/setdescription` and `/setuserpic`.
 6. Create a test group and add the bot.
 
@@ -35,7 +37,7 @@ If a token leaks, send `/revoke` to BotFather and use the new token.
 2. **General Information**: copy the **Application ID**.
 3. **Bot**: click **Reset Token** and copy the **bot token** (it is shown only once).
    - Under **Privileged Gateway Intents**, turn on **Message Content Intent**. The bot needs it to read file uploads and messages that are not slash commands.
-   - Optional: turn off **Public Bot** so only you can add it to servers.
+   - Turn off **Public Bot**, so only you can add it to servers (`doctor` warns while it is on). To be strict, also list your servers with `fuenzer-lab access guild add <serverId>`; the bot then leaves any other server.
 4. **OAuth2 → URL Generator**:
    - Scopes: `bot`, `applications.commands`
    - Bot permissions: View Channels, Send Messages, Send Messages in Threads, Attach Files, Read Message History, Embed Links
@@ -61,3 +63,14 @@ fuenzer-lab gateway    # starts all enabled channels in one process
 ```
 
 Then in a chat: `/lab new "Social media & GPA"`, upload a CSV, and mention the bot with a question. In another platform, use `/lab join <code>` to continue the same Lab.
+
+## Access control (after the bots work)
+
+Every Lab is an Archil disk on your account and every request uses your LLM key, so the instance is private by default:
+
+1. Send `/whoami` to the bot on each platform and run `fuenzer-lab access admin add telegram:<id>` (and `discord:…`, `slack:…`). Restart the gateway.
+2. Create an invite code per class: `fuenzer-lab access invite --uses 10 --days 14 --label "Kelas A"` (or `/lab invite 10 14 Kelas A` as an admin in a DM with the bot). New codes work without a restart.
+3. Groups add the bot and send `/lab new "Judul" FZI-XXXXXX` within 10 minutes; otherwise the bot leaves the group. Other platforms join with `/lab join FZ-XXXX`.
+4. `fuenzer-lab access list` shows codes and usage; `fuenzer-lab access set --max-labs 20 --runs-per-day 15` changes limits.
+
+Slack: add the `/whoami` command from `examples/slack-app-manifest.yml` to your app (or mention the bot with `/whoami`).

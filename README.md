@@ -94,18 +94,23 @@ fuenzer-lab run "Social media use and student GPA" --data examples/survey.csv
 | `fuenzer-lab gateway` | Run all enabled channel adapters in one process |
 | `fuenzer-lab run "<question>" [--data <file>...] [--lab <name>]` | Full pipeline from the terminal |
 | `fuenzer-lab labs list \| open \| pull \| delete` | Manage Labs and download reports |
+| `fuenzer-lab access invite \| list \| revoke \| admin \| guild \| set` | Invite codes, admins and limits (who may create Labs) |
 | `fuenzer-lab status \| logs \| restart \| stop \| update` | Manage the background service |
 
 **Chat (Telegram, Discord, Slack)**
 
 | Command | Description |
 |---|---|
-| `/lab new "<title>"` | Create a Lab (a new Archil disk) and get a join code |
+| `/lab new "<title>" FZI-XXXXXX` | Create a Lab (a new Archil disk) with an invite code and get a join code |
 | `/lab join <code>` | Link this channel to an existing Lab |
 | `/lab status` | Show the Lab summary |
 | `/ask <text>` (or mention / reply to the bot) | Ask the research team |
 | `/report` · `/refs` · `/files` | Get the latest report, references, or Lab files |
+| `/lab invite [uses] [days] [label]` | Admins only: create an invite code |
+| `/whoami` | Show your user id (to become an admin) |
 | `/help` | Show help |
+
+**Access.** An instance is meant for the operator's own classes: Labs live on the operator's Archil account and runs use the operator's LLM key. By default only admins and holders of an invite code can create Labs, each Lab gets a daily request limit, and the bot leaves Telegram groups that add it without creating or joining a Lab. Set it up with `/whoami` → `fuenzer-lab access admin add <id>` → `fuenzer-lab access invite --uses 10 --label "Kelas A"`.
 
 Uploaded files (CSV, XLSX, PDF, DOCX, TXT, ≤ 20 MB) are saved to the Lab disk under `inputs/`.
 

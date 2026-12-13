@@ -23,6 +23,8 @@ export interface Responder {
   reply(text: string): Promise<MessageHandle>;
   edit(handle: MessageHandle, text: string): Promise<void>;
   sendFile(file: { name: string; data: Buffer }): Promise<void>;
+  /** Make the bot leave this chat (Telegram groups). Absent where it makes no sense. */
+  leave?(): Promise<void>;
 }
 
 export interface IncomingMessage {
@@ -37,6 +39,8 @@ export interface IncomingMessage {
   files: IncomingFile[];
   /** Mention of the bot, reply to the bot, or a direct message. */
   addressedToBot: boolean;
+  /** `added`: the bot was just added to this chat by `userId` (no text, no command). */
+  event?: 'added';
   respond: Responder;
 }
 
@@ -46,7 +50,7 @@ export interface Channel {
   stop(): Promise<void>;
 }
 
-export const COMMANDS = ['lab', 'ask', 'report', 'refs', 'files', 'help'] as const;
+export const COMMANDS = ['lab', 'ask', 'report', 'refs', 'files', 'help', 'whoami'] as const;
 export type CommandName = (typeof COMMANDS)[number];
 
 /** Split text into chunks of at most `max` characters, preferring line breaks. */
