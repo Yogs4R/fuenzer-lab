@@ -193,7 +193,7 @@
   // Analytics. Cloudflare Web Analytics is cookieless and enabled in the Pages dashboard.
   // Google Analytics 4 loads only after the visitor accepts cookies. Set the GA4
   // Measurement ID here (it is public, not a secret); empty turns GA and the banner off.
-  var GA_ID = '';
+  var GA_ID = 'G-TJVB5ZV8BZ';
   function loadGa() {
     if (window.gtag) return;
     window.dataLayer = window.dataLayer || [];

@@ -1,0 +1,220 @@
+<!doctype html>
+<!-- Source of src/assets/og-image.png (1200×630). Render with: node og/render.mjs -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #faf9f6;
+        font-family: Inter, sans-serif;
+        color: #1a1c1a;
+      }
+      .frame {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        padding: 64px 72px;
+        background-image: radial-gradient(rgba(20, 83, 45, 0.13) 1.2px, transparent 1.2px);
+        background-size: 24px 24px;
+        display: flex;
+        gap: 48px;
+      }
+      .frame::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-bottom: 14px solid #14532d;
+        pointer-events: none;
+      }
+      .left {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-weight: 600;
+        font-size: 30px;
+        letter-spacing: -0.3px;
+      }
+      .brand img {
+        width: 64px;
+        height: 64px;
+        border-radius: 14px;
+        background: #fff;
+        border: 1px solid #c0c9be;
+        padding: 4px;
+      }
+      h1 {
+        margin-top: 44px;
+        font-family: Newsreader, serif;
+        font-weight: 600;
+        font-size: 66px;
+        line-height: 1.04;
+        letter-spacing: -1px;
+      }
+      h1 em {
+        font-style: normal;
+        color: #14532d;
+      }
+      p {
+        margin-top: 22px;
+        font-size: 25px;
+        line-height: 1.4;
+        color: #404941;
+        max-width: 640px;
+      }
+      .bottom {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .cmd {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 22px;
+        background: #2f312f;
+        color: #f1f1ee;
+        border-radius: 10px;
+        padding: 12px 20px;
+      }
+      .cmd b {
+        color: #a8f3c2;
+        font-weight: 500;
+        margin-right: 12px;
+      }
+      .url {
+        font-size: 22px;
+        font-weight: 600;
+        color: #14532d;
+      }
+      .right {
+        width: 330px;
+        flex: 0 0 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 14px;
+      }
+      .chip {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: #fff;
+        border: 1px solid #c0c9be;
+        border-radius: 14px;
+        padding: 14px 18px;
+        font-size: 22px;
+        font-weight: 600;
+      }
+      .chip svg {
+        width: 30px;
+        height: 30px;
+        flex: none;
+      }
+      .link {
+        height: 22px;
+        margin-left: 34px;
+        border-left: 2px dashed #8a9389;
+      }
+      .disk {
+        background: #14532d;
+        color: #fff;
+        border-radius: 16px;
+        padding: 18px 20px;
+      }
+      .disk .t {
+        font-size: 22px;
+        font-weight: 600;
+      }
+      .disk .s {
+        margin-top: 6px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 15px;
+        color: #a8f3c2;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <div class="left">
+        <div class="brand"><img src="logo.png" alt="" />Fuenzer Lab</div>
+        <h1>Your study group's<br /><em>research team</em>, in&nbsp;every&nbsp;chat.</h1>
+        <p>
+          Five AI agents find DOI-verified papers, analyze your data in Archil and write the report,
+          with one shared memory.
+        </p>
+        <div class="bottom">
+          <div class="cmd"><b>$</b>npx fuenzer-lab</div>
+          <div class="url">lab.fuenzer.web.id</div>
+        </div>
+      </div>
+      <div class="right">
+        <div class="chip">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="12" fill="#29A9EB" />
+            <path
+              fill="#fff"
+              d="M5.4 11.8l11.6-4.5c.5-.2 1 .1.8.9l-2 9.3c-.1.6-.5.8-1 .5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5c.2-.2 0-.3-.4-.1l-6.9 4.3-3-.9c-.6-.2-.6-.6.1-.9z"
+            />
+          </svg>
+          Telegram
+        </div>
+        <div class="chip">
+          <svg viewBox="0 0 24 24">
+            <rect width="24" height="24" rx="6" fill="#5865F2" />
+            <path
+              fill="#fff"
+              d="M17.3 7.6a12.7 12.7 0 0 0-3.2-1l-.4.8a11.8 11.8 0 0 0-3.4 0l-.4-.8c-1.1.2-2.2.5-3.2 1C4.7 10.6 4.1 13.5 4.4 16.4c1.3 1 2.6 1.6 3.9 2l.8-1.3c-.5-.2-.9-.4-1.3-.7l.3-.2a9.2 9.2 0 0 0 7.8 0l.3.2c-.4.3-.9.5-1.3.7l.8 1.3c1.3-.4 2.6-1 3.9-2 .3-3.4-.5-6.3-2.3-8.8zM9.6 14.6c-.8 0-1.4-.7-1.4-1.6s.6-1.6 1.4-1.6 1.4.7 1.4 1.6-.6 1.6-1.4 1.6zm4.8 0c-.8 0-1.4-.7-1.4-1.6s.6-1.6 1.4-1.6 1.4.7 1.4 1.6-.6 1.6-1.4 1.6z"
+            />
+          </svg>
+          Discord
+        </div>
+        <div class="chip">
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="9" width="8" height="3" rx="1.5" fill="#E01E5A" />
+            <rect x="9" y="2" width="3" height="8" rx="1.5" fill="#36C5F0" />
+            <rect x="14" y="12" width="8" height="3" rx="1.5" fill="#ECB22E" />
+            <rect x="12" y="14" width="3" height="8" rx="1.5" fill="#2EB67D" />
+            <rect x="14" y="2" width="3" height="8" rx="1.5" fill="#2EB67D" />
+            <rect x="7" y="14" width="3" height="8" rx="1.5" fill="#ECB22E" />
+          </svg>
+          Slack
+        </div>
+        <div class="chip">
+          <svg viewBox="0 0 24 24">
+            <rect width="24" height="24" rx="6" fill="#2F312F" />
+            <path
+              d="M6.5 8l4 4-4 4"
+              stroke="#A8F3C2"
+              stroke-width="2"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path d="M12.5 16.5h5" stroke="#A8F3C2" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          Terminal
+        </div>
+        <div class="link"></div>
+        <div class="disk">
+          <div class="t">One Archil disk per Lab</div>
+          <div class="s">memory · data · refs · reports</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
