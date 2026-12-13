@@ -18,6 +18,7 @@ function fakeLab(id: string): Lab {
     getFile: async (p: string) => files.get(p) ?? null,
     getJson: async (p: string) => (files.has(p) ? JSON.parse(files.get(p)!.toString()) : null),
     putFile: async (p: string, d: string | Uint8Array) => void files.set(p, Buffer.from(d)),
+    putJson: async (p: string, v: unknown) => void files.set(p, Buffer.from(JSON.stringify(v))),
   };
   return {
     info: { id, title: `Lab ${id}`, diskId: `dsk-${id}`, created: '', scriptsVersion: 1 },
@@ -94,6 +95,35 @@ describe('Router', () => {
         } as PipelineResult;
       },
     });
+  });
+
+  it('lets a Lab pick an operator-approved model preset, shared across platforms', async () => {
+    const deps = (router as unknown as { deps: ConstructorParameters<typeof Router>[0] }).deps;
+    const s = empty();
+    const tg = chat('telegram', 'g1', s);
+    await router.handle(tg('/lab new "Presets"'));
+    await router.handle(tg('/lab model'));
+    assert.match(s.replies.at(-1)!, /has not set up model choices/);
+
+    router = new Router({
+      ...deps,
+      presets: [
+        { name: 'hemat', label: 'cheap' },
+        { name: 'kuat', label: '' },
+      ],
+    });
+    await router.handle(tg('/lab model'));
+    assert.match(s.replies.at(-1)!, /model: default[\s\S]*◦ hemat \(cheap\)[\s\S]*◦ kuat/);
+    await router.handle(tg('/lab model mahal'));
+    assert.match(s.replies.at(-1)!, /no model choice "mahal"/);
+    await router.handle(tg('/lab model KUAT'));
+    assert.match(s.replies.at(-1)!, /now uses: kuat/);
+    const lab = labs.get(state.labFor('telegram', 'g1')!.id)!;
+    assert.equal((await lab.disk.getJson<{ model?: string }>('lab.json'))?.model, 'kuat');
+    await router.handle(tg('/lab model'));
+    assert.match(s.replies.at(-1)!, /model: kuat[\s\S]*• kuat/);
+    await router.handle(tg('/lab model default'));
+    assert.equal((await lab.disk.getJson<{ model?: string }>('lab.json'))?.model, undefined);
   });
 
   it('asks unlinked chats to create or join a Lab', async () => {

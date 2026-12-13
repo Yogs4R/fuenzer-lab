@@ -84,6 +84,18 @@ export function llmKey(config: Config, secrets: Secrets, role: ModelRole): strin
   return undefined;
 }
 
+/** The key for any slot (e.g. a preset): reuse the key of a role on the same provider. */
+export function slotKey(config: Config, secrets: Secrets, slot: ModelSlot): string | undefined {
+  for (const role of ['fast', 'smart', 'fallback'] as const) {
+    const s = role === 'fallback' ? config.llm.fallback : config.llm[role];
+    if (s?.provider === slot.provider) {
+      const key = llmKey(config, secrets, role);
+      if (key) return key;
+    }
+  }
+  return undefined;
+}
+
 /**
  * Create the AI SDK model for one slot. Provider packages are imported lazily so the CLI
  * starts fast and only the chosen providers are loaded.

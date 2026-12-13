@@ -115,6 +115,7 @@ fuenzer-lab run "Social media use and student GPA" --data examples/survey.csv
 | `/lab new "<title>" FZI-XXXXXX` | Create a Lab (a new Archil disk) with an invite code and get a join code |
 | `/lab join <code>` | Link this channel to an existing Lab |
 | `/lab status` | Show the Lab summary |
+| `/lab model [name\|default]` | List or pick an AI model preset for this Lab (presets are set by the operator) |
 | `/ask <text>` (or mention / reply to the bot) | Ask the research team |
 | `/report` · `/refs` · `/files` | Get the latest report, references, or Lab files |
 | `/lab invite [uses] [days] [label]` | Admins only: create an invite code |

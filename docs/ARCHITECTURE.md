@@ -249,6 +249,17 @@ state.db       # Lab registry, channel ↔ lab bindings, join codes
 ```
 Each role has its own provider: **fast** (Orchestrator, Researcher) and **smart** (Analyst, Writer), e.g. OpenRouter for fast and Anthropic for smart. Keys: `FZ_LLM_API_KEY` for the fast provider and `FZ_LLM_SMART_API_KEY` for the smart one, which falls back to `FZ_LLM_API_KEY` when both roles use the same provider. A pre-Dec-13 `llm` block (`provider`, `fastModel`, `smartModel`) is migrated on load. An optional `llm.fallback` slot (provider, model, key `FZ_LLM_FALLBACK_API_KEY`, or the key of a role on the same provider) backs up both roles: `llm/fallback.ts` repeats a failed call on the backup when the cause is provider-side (rejected key, no credit, rate limit, unknown or retired model, 5xx, network) and skips the primary for 5 minutes. Bad requests (other 400s) do not switch. `doctor` checks the backup too.
 
+**Model presets (`/lab model`).** `llm.presets` lists named model pairs the operator allows, e.g.
+
+```json
+"presets": {
+  "hemat": { "label": "murah, cepat", "fast": { "model": "deepseek/deepseek-v4.1-flash-1017" }, "smart": { "model": "deepseek/deepseek-v4.1-flash-1017" } },
+  "kuat":  { "label": "analisis lebih teliti", "fast": { "model": "deepseek/deepseek-v4.1-flash-1017" }, "smart": { "provider": "anthropic", "model": "claude-sonnet-5-5" } }
+}
+```
+
+Names are lowercase (`a-z`, `0-9`, `-`, ≤ 20 characters). A preset reuses the key of a role on the same provider (`slotKey`), so chat users never see or enter keys, and the backup model still applies. Any member of a linked chat can run `/lab model` (list), `/lab model <name>` or `/lab model default`; the choice is saved as `model` in the Lab's `lab.json`, so it applies on every platform, and `/lab status` shows it. A run whose preset was removed from config falls back to the default models. `doctor` checks each preset model once. Presets are edited in `config.json` (restart the gateway after editing).
+
 Model IDs are examples. The default for development and the demo is DeepSeek V4.1 Flash for both roles (≈ $0.026 / $0.26 per M input/output tokens on OpenRouter, tool calling verified Dec 12, 2026) to stay within the $5 LLM budget; a stronger smart model can be set later. IDs get retired (e.g. `google/gemini-2.5-flash` already was); onboarding fetches or suggests current IDs per provider. `archil.region` must be one of the exec-capable regions: `aws-us-east-1`, `aws-us-west-2`, `aws-eu-west-1`.
 
 ### 7.3 Onboarding wizard (`npx fuenzer-lab` / `fuenzer-lab onboard`)

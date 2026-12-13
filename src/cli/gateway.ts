@@ -78,6 +78,10 @@ export function registerGateway(program: Command): void {
         language: ctx.config.report.language,
         createLab,
         openLab: openLabById,
+        presets: Object.entries(ctx.config.llm.presets).map(([name, p]) => ({
+          name,
+          label: p.label,
+        })),
         run: (lab, req, progress) => runPipeline(lab, req, ctx.deps, progress),
         saveUpload,
         recordChannel,

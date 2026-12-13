@@ -28,6 +28,8 @@ export interface RouterDeps {
   editIntervalMs?: number;
   /** Access rules; without it every chat may create Labs and run without limits (tests, dev). */
   access?: Access;
+  /** Model presets the operator allows for `/lab model` (config.json llm.presets). */
+  presets?: { name: string; label: string }[];
 }
 
 /** A Lab id + invite code at the end of `/lab new "Title" FZI-XXXXXX`. */
@@ -42,6 +44,7 @@ const T = {
       '/lab join FZ-XXXX — sambungkan chat ini ke Lab yang sudah ada',
       '/lab status — ringkasan Lab dan kode gabung',
       '/lab code reset — buat kode gabung baru',
+      '/lab model — lihat/ganti model AI Lab ini',
       '/whoami — ID kamu (untuk admin)',
       '/ask <pertanyaan> — atau mention/balas bot',
       '/report — laporan terbaru (DOCX)',
@@ -88,6 +91,14 @@ const T = {
     emptyAsk: 'Tulis pertanyaannya, mis.: /ask cari 10 referensi tentang media sosial dan IPK.',
     newCode: (c: string) =>
       `Kode gabung baru: ${c} (berlaku 7 hari). Kode lama tidak berlaku lagi.`,
+    noPresets: 'Admin belum menyediakan pilihan model. Lab ini memakai model bawaan.',
+    modelList: (cur: string, list: string) =>
+      `🤖 Model Lab ini: ${cur}\n\nPilihan:\n${list}\n\nGanti dengan /lab model <nama>, atau /lab model default.`,
+    defaultModel: 'bawaan',
+    badPreset: (n: string) => `Pilihan model "${n}" tidak ada. Lihat daftarnya dengan /lab model.`,
+    modelSet: (n: string) =>
+      `✅ Model Lab ini sekarang: ${n}. Berlaku untuk semua platform yang terhubung.`,
+    modelLabel: 'Model AI',
   },
   en: {
     help: [
@@ -97,6 +108,7 @@ const T = {
       '/lab join FZ-XXXX — link this chat to an existing Lab',
       '/lab status — Lab summary and join code',
       '/lab code reset — new join code',
+      '/lab model — show or change the AI model of this Lab',
       '/whoami — your user id (for admins)',
       '/ask <question> — or mention / reply to the bot',
       '/report — latest report (DOCX)',
@@ -142,6 +154,13 @@ const T = {
     noRefs: 'No verified references yet.',
     emptyAsk: 'Add your question, e.g. /ask find 10 references about social media and GPA.',
     newCode: (c: string) => `New join code: ${c} (valid 7 days). The old code no longer works.`,
+    noPresets: 'The admin has not set up model choices. This Lab uses the default models.',
+    modelList: (cur: string, list: string) =>
+      `🤖 This Lab's model: ${cur}\n\nChoices:\n${list}\n\nChange it with /lab model <name>, or /lab model default.`,
+    defaultModel: 'default',
+    badPreset: (n: string) => `There is no model choice "${n}". See the list with /lab model.`,
+    modelSet: (n: string) => `✅ This Lab now uses: ${n}. It applies on every linked platform.`,
+    modelLabel: 'AI model',
   },
 } as const;
 
@@ -377,6 +396,15 @@ export class Router {
         await r.reply(this.t.inviteCreated(inv.code, uses, days));
         return;
       }
+      case 'model': {
+        const row = state.labFor(m.platform, m.channelId);
+        if (!row) {
+          await r.reply(this.t.needLab);
+          return;
+        }
+        await r.reply(await this.model(row.id, (rest[0] ?? '').toLowerCase()));
+        return;
+      }
       case 'status': {
         const row = state.labFor(m.platform, m.channelId);
         if (!row) {
@@ -449,11 +477,37 @@ export class Router {
     if (n >= 3 && m.respond.leave) await this.expel(m);
   }
 
+  /** `/lab model [name|default]`: the choice lives in lab.json, so every platform shares it. */
+  private async model(labId: string, choice: string): Promise<string> {
+    const presets = this.deps.presets ?? [];
+    if (!presets.length) return this.t.noPresets;
+    const lab = await this.deps.openLab(labId, new Progress());
+    const meta = (await lab.disk.getJson<Record<string, unknown>>('lab.json')) ?? {};
+    const name = (n: string) => {
+      const p = presets.find((x) => x.name === n);
+      return p?.label ? `${p.name} (${p.label})` : n;
+    };
+    if (!choice) {
+      const cur = typeof meta.model === 'string' ? meta.model : '';
+      const list = presets.map((p) => `${p.name === cur ? '•' : '◦'} ${name(p.name)}`).join('\n');
+      return this.t.modelList(cur ? name(cur) : this.t.defaultModel, list);
+    }
+    if (choice === 'default') {
+      delete meta.model;
+      await lab.disk.putJson('lab.json', meta);
+      return this.t.modelSet(this.t.defaultModel);
+    }
+    if (!presets.some((p) => p.name === choice)) return this.t.badPreset(choice);
+    await lab.disk.putJson('lab.json', { ...meta, model: choice });
+    return this.t.modelSet(name(choice));
+  }
+
   private async status(labId: string): Promise<string> {
     const state = this.deps.state;
     const row = state.getLab(labId)!;
     const lab = await this.deps.openLab(labId, new Progress());
-    const [inputs, refs, reports] = await Promise.all([
+    const [meta, inputs, refs, reports] = await Promise.all([
+      lab.disk.getJson<{ model?: string }>('lab.json'),
       lab.disk.list('inputs/'),
       lab.disk.getJson<Reference[]>('research/refs.json'),
       lab.disk.list('reports/'),
@@ -471,6 +525,9 @@ export class Router {
       `${id ? 'Referensi terverifikasi' : 'Verified references'}: ${refs?.length ?? 0}`,
       `${id ? 'Laporan' : 'Reports'}: ${versions.length ? versions.map((v) => `v${v}`).join(', ') : '-'}`,
       `${id ? 'Kode gabung' : 'Join code'}: ${code}`,
+      ...(this.deps.presets?.length
+        ? [`${this.t.modelLabel}: ${meta?.model ?? this.t.defaultModel}`]
+        : []),
       ...(this.deps.access ? [`${this.t.runsLeft}: ${this.deps.access.runsLeft(labId)}`] : []),
     ].join('\n');
   }

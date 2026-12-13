@@ -3,7 +3,7 @@ import type { Command } from 'commander';
 import pc from 'picocolors';
 import type { Config, Secrets } from '../config/schema.js';
 import { loadConfig, loadSecrets, paths } from '../config/store.js';
-import { llmKey } from '../llm/providers.js';
+import { llmKey, slotKey } from '../llm/providers.js';
 import * as c from './checks.js';
 
 const sameSlot = (cfg: Config) => JSON.stringify(cfg.llm.fast) === JSON.stringify(cfg.llm.smart);
@@ -67,6 +67,18 @@ export async function runDoctor(opts: { quick?: boolean } = {}): Promise<boolean
   if (smart !== 'skip') add('LLM (smart)', smart);
   const fb = config.llm.fallback;
   if (fb) add('LLM (backup)', await c.checkLlm(fb, llmKey(config, s, 'fallback'), 'fallback'));
+  // `/lab model` presets: check each distinct model once (a tool call each).
+  const seen = new Set([config.llm.fast, config.llm.smart].map((x) => JSON.stringify(x)));
+  for (const [name, p] of Object.entries(config.llm.presets)) {
+    for (const [role, slot] of [
+      ['fast', p.fast],
+      ['smart', p.smart],
+    ] as const) {
+      if (seen.has(JSON.stringify(slot))) continue;
+      seen.add(JSON.stringify(slot));
+      add(`Preset ${name} (${role})`, await c.checkLlm(slot, slotKey(config, s, slot), role));
+    }
+  }
   add('OpenAlex', openalex);
   add('Crossref', crossref);
 

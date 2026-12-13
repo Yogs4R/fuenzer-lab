@@ -12,7 +12,7 @@ for (const k of Object.keys(process.env))
   if (/^(FZ_LLM_|ARCHIL_|CROSSREF_)/.test(k)) delete process.env[k];
 
 const { loadConfig, saveSecrets } = await import('../src/config/store.js');
-const { llmKey } = await import('../src/llm/providers.js');
+const { llmKey, slotKey } = await import('../src/llm/providers.js');
 
 describe('config', () => {
   it('migrates the old single-provider llm block to fast/smart slots', async () => {
@@ -75,5 +75,32 @@ describe('config', () => {
     await saveSecrets({ llmApiKey: 'fireworks-key' });
     assert.equal(loadSecrets().llmApiKey, 'fireworks-key');
     assert.equal(process.env.FZ_LLM_PROVIDER, undefined);
+  });
+});
+
+describe('model presets', () => {
+  it('parses presets and reuses the key of a role on the same provider', () => {
+    const config = ConfigSchema.parse({
+      llm: {
+        smart: { provider: 'fireworks', model: 'accounts/fireworks/models/x' },
+        presets: {
+          hemat: {
+            label: 'cheap',
+            fast: { model: 'a/b' },
+            smart: { provider: 'fireworks', model: 'y' },
+          },
+        },
+      },
+    });
+    const p = config.llm.presets.hemat!;
+    assert.equal(p.fast.provider, 'openrouter');
+    const secrets = { llmApiKey: 'or-key', llmSmartApiKey: 'fw-key' };
+    assert.equal(slotKey(config, secrets, p.fast), 'or-key');
+    assert.equal(slotKey(config, secrets, p.smart), 'fw-key');
+    assert.equal(
+      slotKey(config, secrets, { provider: 'groq', model: 'z', baseUrl: null }),
+      undefined,
+    );
+    assert.throws(() => ConfigSchema.parse({ llm: { presets: { 'Bad Name': p } } }));
   });
 });

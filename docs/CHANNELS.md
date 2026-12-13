@@ -64,6 +64,10 @@ fuenzer-lab gateway    # starts all enabled channels in one process
 
 Then in a chat: `/lab new "Social media & GPA"`, upload a CSV, and mention the bot with a question. In another platform, use `/lab join <code>` to continue the same Lab.
 
+## Model choices for Labs (optional)
+
+Add `llm.presets` to `~/.fuenzer-lab/config.json` (format in [ARCHITECTURE §7.2](./ARCHITECTURE.md)), run `fuenzer-lab doctor`, then `fuenzer-lab restart`. Groups pick one with `/lab model <name>`; every run of that Lab then uses it, on every platform. Each preset must use a provider you already have a key for.
+
 ## Access control (after the bots work)
 
 Every Lab is an Archil disk on your account and every request uses your LLM key, so the instance is private by default:

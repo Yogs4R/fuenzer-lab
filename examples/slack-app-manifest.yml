@@ -15,7 +15,7 @@ features:
   slash_commands:
     - command: /lab
       description: Create, join, or check a Lab
-      usage_hint: 'new "Title" | join FZ-XXXX | status | help'
+      usage_hint: 'new "Title" | join FZ-XXXX | status | model | help'
       should_escape: false
     - command: /ask
       description: Ask the research team

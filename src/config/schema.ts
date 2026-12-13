@@ -32,6 +32,15 @@ export const ModelSlotSchema = z.object({
 export type ModelSlot = z.infer<typeof ModelSlotSchema>;
 export type ModelRole = 'fast' | 'smart' | 'fallback';
 
+/** A named model pair the operator allows chat users to pick per Lab (`/lab model <name>`). */
+export const PresetSchema = z.object({
+  label: z.string().max(80).default(''),
+  fast: ModelSlotSchema,
+  smart: ModelSlotSchema,
+});
+export type Preset = z.infer<typeof PresetSchema>;
+export const PRESET_NAME = /^[a-z0-9][a-z0-9-]{0,19}$/;
+
 export const ConfigSchema = z.object({
   /** Each role has its own provider, so they can come from different providers. */
   llm: z
@@ -40,6 +49,8 @@ export const ConfigSchema = z.object({
       smart: ModelSlotSchema.prefault({}),
       /** Backup model for both roles when a provider fails (key, credit, rate limit, outage). */
       fallback: ModelSlotSchema.nullable().default(null),
+      /** Optional presets for `/lab model`; keys reuse the fast/smart/backup provider keys. */
+      presets: z.record(z.string().regex(PRESET_NAME), PresetSchema).default({}),
     })
     .prefault({}),
   archil: z.object({ region: z.enum(ARCHIL_REGIONS).default('aws-us-east-1') }).prefault({}),

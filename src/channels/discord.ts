@@ -21,7 +21,9 @@ const SLASH = [
     .setName('lab')
     .setDescription('Create, join, or inspect the Lab for this channel')
     .addStringOption((o) =>
-      o.setName('args').setDescription('new "Title" | join FZ-XXXX | status | code reset | leave'),
+      o
+        .setName('args')
+        .setDescription('new "Title" | join FZ-XXXX | status | model | code reset | leave'),
     ),
   new SlashCommandBuilder()
     .setName('ask')

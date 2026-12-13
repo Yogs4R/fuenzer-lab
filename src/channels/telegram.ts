@@ -5,7 +5,10 @@ import { chunkText } from './types.js';
 const MAX_TEXT = 4096;
 
 const BOT_COMMANDS = [
-  { command: 'lab', description: 'new "Title" | join FZ-XXXX | status | code reset | leave' },
+  {
+    command: 'lab',
+    description: 'new "Title" | join FZ-XXXX | status | model | code reset | leave',
+  },
   { command: 'ask', description: 'Ask the research team' },
   { command: 'report', description: 'Latest report (DOCX)' },
   { command: 'refs', description: 'DOI-verified references' },

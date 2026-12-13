@@ -33,6 +33,8 @@ export interface PipelineResult {
 export interface PipelineDeps {
   config: Config;
   models: { fast: LanguageModel; smart: LanguageModel };
+  /** Models of a `/lab model` preset; null when the preset no longer exists in config.json. */
+  modelsFor?(preset: string): Promise<{ fast: LanguageModel; smart: LanguageModel }> | null;
   openalexApiKey?: string;
 }
 
@@ -77,16 +79,21 @@ export async function runPipeline(
   progress: Progress,
 ): Promise<PipelineResult> {
   const runId = newRunId();
-  const { config, models } = deps;
+  const { config } = deps;
   const startExec = lab.disk.execCount;
 
-  const [memory, inputs, existingRefs, existingStats, version] = await Promise.all([
+  const [meta, memory, inputs, existingRefs, existingStats, version] = await Promise.all([
+    lab.disk.getJson<{ model?: string }>('lab.json'),
     readMemory(lab.disk),
     lab.disk.list('inputs/'),
     lab.disk.getJson<Reference[]>('research/refs.json'),
     lab.disk.getJson<Stats>('analysis/stats.json'),
     latestReportVersion(lab),
   ]);
+  const preset = meta?.model ? (deps.modelsFor?.(meta.model) ?? null) : null;
+  if (meta?.model && !preset)
+    progress.report('system', `Model preset "${meta.model}" is gone; using the default models`);
+  const models = preset ? await preset : deps.models;
   const inputFiles = inputs.map((o) => o.key);
   const dataFiles = inputFiles.filter((k) => DATA_EXT.test(k));
 
