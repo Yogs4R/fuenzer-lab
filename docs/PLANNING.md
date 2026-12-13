@@ -117,6 +117,8 @@ Rule: **if a block runs > 2 h late, apply the cut list (§4) immediately.**
 10. Roadmap, license, Fuenzer ecosystem link
 
 ## 6. Demo video script (≤ 3 min)
+Full script, copy-paste messages and recording checklist: [DEMO.md](./DEMO.md). Outline:
+
 | Time | Scene |
 |---|---|
 | 0:00–0:15 | Hook: "Group research is chaos. Meet Fuenzer Lab." Logo + one line |
