@@ -70,7 +70,7 @@ Rule: **if a block runs > 2 h late, apply the cut list (§4) immediately.**
 - [ ] **Optional (P2), only after Slack and the LLM fallback work:** `/lab model <preset>` so chat users can pick a model per Lab from an operator-approved list in `config.json` (e.g. `hemat`, `kuat`; each checked by `doctor`). The choice is stored in `lab.json` on the Lab disk, so it applies on every platform; `/lab status` shows it. Users never see or enter keys. ≈ 1–2 h
 - [ ] Reviewer agent (P1), only if Slack is done by 13:00
 - [x] `cli/labs.ts`: `list`, `pull`, `delete` (pull/delete never exec; a disk already gone is not an error). Test Labs f4a865 and 286dc2 deleted Dec 13.
-- [ ] Error UX: friendly messages for missing keys, rate limits, exec failures
+- [x] Error UX: friendly messages for missing keys, rate limits, exec failures (`core/errors.ts`; chat gets a short message, the gateway log gets the full error under a ref id)
 - [ ] README (see §5), architecture diagram PNG, `.env.example`, LICENSE (Apache-2.0)
 - [ ] `npm publish --dry-run`; test `npx` from a clean folder/user
 - [x] Graceful shutdown (SIGINT/SIGTERM) in the gateway (P0)

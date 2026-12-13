@@ -11,6 +11,7 @@ import {
   type ProgressEvent,
 } from './progress.js';
 import type { Access } from './access.js';
+import { classifyError, errorRef, friendlyError } from './errors.js';
 import type { State } from './state.js';
 
 type Lang = 'id' | 'en';
@@ -151,11 +152,6 @@ function unquote(s: string): string {
     .trim();
 }
 
-function errorText(err: unknown): string {
-  const msg = err instanceof Error ? err.message : String(err);
-  return msg.length > 400 ? `${msg.slice(0, 400)}…` : msg;
-}
-
 /** Live progress message: one line per agent, edited at most every `interval` ms. */
 class ProgressMessage {
   private lines = new Map<AgentName, string>();
@@ -233,7 +229,7 @@ export class Router {
 
   async handle(m: IncomingMessage): Promise<void> {
     const task = this.dispatch(m).catch(async (err) => {
-      await m.respond.reply(this.t.failed(errorText(err))).catch(() => undefined);
+      await m.respond.reply(this.t.failed(this.explain(err, m))).catch(() => undefined);
     });
     this.inflight.add(task);
     try {
@@ -395,6 +391,16 @@ export class Router {
     }
   }
 
+  /** Log the full error for the operator; give the chat a short, actionable message. */
+  private explain(err: unknown, m: IncomingMessage): string {
+    const ref = errorRef();
+    console.error(
+      `[error ${ref}] ${m.platform}:${m.channelId} ${classifyError(err)}:`,
+      err instanceof Error ? (err.stack ?? err.message) : err,
+    );
+    return friendlyError(err, this.deps.language, ref);
+  }
+
   private key(m: IncomingMessage): string {
     return `${m.platform}:${m.channelId}`;
   }
@@ -477,7 +483,7 @@ export class Router {
         if (f.size > 20 * 1024 * 1024) throw new Error('> 20 MB');
         saved.push(await this.deps.saveUpload(lab, f.name, await f.fetch()));
       } catch (err) {
-        await m.respond.reply(this.t.uploadFail(f.name, errorText(err)));
+        await m.respond.reply(this.t.uploadFail(f.name, this.explain(err, m)));
       }
     }
     if (saved.length) await m.respond.reply(this.t.saved(saved));
@@ -509,7 +515,7 @@ export class Router {
       await r.reply(result.summary || '✅');
       await this.sendResultFiles(m, lab, result.files);
     } catch (err) {
-      await live.finish(this.t.failed(errorText(err)));
+      await live.finish(this.t.failed(this.explain(err, m)));
     } finally {
       this.busy.delete(labId);
     }

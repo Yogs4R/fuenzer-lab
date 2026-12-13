@@ -4,6 +4,7 @@ import pc from 'picocolors';
 import pkg from '../../package.json' with { type: 'json' };
 import { existsSync } from 'node:fs';
 import { paths } from '../config/store.js';
+import { classifyError, friendlyError } from '../core/errors.js';
 import { registerAccess } from './access.js';
 import { registerDoctor } from './doctor.js';
 import { registerGateway } from './gateway.js';
@@ -31,7 +32,10 @@ program.action(async () => {
 try {
   await program.parseAsync(process.argv);
 } catch (e) {
+  // The operator sees the real message; a hint is added when the cause is a known one.
+  const kind = classifyError(e);
   console.error(pc.red(`✖ ${(e as Error).message}`));
+  if (kind !== 'unknown') console.error(pc.yellow(`  ${friendlyError(e, 'en')}`));
   if (process.env.FZ_DEBUG) console.error(e);
   process.exit(1);
 }
