@@ -9,6 +9,7 @@ import {
   type ChatInputCommandInteraction,
   type Guild,
   type Message,
+  type RESTOptions,
 } from 'discord.js';
 import type { Channel, IncomingFile, IncomingMessage, MessageHandle, Responder } from './types.js';
 import { chunkText } from './types.js';
@@ -52,6 +53,10 @@ export class DiscordChannel implements Channel {
       GatewayIntentBits.DirectMessages,
     ],
     partials: [Partials.Channel],
+    // discord.js sends uploads with its own undici 6 `request`, but loading undici 8 (used by
+    // the Archil and Slack SDKs) replaces the global dispatcher, which then rejects Node's
+    // FormData. Node's fetch serialises the body itself, so file uploads work.
+    rest: { makeRequest: fetch as unknown as RESTOptions['makeRequest'] },
   });
 
   constructor(private token: string) {}
