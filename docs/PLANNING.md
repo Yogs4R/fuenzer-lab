@@ -61,10 +61,10 @@ Rule: **if a block runs > 2 h late, apply the cut list (§4) immediately.**
 - [x] "revise" intent: the Writer edits an existing report → `reports/v2`
 - [x] Per-role LLM providers: fast and smart can each use a different provider and key (`llm.fast` / `llm.smart`, `FZ_LLM_SMART_*`); old config migrated.
 - [x] Tests (`npm test`): state, router with a fake chat (Telegram → Discord join, upload, ask, busy lock), citations, upload names.
-- [ ] ✅ **Milestone:** create a Lab in Telegram, upload a CSV, get the report → `/lab join` in Discord → "revise section 2 in English" → v2 delivered. Code done and simulated in tests; live test runs on the maintainer's VPS (bot tokens cannot be used from the cloud dev session).
+- [x] ✅ **Milestone:** create a Lab in Telegram, upload a CSV, get the report → `/lab join` in Discord → "revise section 2 in English" → v2 delivered. Passed Dec 13 on the VPS: one Lab linked from Telegram, Discord and Slack; v2 report with 5 charts delivered in Telegram and Discord. Fixed on the way: Discord file uploads (undici dispatcher clash), `.env` reload after onboarding, Fireworks model ID, a notice when analysis is asked for without data.
 
 ### D3 — Mon: Slack, polish, docs, video (≈ 15 h)
-- [x] `channels/slack.ts` (Bolt Socket Mode, slash commands, `files.uploadV2`), written in D2; live test on the VPS
+- [x] `channels/slack.ts` (Bolt Socket Mode, slash commands, `files.uploadV2`), written in D2; `/lab join` tested live on the VPS Dec 13
 - [ ] LLM fallback: when a provider fails (5xx, rate limit, retired model) retry the step on a configured backup provider/model; wizard + `doctor` support; ≈ 1–2 h
 - [ ] **Optional (P2), only after Slack and the LLM fallback work:** `/lab model <preset>` so chat users can pick a model per Lab from an operator-approved list in `config.json` (e.g. `hemat`, `kuat`; each checked by `doctor`). The choice is stored in `lab.json` on the Lab disk, so it applies on every platform; `/lab status` shows it. Users never see or enter keys. ≈ 1–2 h
 - [ ] Reviewer agent (P1), only if Slack is done by 13:00

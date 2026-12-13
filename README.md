@@ -136,7 +136,7 @@ You bring your own keys. The main cost is LLM inference.
 - [x] Day-0 spike: Archil disk, exec, file API, `createDiskTools`
 - [x] Core engine + `fuenzer-lab run`
 - [x] Onboarding wizard + `doctor`
-- [x] Telegram, Discord and Slack adapters, `gateway`, join codes for cross-platform Labs (live test on a VPS pending)
+- [x] Telegram, Discord and Slack adapters, `gateway`, join codes for cross-platform Labs (tested live on a VPS)
 - [ ] Reviewer agent, service install (pm2/systemd), `install.sh`
 - [ ] Demo video
 
