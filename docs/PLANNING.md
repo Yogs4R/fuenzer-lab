@@ -112,7 +112,7 @@ Design: one-page mockup from Stitch (`code.html`, Tailwind, light/dark, EN/ID to
 5. Slack slash commands → mention-only on Slack
 6. Provider list → keep OpenRouter, Gemini, OpenAI, Anthropic, and custom OpenAI-compatible (the custom option still covers Fireworks, AI/ML API, Groq, etc. via base URL)
 
-0. Landing page (`lab.fuenzer.web.id`) → keep the README as the only page; cut first if the video or the release is at risk
+7. Landing page (`lab.fuenzer.web.id`) → keep the README as the only page. Cut this **first** if the video or the release is at risk.
 
 **Never cut:** Archil disk memory, `disk.exec` analysis, DOI verification, the cross-platform demo, the video.
 
