@@ -80,6 +80,16 @@ Rule: **if a block runs > 2 h late, apply the cut list (§4) immediately.**
 - [x] Deploy the gateway to the VPS with the new flow (or manually if P1 was cut); confirm the bots survive a restart and a VPS reboot. Done Dec 13: systemd service, access control (admin + invite), GitHub Actions SSH deploy, reboot test all passed; test Lab 992ed4 deleted.
 - [ ] Record the demo video (script in §6) by **21:00**, using the VPS-hosted gateway; edit + upload as unlisted by **23:59**
 
+### Landing page `lab.fuenzer.web.id` (P2, added Dec 13; never at the expense of the video)
+Design: one-page mockup from Stitch (`code.html`, Tailwind, light/dark, EN/ID toggle). Code lives in `site/` in this repo (open source), deployed separately from the gateway.
+- [ ] Import the mockup into `site/`: compiled Tailwind instead of the CDN script, embedded base64 images extracted to `site/assets/` (WebP/PNG), no external image hosts
+- [ ] Fix content: real Telegram screenshot (the mockup links to an external placeholder), live GitHub star count or none (no hard-coded number), footer links to Security / Code of conduct / npm instead of non-existent Privacy and Terms pages, the footer logo, the `doctor` screenshot cropped to the passing run
+- [ ] EN/ID toggle that translates all copy, not only headings
+- [ ] SEO and sharing: title/description, Open Graph image, favicon from the logo
+- [ ] Serve `install.sh` at `https://lab.fuenzer.web.id/install.sh` (copied from the repo root at deploy time, so it never drifts)
+- [ ] Deploy workflow for `site/` (GitHub Pages + custom domain; DNS `CNAME lab` by the maintainer); `ci.yml` ignores `site/**` so page edits never restart the VPS gateway
+- [ ] Link the page from the README and the GitHub repo "website" field; demo video embed once the YouTube link exists
+
 ### D4 — Tue morning: ship (by 12:00)
 - [x] Tag `v0.1.0` (`npm version 0.1.0`, push with tags): `auto-release.yml` runs CI, publishes to npm (needs the `NPM_TOKEN` secret) and writes the GitHub release notes from Conventional Commits ([RELEASING.md](./RELEASING.md))
 - [ ] YouTube link in the README
@@ -101,6 +111,8 @@ Rule: **if a block runs > 2 h late, apply the cut list (§4) immediately.**
 4. Report versioning → overwrite `reports/latest/`
 5. Slack slash commands → mention-only on Slack
 6. Provider list → keep OpenRouter, Gemini, OpenAI, Anthropic, and custom OpenAI-compatible (the custom option still covers Fireworks, AI/ML API, Groq, etc. via base URL)
+
+0. Landing page (`lab.fuenzer.web.id`) → keep the README as the only page; cut first if the video or the release is at risk
 
 **Never cut:** Archil disk memory, `disk.exec` analysis, DOI verification, the cross-platform demo, the video.
 
