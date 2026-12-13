@@ -119,3 +119,82 @@ summary::-webkit-details-marker {
 .legal code {
   @apply font-mono text-mono-sm;
 }
+
+/* Press feedback for the GitHub buttons */
+.press {
+  transition:
+    transform 120ms cubic-bezier(0.2, 0, 0, 1),
+    opacity 120ms ease-out;
+}
+.press:active {
+  transform: scale(0.95);
+}
+
+/* AI provider carousel: three rows, right / left / right; hover pauses a row */
+.marquee-row {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 40s linear infinite;
+}
+.marquee-track.marquee-right {
+  animation-name: marquee-right;
+}
+.marquee-row:hover .marquee-track,
+.marquee-row:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-group {
+  display: flex;
+  gap: 16px;
+  padding-right: 16px;
+}
+.provider-card {
+  min-width: 13rem;
+  transition:
+    transform 200ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 120ms ease-out,
+    box-shadow 200ms ease-out;
+}
+.provider-card:hover {
+  transform: translateY(-2px);
+  @apply border-light-primary dark:border-dark-primary;
+  box-shadow: 0 6px 16px -8px rgba(16, 20, 18, 0.25);
+}
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+  }
+  .marquee-group[aria-hidden='true'] {
+    display: none;
+  }
+  .marquee-group {
+    flex-wrap: wrap;
+  }
+  .marquee-row {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}

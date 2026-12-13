@@ -34,6 +34,35 @@
     syncThemeIcon();
   });
 
+  // Mobile menu
+  var menuBtn = document.getElementById('menu-toggle');
+  var menu = document.getElementById('mobile-menu');
+  function setMenu(open) {
+    if (!menuBtn || !menu) return;
+    menu.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.getElementById('menu-icon').textContent = open ? 'close' : 'menu';
+  }
+  if (menuBtn && menu) {
+    menuBtn.addEventListener('click', function () {
+      setMenu(menu.hidden);
+    });
+    menu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        setMenu(false);
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !menu.hidden) {
+        setMenu(false);
+        menuBtn.focus();
+      }
+    });
+    matchMedia('(min-width: 768px)').addEventListener('change', function (e) {
+      if (e.matches) setMenu(false);
+    });
+  }
+
   // Copy helper
   function copy(text, icon) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -135,8 +164,8 @@
     });
   });
   var fromUrl = new URLSearchParams(location.search).get('lang');
-  var initial =
-    fromUrl || read('fz-lang') || (/^(id|ms)\b/i.test(navigator.language || '') ? 'id' : 'en');
+  // English unless the visitor picked a language (saved) or the link asks for one (?lang=id).
+  var initial = fromUrl || read('fz-lang') || 'en';
   if (initial !== 'en') setLang(initial, Boolean(fromUrl));
 
   // Demo video: set data-youtube-id on #demo-video once the video is public

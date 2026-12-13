@@ -226,6 +226,7 @@ window.FZ_I18N = {
     'footer.privacy': 'Privacy policy',
     'footer.tos': 'Terms of service',
     'legal.back': 'Back to home',
+    'aria.menu': 'Open menu',
   },
   id: {
     'meta.title': 'Fuenzer Lab — Tim riset multi-agen untuk kelompok mahasiswa',
@@ -452,5 +453,6 @@ window.FZ_I18N = {
     'footer.privacy': 'Kebijakan privasi',
     'footer.tos': 'Ketentuan layanan',
     'legal.back': 'Kembali ke beranda',
+    'aria.menu': 'Buka menu',
   },
 };

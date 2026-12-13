@@ -9,17 +9,15 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Terms of service · Fuenzer Lab</title>
     <meta content="Terms for using the Fuenzer Lab website and software." name="description" />
+    <meta content="#FAF9F6" name="theme-color" />
     <link href="https://lab.fuenzer.web.id/tos" rel="canonical" />
-    <meta content="#FAF9F6" media="(prefers-color-scheme: light)" name="theme-color" />
-    <meta content="#121412" media="(prefers-color-scheme: dark)" name="theme-color" />
 
     <link href="assets/favicon-32.png" rel="icon" sizes="32x32" type="image/png" />
     <link href="assets/apple-touch-icon.png" rel="apple-touch-icon" />
     <script>
       (function () {
         try {
-          var t = localStorage.getItem('fz-theme');
-          if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches))
+          if (localStorage.getItem('fz-theme') === 'dark')
             document.documentElement.classList.add('dark');
         } catch (e) {}
       })();
@@ -31,7 +29,7 @@
       rel="stylesheet"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;icon_names=admin_panel_settings,api,arrow_back,arrow_forward,article,calculate,check,confirmation_number,content_copy,dark_mode,description,dns,expand_more,fact_check,folder_shared,forum,hub,light_mode,menu_book,play_arrow,play_circle,query_stats,report_problem,speed,terminal,verified&amp;display=block"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;icon_names=admin_panel_settings,api,arrow_back,arrow_forward,arrow_outward,article,calculate,check,close,confirmation_number,content_copy,dark_mode,description,dns,expand_more,fact_check,folder_shared,forum,hub,light_mode,menu,menu_book,play_arrow,play_circle,query_stats,report_problem,speed,terminal,verified&amp;display=block"
       rel="stylesheet"
     />
     <link href="styles.css" rel="stylesheet" />
@@ -47,7 +45,7 @@
           class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md"
         >
           <a
-            class="flex items-center gap-gutter-sm text-light-on-surface dark:text-dark-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary rounded"
+            class="flex items-center gap-gutter-sm text-light-on-surface dark:text-dark-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary rounded shrink-0"
             href="/"
           >
             <img
@@ -58,7 +56,9 @@
               srcset="assets/logo-64.webp 1x, assets/logo-128.webp 2x"
               width="64"
             />
-            <span class="font-title text-title-md tracking-tight">Fuenzer Lab</span>
+            <span class="font-title text-title-md tracking-tight whitespace-nowrap"
+              >Fuenzer Lab</span
+            >
           </a>
 
           <div class="flex items-center gap-gutter-sm">
