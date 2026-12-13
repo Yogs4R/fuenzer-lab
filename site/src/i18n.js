@@ -226,5 +226,229 @@ window.FZ_I18N = {
     copied: 'Copied',
     nav_faq: 'FAQ',
   },
-  id: {},
+  id: {
+    'meta.title': 'Fuenzer Lab — Tim riset multi-agen untuk kelompok mahasiswa',
+    'meta.description':
+      'Tim riset multi-agen untuk kelompok mahasiswa yang hadir di chat (Telegram, Discord, Slack) dan terminal, dengan memori bersama di disk Archil. Open source, Apache-2.0.',
+    'aria.theme': 'Ganti tema warna',
+    'aria.copy': 'Salin perintah instalasi',
+    'aria.star': 'Beri bintang fuenzer-lab di GitHub',
+    copied: 'Tersalin',
+    nav_how: 'Cara kerja',
+    nav_features: 'Fitur',
+    nav_platforms: 'Platform',
+    nav_lecturers: 'Untuk dosen',
+    nav_quickstart: 'Mulai cepat',
+    nav_faq: 'FAQ',
+    hero_title: 'Tim riset untuk kelompok belajarmu. Satu memori di setiap chat.',
+    hero_pitch:
+      'Tim riset multi-agen untuk kelompok mahasiswa yang hadir di chat dan terminal kalian, dengan memori bersama di disk Archil.',
+    cta_github: 'Lihat di GitHub',
+    cta_demo: 'Tonton demo',
+    problem_heading: 'Kenapa riset kelompok sering tersendat',
+    problem_sub:
+      'Asisten AI biasa bekerja untuk satu orang di satu halaman web, tanpa akses ke data kelompok dan tanpa memori bersama.',
+    'problem.1': 'Tercecer di banyak aplikasi chat',
+    'problem.2':
+      'Satu anggota lebih suka Telegram, lab memakai Discord, organisasi kampus memakai Slack. File dan keputusan tenggelam di riwayat chat.',
+    'problem.3': 'Berjam-jam mencari referensi',
+    'problem.4':
+      'Mencari paper yang kredibel dan terverifikasi, apalagi dari jurnal berbahasa Inggris dan Indonesia, menghabiskan malam-malam menjelang tenggat.',
+    'problem.5': 'Sitasi halusinasi',
+    'problem.6':
+      'Chatbot AI biasa sering mengarang judul paper, penulis, dan DOI yang gagal diverifikasi saat dosen memeriksanya.',
+    'problem.7': 'Analisis data jadi hambatan',
+    'problem.8':
+      'Statistik deskriptif, korelasi, dan grafik dari data survei CSV/XLSX butuh keahlian Python atau SPSS yang tidak dimiliki semua anggota.',
+    demo_heading: 'Satu Lab di tiga platform',
+    'demo.1':
+      'Unggah data survei di Telegram, minta revisi di Discord, lalu tarik laporan jadinya dari terminal.',
+    'demo.2': 'Video demo segera hadir',
+    'demo.3': '#ArchilHolidayHack · panduan 3 menit',
+    'demo.4':
+      'Satu putaran penuh: dataset diunggah di Telegram, Researcher dan Analyst bekerja paralel di Archil, revisi diminta di Discord, dan laporan ditarik dari terminal.',
+    how_heading: 'Cara kerja tim agen',
+    'how_it_works.1':
+      'Satu gateway Node.js yang ringan meneruskan pesan dari chat atau terminal ke lima agen khusus yang bekerja di atas disk Archil.',
+    'how_it_works.2': 'ALUR AGEN & ARSITEKTUR ARCHIL',
+    'how_it_works.3': 'Gateway berpikir & berbicara · Archil menyimpan & menghitung',
+    'how_it_works.4': '1. Orchestrator',
+    'how_it_works.5':
+      'Membaca memori Lab (<code>facts.md</code>, <code>decisions.md</code>), menulis <code>plan.json</code>, membagi tugas ke agen, lalu memperbarui memori.',
+    'how_it_works.6': 'model cepat',
+    'how_it_works.7': '2a. Researcher',
+    'how_it_works.8': 'paralel',
+    'how_it_works.9':
+      'Mencari di OpenAlex (kueri ID + EN) dan memverifikasi setiap DOI lewat Crossref. Menulis <code>refs.json</code> & <code>references.bib</code>.',
+    'how_it_works.10': '2b. Analyst',
+    'how_it_works.11': 'disk.exec',
+    'how_it_works.12':
+      'Menulis kode Python untuk CSV/XLSX kalian dan menjalankannya di microVM Archil (<code>python:3.13</code>) untuk menghasilkan grafik + <code>stats.json</code>.',
+    'how_it_works.13': '3. Writer',
+    'how_it_works.14':
+      'Menyusun <code>report.md</code> dan merender <code>report.docx</code> berisi grafik di dalam Archil. Hanya mengutip dari <code>refs.json</code>.',
+    'how_it_works.15': '4. Reviewer',
+    'how_it_works.16':
+      'Mencocokkan setiap angka dengan <code>stats.json</code> dan setiap sitasi dengan abstraknya; menandai klaim lemah sebelum laporan dikirim.',
+    'features.1': 'Dibuat untuk alur riset kelompok yang nyata',
+    'features.2':
+      'Semua yang dibutuhkan kelompok mahasiswa, dari pertanyaan awal hingga draf terverifikasi, tersimpan di satu disk Archil dan bisa diakses dari channel mana pun.',
+    'features.3': 'Memori Lab bersama',
+    'features.4':
+      'Satu disk Archil per kelompok menyimpan <code>facts.md</code>, <code>decisions.md</code>, <code>conversation.jsonl</code>, dan semua dataset yang diunggah dari platform mana pun.',
+    'features.5': 'Literatur dengan DOI terverifikasi',
+    'features.6':
+      'Mencari di OpenAlex dalam bahasa Indonesia dan Inggris, lalu memverifikasi setiap DOI ke Crossref sebelum Writer boleh mengutipnya.',
+    'features.7': 'Analisis Python di sandbox',
+    'features.8':
+      'Menjalankan statistik deskriptif, korelasi, perbandingan kelompok, dan grafik PNG dari unggahan CSV/XLSX di microVM Archil yang terisolasi (<code>disk.exec</code>).',
+    'features.9': 'DOCX & BibTeX yang terstruktur',
+    'features.10':
+      'Menghasilkan <code>report.md</code>, merender <code>report.docx</code> berisi grafik di dalam Archil, dan mengekspor <code>references.bib</code>.',
+    'features.11': 'Pemeriksaan otomatis oleh Reviewer',
+    'features.12':
+      'Memeriksa setiap angka dengan <code>stats.json</code> dan setiap sitasi dengan abstraknya, serta menandai klaim yang terlalu digeneralisasi dalam satu putaran.',
+    'features.13': 'Self-hosted & multi-channel',
+    'features.14':
+      'Berjalan sebagai satu gateway Node.js di laptop atau VPS 1 vCPU / 1 GB dengan dukungan Telegram, Discord, Slack, dan CLI, plus layanan <code>systemd</code>/<code>pm2</code>.',
+    platforms_heading: 'Satu Lab, semua platform',
+    'platforms.1':
+      'Mulai di Telegram, hubungkan Discord atau Slack dengan kode gabung (<code>/lab join FZ-XXXX</code>), lalu tarik file dari terminal. Disk yang sama, memori yang sama.',
+    'platforms.2': 'grup chat',
+    'platforms.3': 'Screenshot segera hadir',
+    'platforms.4':
+      'Unggah <code>survey.csv</code> lalu terima <code>report.docx</code> beserta grafik PNG yang dihasilkan.',
+    'platforms.5': 'channel server',
+    'platforms.6':
+      'Cek <code>/lab status</code>, bagikan kode gabung <code>FZ-XXXX</code>, dan unduh <code>report-v2.docx</code>.',
+    'platforms.7':
+      'Hubungkan workspace kampus dengan <code>/lab join</code>; semua memori dan file langsung tersinkron.',
+    'platforms.8': 'Perintah terminal (dari laptop atau server)',
+    'platforms.9': 'CLI · Laptop & VPS',
+    'platforms.10': 'Wizard pengaturan interaktif',
+    'platforms.11': 'Cek kesehatan config, LLM, Archil, dan token bot',
+    'platforms.12': 'Jalankan semua adapter channel yang aktif dalam satu proses',
+    'platforms.13': 'Pipeline lengkap dari terminal',
+    'platforms.14': 'Daftar Lab, unduh Lab ke folder, hapus Lab beserta disknya',
+    'platforms.15': 'Kode undangan, admin, dan batasan (siapa yang boleh membuat Lab)',
+    'platforms.16': 'Jalankan gateway di latar belakang, otomatis menyala saat boot',
+    'platforms.17': 'Kelola layanan latar belakang; update menarik versi baru lalu restart',
+    honest_heading: 'Jujur sejak dirancang',
+    'honest.1':
+      'Dibuat sebagai asisten riset yang hasilnya ditinjau mahasiswa, bukan mesin pembuat makalah yang tidak transparan.',
+    'honest.2': 'Setiap referensi terverifikasi DOI',
+    'honest.3':
+      'Writer hanya boleh mengutip referensi yang ada di <code>refs.json</code>, yang sudah diverifikasi ke Crossref.',
+    'honest.4': 'Angka berasal dari data kalian',
+    'honest.5':
+      'Statistik dan grafik dihitung oleh skrip Python yang dijalankan di dalam Archil dan disimpan ke <code>stats.json</code>.',
+    'honest.6': 'Reviewer memperbaiki klaim sebelum kalian melihatnya',
+    'honest.7':
+      'Reviewer memeriksa angka terhadap <code>stats.json</code> dan menandai klaim kausal atau yang terlalu digeneralisasi dalam satu putaran.',
+    'honest.8': 'Penanda draf yang jelas',
+    'honest.9':
+      'Setiap laporan diakhiri dengan: <span class="italic">"AI-assisted draft. Review before submission."</span>',
+    archil_heading: 'Ditenagai Archil',
+    'archil.1':
+      'Archil adalah inti Fuenzer Lab, bukan tambahan. Setiap Lab adalah satu disk Archil terisolasi berisi file biasa yang bisa dibaca klien S3 mana pun.',
+    'archil.2': 'Disk (<code>createDisk</code> / <code>getDisk</code>)',
+    'archil.3':
+      'Satu disk per Lab memisahkan tiap kelompok dan menjadi memori bersama di CLI, Telegram, Discord, dan Slack.',
+    'archil.4': 'Eksekusi serverless (<code>disk.exec</code>)',
+    'archil.5':
+      'Analisis data Python, grafik matplotlib, dan render DOCX berjalan di microVM terisolasi yang langsung me-mount file Lab.',
+    'archil.6': 'Tool AI SDK (<code>createDiskTools</code>)',
+    'archil.7':
+      'Tool read, write, list, dan grep dari <code>@archildata/ai-sdk</code> diberikan langsung ke agen, terbatas pada disk Lab.',
+    'archil.8': 'archil://lab-becb0c/',
+    lecturers_heading: 'Dibuat untuk dosen & asisten dosen',
+    'lecturers.1':
+      'Jalankan satu instance sendiri untuk kelas Anda. Lab tersimpan di akun Archil Anda, proses memakai kunci LLM Anda, dan akses tetap di bawah kendali Anda.',
+    'lecturers.2': 'Kode undangan untuk Lab',
+    'lecturers.3':
+      'Terbitkan kode undangan (<code>FZI-XXXXXX</code>) dengan batas waktu dan jumlah pakai per kelas, sehingga hanya mahasiswa Anda yang bisa membuat Lab.',
+    'lecturers.4': 'Admin lewat <code>/whoami</code>',
+    'lecturers.5':
+      'Jalankan <code>/whoami</code> di chat lalu daftarkan asisten dosen dengan <code>fuenzer-lab access admin add &lt;id&gt;</code>.',
+    'lecturers.6': 'Batas harian per Lab',
+    'lecturers.7':
+      'Batasi jumlah permintaan harian per Lab, dan bot otomatis keluar dari grup Telegram yang tidak berwenang.',
+    'lecturers.8': 'VPS 1 vCPU / 1 GB',
+    'lecturers.9':
+      'Berjalan sebagai layanan <code>systemd</code> atau <code>pm2</code> tanpa port masuk yang terbuka dan tanpa IP publik.',
+    quickstart_heading: 'Mulai cepat dalam 3 langkah',
+    'quickstart.1':
+      'Butuh Node.js ≥ 22.19. Kunci disimpan secara lokal di <code>~/.fuenzer-lab/.env</code> (mode 600).',
+    'quickstart.2': 'Langkah 1 · Instal',
+    'quickstart.3':
+      'Jalankan langsung dengan npx, instal global dengan npm, atau pakai <code>install.sh</code> di Linux/macOS.',
+    'quickstart.4': 'Langkah 2 · Onboard',
+    'quickstart.5':
+      'Wizard interaktif mengatur kunci & region Archil, kunci LLM cepat/pintar, serta token Telegram, Discord, atau Slack.',
+    'quickstart.6': 'Langkah 3 · Doctor',
+    'quickstart.7':
+      'Memeriksa Node, config, disk uji Archil + <code>disk.exec</code>, tool calling LLM, OpenAlex, dan Crossref.',
+    'quickstart.8': 'fuenzer-lab doctor',
+    'quickstart.9': 'Semua pemeriksaan lolos',
+    'quickstart.10': 'Perintah chat (Telegram, Discord, Slack)',
+    'quickstart.11': 'Perintah slash & bot',
+    'quickstart.12': 'Buat Lab (disk Archil baru) dengan kode undangan dan dapatkan kode gabung',
+    'quickstart.13': 'Hubungkan channel ini ke Lab yang sudah ada',
+    'quickstart.14': 'Tampilkan ringkasan Lab',
+    'quickstart.15': 'Lihat atau pilih preset model AI untuk Lab ini (preset diatur oleh operator)',
+    'quickstart.16': 'Bertanya ke tim riset (atau mention / balas bot)',
+    'quickstart.17': 'Ambil laporan, referensi, atau file Lab terbaru',
+    'quickstart.18': 'Khusus admin: buat kode undangan',
+    'quickstart.19': 'Tampilkan user id kalian (untuk menjadi admin)',
+    'quickstart.20': 'Tampilkan bantuan',
+    byom_heading: 'Pakai model AI pilihan sendiri',
+    'byom.1':
+      'Tetapkan model <strong>cepat</strong> (perencanaan, pencarian literatur) dan model <strong>pintar</strong> (analisis, penulisan) secara terpisah, bahkan dari penyedia berbeda, plus model <strong>cadangan</strong> opsional untuk failover otomatis.',
+    'byom.2': 'Ollama (lokal)',
+    'byom.3': 'Kompatibel OpenAI',
+    cost_heading: 'Biaya operasional rendah dan transparan',
+    'cost.1':
+      'Kalian memakai kunci sendiri. Biaya yang berarti hanya inferensi LLM yang kalian pilih.',
+    'cost.2': '~ $0,001 / proses',
+    'cost.3': 'Archil serverless',
+    'cost.4':
+      'Sekitar 10–25 pemanggilan tool serverless per proses penuh. Paket Free Archil mencakup 5 disk dan 1.000 pemanggilan serverless per bulan.',
+    'cost.5': '$0 biaya API',
+    'cost.6': 'OpenAlex & Crossref',
+    'cost.7':
+      'OpenAlex menyediakan API key gratis untuk pencarian literatur, dan verifikasi DOI lewat Crossref gratis.',
+    'cost.8': '1 proses Node',
+    'cost.9': 'Gateway yang ringan',
+    'cost.10':
+      'Berjalan di laptop atau VPS 1 vCPU / 1 GB RAM karena semua komputasi Python berjalan di microVM Archil.',
+    faq_heading: 'Pertanyaan yang sering diajukan',
+    'faq.1': 'Apakah data saya privat?',
+    'faq.2':
+      'Ya. Setiap kelompok mendapat satu disk Archil terisolasi, dan rahasia tetap di <code>~/.fuenzer-lab/.env</code> (mode 600) di server Anda, tidak pernah ditulis ke disk Lab atau log.',
+    'faq.3': 'Bisakah ini mengerjakan tugas saya?',
+    'faq.4':
+      'Tidak. Fuenzer Lab menghasilkan draf terstruktur dan analisis statistik untuk ditinjau mahasiswa, bukan karya jadi untuk dikumpulkan. Selalu ikuti aturan kampus Anda tentang penggunaan AI.',
+    'faq.5': 'Bahasa apa saja yang didukung?',
+    'faq.6':
+      'Laporan bisa dibuat dalam Bahasa Indonesia atau Inggris, dan Researcher mencari di OpenAlex dalam kedua bahasa.',
+    'faq.7': 'Apakah bisa jalan di Windows?',
+    'faq.8':
+      'Bisa, <code>npx fuenzer-lab</code> dan CLI-nya berjalan di Windows (Node ≥ 22.19). Layanan latar belakang <code>systemd</code>/<code>pm2</code> dan <code>install.sh</code> ditujukan untuk Linux dan macOS.',
+    'faq.9': 'Berapa biayanya?',
+    'faq.10':
+      'Fuenzer Lab sendiri gratis dan open source (Apache-2.0). Anda memakai API key LLM sendiri; pemanggilan serverless Archil sekitar $0,001 per proses penuh (paket Free hingga 5 disk), dan OpenAlex/Crossref gratis.',
+    'faq.11': 'Apa bedanya dengan ChatGPT?',
+    'faq.12':
+      'ChatGPT dipakai sendiri-sendiri di halaman web. Fuenzer Lab memberi seluruh kelompok memori bersama di disk Archil lintas Telegram, Discord, Slack, dan CLI, memverifikasi setiap DOI lewat Crossref, dan menjalankan statistik Python sungguhan pada data yang kalian unggah.',
+    'cta.1': 'Siap menjalankan Lab pertama kelompokmu?',
+    'cta.2':
+      'Mulai di lokal dengan satu perintah atau self-host di VPS 1 vCPU. Gratis dan open source (Apache-2.0).',
+    'cta.3': 'Mulai cepat',
+    'cta.4': 'Lihat di GitHub',
+    'footer.docs': 'Dokumentasi',
+    'footer.security': 'Keamanan',
+    'footer.conduct': 'Kode etik',
+    'footer.copy': '© 2026 Fuenzer Lab · dibuat untuk #ArchilHolidayHack',
+    'footer.1': 'Open source · Apache-2.0',
+  },
 };
