@@ -20,6 +20,10 @@ If the gateway already runs in the foreground (for example in tmux), stop it fir
 
 Day-to-day commands: `status`, `logs -f`, `restart`, `stop`, `update` (git pull, `npm ci`, build, restart).
 
+To type `fuenzer-lab …` instead of `node dist/cli.js …`, run `npm link` once in `~/fuenzer-lab` (`sudo npm link` if Node came from apt and you get `EACCES`; not needed with nvm). It only links the command to this checkout, so automatic deploys keep working. Do not use `npx fuenzer-lab` here: it downloads the npm release instead of running this checkout.
+
+Limits are settings in `~/.fuenzer-lab/config.json`, not code: `fuenzer-lab access list` shows them, and for example `fuenzer-lab access set --runs-per-day 30` changes the daily runs per Lab and restarts the gateway. Admins are not limited.
+
 ## 2. Automatic deploys (GitHub Actions)
 
 `.github/workflows/ci.yml` runs typecheck, lint, format check, tests and build on every push and pull request. On a push to `main`, after those pass, the **deploy** job connects to the VPS over SSH and runs `node dist/cli.js update`, then checks that the service is running (and prints the last log lines if not). Pushes that only touch Markdown or `docs/` skip CI and deploy.
