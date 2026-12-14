@@ -92,20 +92,20 @@ Design: one-page mockup from Stitch (`code.html`, Tailwind, light/dark, EN/ID to
 - [x] Real Telegram screenshot
 - [x] Privacy policy (`/privacy`) and terms of service (`/tos`) pages, EN/ID; provider logos in the BYOM section
 - [x] Link the page from the README
-- [ ] GitHub repo "website" field (maintainer); [x] demo video: set `data-youtube-id` on `#demo-video` in `site/src/index.html` once the YouTube link exists
+- [x] GitHub repo "website" field (maintainer); demo video: set `data-youtube-id` on `#demo-video` in `site/src/index.html` once the YouTube link exists
 
 ### D4 — Tue morning: ship (by 12:00)
 - [x] Tag `v0.1.0` (`npm version 0.1.0`, push with tags): `auto-release.yml` runs CI, publishes to npm (needs the `NPM_TOKEN` secret) and writes the GitHub release notes from Conventional Commits ([RELEASING.md](./RELEASING.md))
 - [x] YouTube link in the README
-- [ ] X post (template in §7), tagging @archildata + #ArchilHolidayHack, with repo + video links
-- [ ] Verify all 4 eligibility items in an incognito window
+- [x] X post (template in §7), tagging @archildata + #ArchilHolidayHack, with repo + video links
+- [x] Verify all 4 eligibility items in an incognito window
 
 ## 3. Definition of done (submission)
 - [x] `npx fuenzer-lab` → onboarding → `doctor` all green on a clean machine (Windows 11 laptop, Node 24.22, Dec 13: Archil exec, Fireworks tool call, OpenAlex, Crossref all ✔)
 - [x] Works on CLI, Telegram, Discord, Slack
 - [x] Demo report: every citation is a verified DOI; charts embedded in DOCX
 - [x] README states exactly how Archil is used (disks, `disk.exec`, `createDiskTools`)
-- [ ] Public repo · public/unlisted YouTube video · X post live
+- [x] Public repo · public/unlisted YouTube video · X post live
 
 ## 4. Cut list (apply in this order if behind)
 1. Reviewer agent → move to the roadmap
