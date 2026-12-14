@@ -52,18 +52,31 @@ const ENTITIES: Record<string, string> = {
   nbsp: ' ',
 };
 
-/** Strip tags and decode HTML entities that Crossref metadata often contains. */
+/** Remove markup tags until none are left, so nested input such as `<<b>i>` cannot leave one. */
+function stripTags(s: string, tag: RegExp): string {
+  let prev: string;
+  do {
+    prev = s;
+    s = s.replace(tag, '');
+  } while (s !== prev);
+  return s;
+}
+
+/** Strip tags and decode HTML entities that Crossref metadata often contains. Tags that only
+ * appear after decoding (`&lt;i&gt;`) are stripped too; a bare `<` or `>` (p < .05) is kept. */
 export function clean(s: string): string {
-  return s
-    .replace(/<[^>]+>/g, '')
-    .replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (all, e: string) => {
+  const decoded = stripTags(s, /<[^>]*>/g).replace(
+    /&(#x?[0-9a-f]+|[a-z]+);/gi,
+    (all, e: string) => {
       if (e[0] === '#') {
         const code =
           e[1]?.toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
         return Number.isFinite(code) ? String.fromCodePoint(code) : all;
       }
       return ENTITIES[e.toLowerCase()] ?? all;
-    })
+    },
+  );
+  return stripTags(decoded, /<\/?[a-z][^<>]*>/gi)
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -176,8 +189,13 @@ export function makeKey(
   return key;
 }
 
+/** Make a value safe inside a BibTeX `{…}` field: braces are dropped, a backslash becomes
+ * \textbackslash{} (before anything adds one), and LaTeX special characters are escaped. */
 function bibEscape(s: string): string {
-  return s.replace(/[{}]/g, '').replace(/&/g, '\\&');
+  return s
+    .replace(/[{}]/g, '')
+    .replace(/\\/g, '\\textbackslash{}')
+    .replace(/[&%$#_]/g, (c) => `\\${c}`);
 }
 
 export function toBibtex(r: Reference): string {
@@ -187,7 +205,7 @@ export function toBibtex(r: Reference): string {
       'author',
       r.authors.map((a) => (a.given ? `${a.family}, ${a.given}` : a.family)).join(' and '),
     ],
-    ['title', `{${r.title}}`],
+    ['title', r.title],
     [type === 'article' ? 'journal' : 'publisher', type === 'article' ? r.container : r.publisher],
     ['year', r.year],
     ['volume', r.volume],
@@ -197,7 +215,11 @@ export function toBibtex(r: Reference): string {
   ];
   const body = fields
     .filter(([, v]) => v !== null && v !== undefined && v !== '')
-    .map(([k, v]) => `  ${k} = {${bibEscape(String(v))}}`)
+    .map(([k, v]) => {
+      // biblatex reads doi verbatim, so it keeps `_`; double braces keep the title's casing.
+      const value = k === 'doi' ? String(v).replace(/[{}\\]/g, '') : bibEscape(String(v));
+      return `  ${k} = {${k === 'title' ? `{${value}}` : value}}`;
+    })
     .join(',\n');
   return `@${type}{${r.key},\n${body}\n}`;
 }

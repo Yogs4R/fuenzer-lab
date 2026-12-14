@@ -1,7 +1,14 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { finalizeReport } from '../src/agents/writer.js';
-import { apaAuthors, apaInText, clean, splitName, type Reference } from '../src/tools/crossref.js';
+import {
+  apaAuthors,
+  apaInText,
+  clean,
+  splitName,
+  toBibtex,
+  type Reference,
+} from '../src/tools/crossref.js';
 import { chunkText } from '../src/channels/types.js';
 import { sanitizeFilename } from '../src/core/labs.js';
 
@@ -66,6 +73,36 @@ describe('citations', () => {
     );
     assert.deepEqual(splitName('Ns. Heribertus Handi'), { family: 'Handi', given: 'Heribertus' });
     assert.equal(clean('Teaching &amp; Learning'), 'Teaching & Learning');
+  });
+
+  it('strips nested and encoded tags but keeps comparison signs', () => {
+    assert.equal(clean('<jats:title>Effect of <i>X</i></jats:title>'), 'Effect of X');
+    assert.doesNotMatch(clean('a <<b>script>alert(1)<</b>/script> b'), /</);
+    assert.doesNotMatch(clean('<scr<b>ipt>x</scr</b>ipt>'), /<\/?script/i);
+    assert.equal(clean('&lt;script&gt;x&lt;/script&gt; y'), 'x y');
+    assert.equal(clean('Effect at p &lt; .05 and n &gt; 30'), 'Effect at p < .05 and n > 30');
+  });
+
+  it('escapes BibTeX fields, backslashes first', () => {
+    const bib = toBibtex({
+      key: 'ana2024effect',
+      doi: '10.1000/a_b',
+      title: 'Grades {and} 50% of C:\\temp & more_',
+      authors: [{ family: 'Ana', given: 'B.' }],
+      year: 2024,
+      type: 'journal-article',
+      container: 'J. #1',
+      volume: null,
+      issue: null,
+      pages: null,
+      publisher: null,
+      url: '',
+      apa: '',
+      inText: '',
+    } as Reference);
+    assert.match(bib, /title = \{\{Grades and 50\\% of C:\\textbackslash\{\}temp \\& more\\_\}\}/);
+    assert.match(bib, /journal = \{J\. \\#1\}/);
+    assert.match(bib, /doi = \{10\.1000\/a_b\}/);
   });
 });
 
