@@ -1,15 +1,76 @@
-# Fuenzer Lab
+<p align="center">
+  <img src="site/src/assets/og-image.png" alt="Fuenzer Lab: your study group's research team, in every chat" width="80%" />
+</p>
 
-> A multi-agent research team for student groups that lives in your chat (Telegram, Discord, Slack) and your terminal, with a shared memory on an [Archil](https://archil.com) disk.
+<h1 align="center">Fuenzer Lab</h1>
 
-[![CI](https://github.com/Yogs4R/fuenzer-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/Yogs4R/fuenzer-lab/actions/workflows/ci.yml)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
-![Node](https://img.shields.io/badge/node-%3E%3D22.19-brightgreen)
-![Status](https://img.shields.io/badge/status-beta-yellow)
+<p align="center">
+  <b>A multi-agent research team for student groups</b><br>
+  Lives in your chat (Telegram, Discord, Slack) and your terminal, with a shared memory on an <a href="https://archil.com">Archil</a> disk
+</p>
 
-Built for the **Archil Holiday Hackathon** (#ArchilHolidayHack). Part of the [Fuenzer](https://fuenzer.web.id) ecosystem. Website: **[lab.fuenzer.web.id](https://lab.fuenzer.web.id)** (source in [`site/`](./site)).
+<p align="center">
+  <a href="https://www.npmjs.com/package/fuenzer-lab"><img src="https://img.shields.io/npm/v/fuenzer-lab?style=flat-square&color=CB3837&logo=npm" alt="npm" /></a>
+  <a href="https://github.com/Yogs4R/fuenzer-lab/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Yogs4R/fuenzer-lab/ci.yml?branch=main&style=flat-square&label=CI" alt="CI" /></a>
+  <img src="https://img.shields.io/badge/Node-%3E%3D22.19-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node >= 22.19" />
+  <img src="https://img.shields.io/badge/TypeScript-6-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Storage-Archil-14532D?style=flat-square" alt="Archil" />
+  <img src="https://img.shields.io/badge/Chat-Telegram%20%C2%B7%20Discord%20%C2%B7%20Slack-26A5E4?style=flat-square" alt="Telegram, Discord, Slack" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue?style=flat-square" alt="License: Apache-2.0" /></a>
+  <img src="https://img.shields.io/badge/Status-beta-yellow?style=flat-square" alt="Status: beta" />
+</p>
+
+<p align="center">
+  <a href="https://lab.fuenzer.web.id">Website</a> •
+  <a href="https://youtu.be/X4VYfMaLSBE">Demo video</a> •
+  <a href="#try-it-on-telegram">Try it</a> •
+  <a href="#quick-start">Quick start</a> •
+  <a href="#how-fuenzer-lab-uses-archil">Archil</a> •
+  <a href="#commands">Commands</a> •
+  <a href="#security-and-academic-integrity">Security</a>
+</p>
+
+Built for the **Archil Holiday Hackathon** (#ArchilHolidayHack; [submission post on X](https://x.com/Yogs4R/status/2132382864230568105)). Part of the [Fuenzer](https://fuenzer.web.id) ecosystem. Website source is in [`site/`](./site).
 
 > **Beta.** Built during the hackathon (Dec 11–15, 2026). The CLI, the three chat bots, access control and the background service work and run on a VPS; see the [roadmap](#status--roadmap).
+
+## Demo
+
+<p align="center">
+  <a href="https://youtu.be/X4VYfMaLSBE"><img src="https://img.youtube.com/vi/X4VYfMaLSBE/maxresdefault.jpg" alt="Watch the Fuenzer Lab demo on YouTube" width="80%" /></a>
+</p>
+<p align="center">
+  <i>One Lab, three chat apps and a terminal: <a href="https://youtu.be/X4VYfMaLSBE">watch the demo on YouTube</a></i>
+</p>
+
+<p align="center">
+  <img src="site/src/assets/telegram.webp" alt="Fuenzer Lab in a Telegram group" width="28%" />
+  &nbsp;
+  <img src="site/src/assets/discord.webp" alt="Fuenzer Lab in Discord" width="33%" />
+  &nbsp;
+  <img src="site/src/assets/slack.webp" alt="Fuenzer Lab in Slack" width="33%" />
+</p>
+<p align="center">
+  <i>The same Lab in Telegram, Discord and Slack</i>
+</p>
+
+## Table of contents
+
+- [Demo](#demo)
+- [Try it on Telegram](#try-it-on-telegram)
+- [Why](#why)
+- [What it does](#what-it-does)
+- [How Fuenzer Lab uses Archil](#how-fuenzer-lab-uses-archil)
+- [Quick start](#quick-start)
+  - [Run it on a VPS](#run-it-on-a-vps)
+- [Commands](#commands)
+- [Supported LLM providers](#supported-llm-providers)
+- [Cost](#cost)
+- [Limitations](#limitations)
+- [Security and academic integrity](#security-and-academic-integrity)
+- [Status / roadmap](#status--roadmap)
+- [Contributing](#contributing)
+- [License](#license)
 
 ---
 
@@ -188,7 +249,7 @@ You bring your own keys. The main cost is LLM inference.
 - [x] Reviewer agent
 - [x] `install.sh`, npm release
 - [x] Landing page ([lab.fuenzer.web.id](https://lab.fuenzer.web.id))
-- [ ] Demo video
+- [x] [Demo video](https://youtu.be/X4VYfMaLSBE)
 
 Later: full-text reading plugin, WhatsApp, web dashboard, SINTA/Garuda sources.
 

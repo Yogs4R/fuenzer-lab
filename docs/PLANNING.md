@@ -78,7 +78,7 @@ Rule: **if a block runs > 2 h late, apply the cut list (§4) immediately.**
 - [x] CI/CD (`.github/workflows/ci.yml`): typecheck, lint, format, tests, build and `npm pack --dry-run` on every push/PR; on `main` a deploy job SSHes to the VPS and runs `fuenzer-lab update` (skipped until the `VPS_*` secrets are set; guide in [DEPLOY.md](./DEPLOY.md)).
 - [x] **P1:** `install.sh` (Node check/install via fnm, user npm prefix, `npm i -g`, launch wizard). Tested Dec 13 in a clean HOME without Node (fnm → Node 22.24 → package from a local tarball → `doctor`), plus `--uninstall` and the root guard; the npm path is tested after the v0.1.0 release.
 - [x] Deploy the gateway to the VPS with the new flow (or manually if P1 was cut); confirm the bots survive a restart and a VPS reboot. Done Dec 13: systemd service, access control (admin + invite), GitHub Actions SSH deploy, reboot test all passed; test Lab 992ed4 deleted.
-- [ ] Record the demo video (script in §6) by **21:00**, using the VPS-hosted gateway; edit + upload as unlisted by **23:59**
+- [x] Record the demo video (script in §6) by **21:00**, using the VPS-hosted gateway; edit + upload as unlisted by **23:59**
 
 ### Landing page `lab.fuenzer.web.id` (P2, added Dec 13; never at the expense of the video)
 Design: one-page mockup from Stitch (`code.html`, Tailwind, light/dark, EN/ID toggle). Code lives in `site/` in this repo (open source), deployed separately from the gateway.
@@ -92,11 +92,11 @@ Design: one-page mockup from Stitch (`code.html`, Tailwind, light/dark, EN/ID to
 - [x] Real Telegram screenshot
 - [x] Privacy policy (`/privacy`) and terms of service (`/tos`) pages, EN/ID; provider logos in the BYOM section
 - [x] Link the page from the README
-- [ ] GitHub repo "website" field (maintainer); demo video: set `data-youtube-id` on `#demo-video` in `site/src/index.html` once the YouTube link exists
+- [ ] GitHub repo "website" field (maintainer); [x] demo video: set `data-youtube-id` on `#demo-video` in `site/src/index.html` once the YouTube link exists
 
 ### D4 — Tue morning: ship (by 12:00)
 - [x] Tag `v0.1.0` (`npm version 0.1.0`, push with tags): `auto-release.yml` runs CI, publishes to npm (needs the `NPM_TOKEN` secret) and writes the GitHub release notes from Conventional Commits ([RELEASING.md](./RELEASING.md))
-- [ ] YouTube link in the README
+- [x] YouTube link in the README
 - [ ] X post (template in §7), tagging @archildata + #ArchilHolidayHack, with repo + video links
 - [ ] Verify all 4 eligibility items in an incognito window
 
@@ -160,7 +160,7 @@ A multi-agent research team for student groups:
 npx fuenzer-lab
 
 Repo: <github link>
-Demo: <youtube link>
+Demo: https://youtu.be/X4VYfMaLSBE
 ```
 
 ## 8. Budget tracking
